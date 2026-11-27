@@ -1484,7 +1484,7 @@ montarAtelierLuego();
     <div class="about-card">
       <div class="about-icon">🚚</div>
       <h3>Envíos Express 24-72h</h3>
-      <p>Recibe tu pedido en casa de forma rápida y segura.</p>
+      <p>Recibe tu pedido en casa de forma rápida y segura. Enviamos a toda la España peninsular (no a Baleares, Canarias, Ceuta ni Melilla).</p>
     </div>
     <div class="about-card">
       <div class="about-icon">✨</div>
@@ -1593,7 +1593,7 @@ montarAtelierLuego();
   <div class="cart-footer">
     <div class="cart-payment-note cart-pay-options" role="radiogroup" aria-label="Entrega">
       <span class="pay-title">¿Dónde lo recibes?</span>
-      <label class="pay-opt"><input type="radio" name="zona" value="espana" checked> <span>📦 <strong>Envío a toda España (península)</strong> <small>(+<span id="envioTxt">5,95 €</span>, 24-72 h)</small></span></label>
+      <label class="pay-opt"><input type="radio" name="zona" value="espana" checked> <span>📦 <strong>Envío a la península</strong> <small>(+<span id="envioTxt">5,95 €</span>, 24-72 h · no enviamos a Baleares, Canarias, Ceuta ni Melilla)</small></span></label>
       <label class="pay-opt"><input type="radio" name="zona" value="elche"> <span>📍 <strong>Elche: te lo llevo yo</strong> <small>(gratis, pagas antes con tarjeta, PayPal o Bizum)</small></span></label>
     </div>
     <div class="cart-payment-note cart-pay-options" role="radiogroup" aria-label="Método de pago" style="margin-top:12px">
@@ -1666,6 +1666,16 @@ var ENVIO_PENINSULA = 5.95;
 // Entrega en mano en Elche.
 var ENVIO_ELCHE = 0;
 var pedidoActual = null, paypalCargado = false, paypalPintado = false;
+// Solo se envía a la España peninsular. Prefijos de código postal que NO: 07 Baleares, 35 y 38 Canarias, 51 Ceuta, 52 Melilla.
+// La entrega gratis en mano es solo para Elche (códigos postales 032xx).
+function direccionNoValida(ad, enElche){
+  const pais = String(ad.country_code || ad.countryCode || "").toUpperCase();
+  const cp = String(ad.postal_code || ad.postalCode || "").replace(/\s/g, "");
+  if(pais && pais !== "ES") return "Solo enviamos dentro de España (península).";
+  if(cp && /^(07|35|38|51|52)/.test(cp)) return "No enviamos a Baleares, Canarias, Ceuta ni Melilla. Si tienes una dirección en la península, vuelve a intentarlo con ella.";
+  if(enElche && cp && !/^032/.test(cp)) return "La entrega gratis en mano es solo para Elche. Elige «Envío a la península» en el carrito.";
+  return "";
+}
 
 // =====================================================================
 // PRUEBA SOCIAL — las fotos de pedidos entregados ya NO se editan aquí
@@ -8517,7 +8527,15 @@ function prepararPaypal(){
           application_context: { shipping_preference: "GET_FROM_FILE", brand_name: "Esencia Dorada", locale: "es-ES" }
         });
       },
-      onApprove: (data, actions) => actions.order.capture().then(det => {
+      onApprove: (data, actions) => actions.order.get().then(previo => {
+        const ad = (((previo.purchase_units || [])[0] || {}).shipping || {}).address || (previo.payer && previo.payer.address) || {};
+        const fallo = direccionNoValida(ad, pedidoActual && pedidoActual.enElche);
+        if(fallo){
+          const ok = document.getElementById("paypalOk");
+          ok.style.display = ""; ok.innerHTML = "⚠️ <b>No se ha cobrado nada.</b> " + fallo;
+          return;
+        }
+        return actions.order.capture().then(det => {
         const p = pedidoActual;
         const pu = (det.purchase_units || [])[0] || {};
         const env = pu.shipping || {};
@@ -8529,7 +8547,14 @@ function prepararPaypal(){
         ok.style.display = "";
         ok.innerHTML = `✅ <b>¡Pago recibido!</b> Referencia: ${esc(det.id)}.<br>Te enviamos el pedido en 24-72 h. ` +
           `<a href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Avísanos por WhatsApp</a> si quieres seguirlo.`;
+      });
       }),
+      // si el cliente cambia la dirección en PayPal, se rechaza al momento si no es peninsular
+      onShippingAddressChange: (data, actions) => {
+        const a = data.shippingAddress || {};
+        if(direccionNoValida({ country_code: a.countryCode, postal_code: a.postalCode }, pedidoActual && pedidoActual.enElche))
+          return actions.reject(data.errors && data.errors.ADDRESS_ERROR);
+      },
       onError: () => { nota.textContent = "⚠️ El pago no se ha completado. No se te ha cobrado nada. Prueba otra vez o elige Bizum."; }
     }).render("#paypalButtons");
     // Cuando se abre el formulario de la tarjeta, el recuadro de PayPal crece hacia abajo.

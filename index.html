@@ -155,6 +155,7 @@
   /* móvil: que se pueda bajar en el carrito cuando se abre el formulario de la tarjeta */
   .cart-panel{height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
   .cart-panel .cart-items{flex:0 0 auto;overflow:visible;}
+  @media(max-width:640px){ .cart-panel{width:100vw;} .cart-panel .cart-head{position:sticky;top:0;z-index:2;background:var(--panel);} }
   .cart-panel .cart-footer{padding-bottom:calc(24px + env(safe-area-inset-bottom));}
   .cart-payment-note{display:flex;align-items:center;gap:7px;background:rgba(184,137,74,.09);border:1px solid var(--line);border-radius:2px;padding:10px 12px;font-size:12px;color:var(--gold-soft);margin-bottom:16px;line-height:1.4;}
   .cart-payment-note strong{color:var(--ink);font-weight:500;}
@@ -8531,6 +8532,22 @@ function prepararPaypal(){
       }),
       onError: () => { nota.textContent = "⚠️ El pago no se ha completado. No se te ha cobrado nada. Prueba otra vez o elige Bizum."; }
     }).render("#paypalButtons");
+    // Cuando se abre el formulario de la tarjeta, el recuadro de PayPal crece hacia abajo.
+    // En el móvil (sobre todo en el navegador de Instagram) deslizar encima del recuadro no mueve el carrito,
+    // así que el carrito baja solo para que se vean los campos de la tarjeta y la dirección de facturación.
+    (function seguirFormularioTarjeta(){
+      const caja = document.getElementById("paypalButtons"), panel = document.getElementById("cartPanel");
+      if(!caja || !panel || !window.ResizeObserver) return;
+      let alto = 0;
+      new ResizeObserver(() => {
+        const h = caja.getBoundingClientRect().height;
+        if(h > alto + 40){
+          const r = caja.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+          panel.scrollTo({ top: panel.scrollTop + (r.top - pr.top) - 70, behavior: "smooth" });
+        }
+        alto = h;
+      }).observe(caja);
+    })();
   });
 }
 

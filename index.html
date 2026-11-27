@@ -152,6 +152,10 @@
   .remove-btn{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;margin-top:6px;}
   .cart-empty{color:var(--muted);text-align:center;padding:50px 10px;font-size:13.5px;}
   .cart-footer{padding:20px 22px 24px;border-top:1px solid var(--line);}
+  /* móvil: que se pueda bajar en el carrito cuando se abre el formulario de la tarjeta */
+  .cart-panel{height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+  .cart-panel .cart-items{flex:0 0 auto;overflow:visible;}
+  .cart-panel .cart-footer{padding-bottom:calc(24px + env(safe-area-inset-bottom));}
   .cart-payment-note{display:flex;align-items:center;gap:7px;background:rgba(184,137,74,.09);border:1px solid var(--line);border-radius:2px;padding:10px 12px;font-size:12px;color:var(--gold-soft);margin-bottom:16px;line-height:1.4;}
   .cart-payment-note strong{color:var(--ink);font-weight:500;}
   .cart-pay-options{flex-direction:column;align-items:stretch;gap:8px;}
@@ -7874,7 +7878,6 @@ function buildDisplayName(p){
 // ---------------------------------------------------------------------
 const TABS = [
   {key:"Todos", label:"Todos"},
-  {key:"TopVentas", label:"Top Ventas"},
   {key:"Comparaciones", label:"Comparaciones"},
   {key:"Hombre", label:"Hombre"},
   {key:"Mujer", label:"Mujer"},
@@ -7889,6 +7892,25 @@ aboutTabEl.onclick = () => {
   document.getElementById("about").scrollIntoView({ behavior: "smooth", block: "start" });
 };
 tabsEl.appendChild(aboutTabEl);
+
+// Pestaña «Lo más vendido» -> lleva al carrusel 3D de arriba. Sale marcada al entrar
+// (es lo primero que se ve) y, al bajar al catálogo, se marca la pestaña del catálogo.
+const masVendidoTabEl = document.createElement("div");
+masVendidoTabEl.className = "tab tab-masvendido active";
+masVendidoTabEl.textContent = "Lo más vendido";
+masVendidoTabEl.onclick = () => {
+  const a = document.getElementById("atelier3d");
+  if(a) window.scrollTo({ top: a.getBoundingClientRect().top + window.scrollY - document.getElementById("tabs").offsetHeight, behavior: "smooth" });
+};
+tabsEl.appendChild(masVendidoTabEl);
+function marcarPestanaSegunScroll(){
+  const sub = document.getElementById("subbar");
+  if(!sub) return;
+  const enCatalogo = sub.getBoundingClientRect().top < window.innerHeight * 0.6;
+  masVendidoTabEl.classList.toggle("active", !enCatalogo);
+  document.querySelectorAll("#tabs .tab[data-key]").forEach(t => t.classList.toggle("active", enCatalogo && t.dataset.key === genero));
+}
+window.addEventListener("scroll", marcarPestanaSegunScroll, { passive: true });
 
 TABS.forEach(t => {
   const el = document.createElement("div");
@@ -7914,6 +7936,7 @@ tabsEl.appendChild(reviewsTabEl);
 function renderSubbar(){
   subbarEl.innerHTML = "";
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.key === genero));
+  if(typeof marcarPestanaSegunScroll === "function") marcarPestanaSegunScroll();
 
   if(genero !== "Mujer" && genero !== "Hombre" && genero !== "Unisex"){ return; }
 

@@ -1696,10 +1696,9 @@ function avisarPedido(o){
       "Nombre": o.nombre || "-", "Teléfono": o.telefono || "-", "Dirección de envío": o.direccion || "-",
       "Email del cliente": o.email || "-", "Referencia PayPal": o.ref || "-"
     };
-    fetch("https://formsubmit.co/ajax/" + AVISO_PEDIDOS_DESTINO, {
-      method: "POST", keepalive: true,
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify(datos)
+    fetch("https://formsubmit.co/" + AVISO_PEDIDOS_DESTINO, {
+      method: "POST", mode: "no-cors", keepalive: true,
+      body: new URLSearchParams(datos)
     }).catch(() => {});
   }catch(e){}
 }

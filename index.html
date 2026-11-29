@@ -165,6 +165,7 @@
   .pay-opt input{margin-top:2px;accent-color:var(--gold-soft);}
   .pay-opt small{color:var(--gold-soft);font-size:11px;}
   .cart-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;}
+  .dc-in{width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg,#fff);font-family:inherit;font-size:16px;color:var(--ink);}
   .cart-total.cart-subline{margin:14px 0 6px;font-size:13px;color:var(--muted);}
   .cart-total.cart-subline span{font-size:13px !important;}
   #paypalButtons{margin-bottom:6px;}
@@ -1601,6 +1602,14 @@ montarAtelierLuego();
       <label class="pay-opt" id="optTarjeta"><input type="radio" name="payMethod" value="tarjeta" checked> <span>💳 <strong>Tarjeta o PayPal</strong> <small>(pago seguro al momento)</small></span></label>
       <label class="pay-opt"><input type="radio" name="payMethod" value="bizum"> <span>📱 <strong>Bizum</strong> <small>(te pasamos el número por WhatsApp)</small></span></label>
     </div>
+    <div id="datosCliente" class="cart-payment-note" style="display:none;margin-top:12px">
+      <span class="pay-title">Tus datos de envío:</span>
+      <input class="dc-in" id="dcNombre" placeholder="Nombre y apellidos" autocomplete="name">
+      <input class="dc-in" id="dcTelefono" placeholder="Teléfono" inputmode="tel" autocomplete="tel">
+      <input class="dc-in" id="dcDireccion" placeholder="Dirección (calle, número, piso)" autocomplete="street-address">
+      <div style="display:flex;gap:8px"><input class="dc-in" id="dcCP" placeholder="Código postal" inputmode="numeric" autocomplete="postal-code" style="flex:0 0 40%"><input class="dc-in" id="dcCiudad" placeholder="Ciudad" autocomplete="address-level2"></div>
+      <div class="checkout-microtext" id="dcError" style="color:#a3312b;text-align:left"></div>
+    </div>
     <div class="cart-total cart-subline" id="envioLine"><span>Envío</span><span id="cartEnvio">5,95 €</span></div>
     <div class="cart-total"><span>Total</span><span id="cartTotal">0,00 €</span></div>
     <div id="paypalBox" style="display:none">
@@ -1666,6 +1675,34 @@ var ENVIO_PENINSULA = 5.95;
 // Entrega en mano en Elche.
 var ENVIO_ELCHE = 0;
 var pedidoActual = null, paypalCargado = false, paypalPintado = false;
+// AVISOS DE PEDIDO: cada pedido (pagado con tarjeta/PayPal o pendiente de Bizum) se manda por correo a la tienda.
+// AVISO_PEDIDOS_DESTINO: tras activar FormSubmit, se puede cambiar el correo por el código que manda FormSubmit.
+var AVISO_PEDIDOS_DESTINO = "derekmartinez477@gmail.com";
+function numeroPedido(){
+  const d = new Date(), z = n => String(n).padStart(2, "0");
+  return "ED-" + String(d.getFullYear()).slice(2) + z(d.getMonth() + 1) + z(d.getDate()) + "-" + z(d.getHours()) + z(d.getMinutes()) + "-" + Math.random().toString(36).slice(2, 5).toUpperCase();
+}
+function avisarPedido(o){
+  try{
+    const d = new Date();
+    const datos = {
+      _subject: `🛒 Nuevo pedido ${o.num} · ${fmt(o.p.total)} · ${o.pago.split(" ")[0]}`,
+      _template: "box", _captcha: "false",
+      "Pedido": o.num,
+      "Fecha": d.toLocaleDateString("es-ES"), "Hora": d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }),
+      "Pago": o.pago,
+      "Productos": o.p.lines,
+      "Subtotal": fmt(o.p.total - o.p.envio), "Envío": o.p.envio ? fmt(o.p.envio) : "Gratis (entrega en mano en Elche)", "TOTAL": fmt(o.p.total),
+      "Nombre": o.nombre || "-", "Teléfono": o.telefono || "-", "Dirección de envío": o.direccion || "-",
+      "Email del cliente": o.email || "-", "Referencia PayPal": o.ref || "-"
+    };
+    fetch("https://formsubmit.co/ajax/" + AVISO_PEDIDOS_DESTINO, {
+      method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(datos)
+    }).catch(() => {});
+  }catch(e){}
+}
 // Solo se envía a la España peninsular. Prefijos de código postal que NO: 07 Baleares, 35 y 38 Canarias, 51 Ceuta, 52 Melilla.
 // La entrega gratis en mano es solo para Elche (códigos postales 032xx).
 function direccionNoValida(ad, enElche){
@@ -8471,11 +8508,28 @@ function renderCart(){
   const conPaypal = metodo === "tarjeta";
   document.getElementById("paypalBox").style.display = conPaypal ? "" : "none";
   checkoutBtn.style.display = conPaypal ? "none" : "";
+  document.getElementById("datosCliente").style.display = conPaypal ? "none" : "";
   document.getElementById("waNote").style.display = conPaypal ? "none" : "";
   if(conPaypal) prepararPaypal();
 }
 
 document.querySelectorAll('input[name="payMethod"], input[name="zona"]').forEach(r => r.addEventListener("change", renderCart));
+checkoutBtn.addEventListener("click", (e) => {
+  const p = pedidoActual; if(!p) return;
+  const v = id => document.getElementById(id).value.trim();
+  const d = { nombre: v("dcNombre"), telefono: v("dcTelefono"), direccion: v("dcDireccion"), cp: v("dcCP"), ciudad: v("dcCiudad") };
+  const err = document.getElementById("dcError");
+  let fallo = "";
+  if(!d.nombre || !d.telefono || !d.direccion || !d.cp || !d.ciudad) fallo = "Rellena todos tus datos de envío.";
+  else if(!/^\d{5}$/.test(d.cp)) fallo = "El código postal tiene que tener 5 números.";
+  else fallo = direccionNoValida({ country_code: "ES", postal_code: d.cp }, p.enElche);
+  if(fallo){ e.preventDefault(); err.textContent = "⚠️ " + fallo; return; }
+  err.textContent = "";
+  const num = numeroPedido();
+  const msg = `Hola, quiero hacer el pedido ${num}:\n${p.lines}\n\nProductos: ${fmt(p.total - p.envio)}\nEnvío: ${p.envio ? fmt(p.envio) : "gratis (Elche)"}\nTotal: ${fmt(p.total)}\n\nPago: Bizum (pasadme el número, por favor)\n\nNombre: ${d.nombre}\nTeléfono: ${d.telefono}\nDirección: ${d.direccion}, ${d.cp} ${d.ciudad}`;
+  checkoutBtn.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  avisarPedido({ num, pago: "Bizum (PENDIENTE de cobrar: comprueba el Bizum antes de enviar)", p, nombre: d.nombre, telefono: d.telefono, direccion: `${d.direccion}, ${d.cp} ${d.ciudad}`, email: "", ref: "" });
+});
 
 // =====================================================================
 // PAGO CON TARJETA / PAYPAL
@@ -8542,6 +8596,10 @@ function prepararPaypal(){
         const dir = env.address ? [env.address.address_line_1, env.address.address_line_2, env.address.postal_code, env.address.admin_area_2].filter(Boolean).join(", ") : "";
         const nombre = (env.name && env.name.full_name) || ((det.payer && det.payer.name) ? det.payer.name.given_name + " " + det.payer.name.surname : "");
         const msg = `Hola, acabo de pagar mi pedido con tarjeta/PayPal ✅\n${p.lines}\n\nTotal pagado: ${fmt(p.total)}\nReferencia de pago: ${det.id}\nNombre: ${nombre}\nDirección: ${dir}`;
+        const ad2 = env.address || {};
+        avisarPedido({ num: numeroPedido(), pago: "Tarjeta/PayPal (PAGADO)", p, nombre, telefono: (det.payer && det.payer.phone && det.payer.phone.phone_number && det.payer.phone.phone_number.national_number) || "",
+          direccion: [ad2.address_line_1, ad2.address_line_2, ad2.postal_code, ad2.admin_area_2, ad2.admin_area_1].filter(Boolean).join(", "),
+          email: (det.payer && det.payer.email_address) || "", ref: det.id });
         cart = {}; renderCart();
         const ok = document.getElementById("paypalOk");
         ok.style.display = "";

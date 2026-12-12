@@ -458,15 +458,97 @@
   .review-item .stars{color:var(--gold-soft);font-size:14px;letter-spacing:1.5px;margin-bottom:6px;}
   .review-item p{font-size:13px;color:var(--muted);line-height:1.6;}
   .reviews-empty{text-align:center;color:var(--muted);font-size:13.5px;padding:20px 0;}
+
+  /* ---------- ventas 11/12: Navidad, WhatsApp, originales, envío y devoluciones ---------- */
+  .navidad-bar{display:none;background:linear-gradient(90deg,#2b1d12,var(--ink) 50%,#2b1d12);border-bottom:1px solid rgba(184,137,74,.45);padding:7px 14px;text-align:center;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.03em;line-height:1.4;color:var(--cream);}
+  .navidad-bar strong{color:var(--gold);font-weight:500;}
+  .navidad-bar.on{display:block;}
+  @media(max-width:560px){ .navidad-bar{font-size:10.5px;padding:6px 10px;} }
+
+  .wa-fab{position:fixed;right:22px;bottom:157px;z-index:42;width:52px;height:52px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(28,23,18,.28);transition:transform .2s ease,box-shadow .2s ease;}
+  .wa-fab:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(28,23,18,.35);}
+  .wa-fab svg{width:28px;height:28px;fill:#fff;}
+  @media(max-width:640px){ .wa-fab{right:20px;bottom:148px;width:50px;height:50px;} .wa-fab svg{width:27px;height:27px;} }
+  .cart-panel.open ~ .wa-fab, .product-modal.open ~ .wa-fab, .somm-panel.open ~ .wa-fab{display:none;}
+  /* móvil: un poco más de hueco al final del pie para que el botón de WhatsApp no tape su texto */
+  @media(max-width:640px){ footer{padding-bottom:215px;} }
+
+  .pm-original{margin-top:-6px;text-align:center;font-size:11.5px;letter-spacing:.04em;color:var(--gold-soft);}
+
+  .cart-envio-motivo{font-family:'Jost',sans-serif;font-size:11px;color:var(--muted);font-weight:300;}
+  .cart-envio-avisos{margin:-2px 0 12px;}
+  .cart-envio-aviso,.cart-nota{font-size:11.5px;line-height:1.45;color:var(--gold-soft);margin-top:4px;}
+  .cart-nota{color:var(--muted);}
+  .cart-nota.navidad{color:var(--garnet);}
+
+  .footer-link{background:none;border:none;padding:4px;margin-top:6px;font-family:'Jost',sans-serif;font-size:11.5px;letter-spacing:.03em;color:var(--muted);text-decoration:underline;cursor:pointer;}
+  .footer-link:hover,.footer-link:focus-visible{color:var(--gold-soft);}
+
+  .info-overlay{position:fixed;inset:0;background:rgba(20,15,9,.5);z-index:79;opacity:0;pointer-events:none;transition:opacity .25s ease;}
+  .info-overlay.open{opacity:1;pointer-events:auto;}
+  .info-modal{position:fixed;z-index:80;left:50%;top:50%;width:min(520px,92vw);max-height:86vh;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 40px rgba(28,23,18,.28);display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translate(-50%,-46%);transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s;}
+  .info-modal.open{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .25s ease,transform .25s ease,visibility 0s linear 0s;}
+  .info-modal-head{padding:16px 18px;background:linear-gradient(120deg,var(--garnet),#5a2323);display:flex;align-items:center;justify-content:space-between;flex:0 0 auto;}
+  .info-modal-head h3{font-size:19px;color:var(--cream);font-weight:600;line-height:1.15;}
+  .info-modal-close{background:none;border:none;color:var(--cream);font-size:22px;cursor:pointer;line-height:1;opacity:.8;padding:2px 4px;}
+  .info-modal-close:hover,.info-modal-close:focus-visible{opacity:1;}
+  .info-modal-body{overflow-y:auto;padding:18px 20px 20px;display:flex;flex-direction:column;gap:16px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+  .info-modal-body h4{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:6px;font-weight:500;}
+  .info-modal-body ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .info-modal-body li{position:relative;padding-left:14px;font-size:13px;color:var(--muted);line-height:1.55;}
+  .info-modal-body li::before{content:"·";position:absolute;left:3px;top:0;color:var(--gold-soft);font-weight:600;}
+  .info-modal-body strong{color:var(--ink);font-weight:500;}
+  .info-modal-body a{color:var(--gold-soft);}
+
+  .envio-info-btn{background:none;border:1px solid var(--line);border-radius:50%;width:22px;height:22px;margin-left:4px;padding:0;font-family:'Jost',sans-serif;font-size:13px;line-height:1;color:var(--gold-soft);cursor:pointer;vertical-align:middle;text-transform:none;letter-spacing:0;}
+  .envio-info-btn:hover,.envio-info-btn:focus-visible,.envio-info-btn[aria-expanded="true"]{border-color:var(--gold);background:rgba(184,137,74,.12);}
+  .envio-info{background:rgba(184,137,74,.09);border:1px solid var(--line);border-radius:2px;padding:10px 12px;margin:-2px 0 12px;font-size:12px;color:var(--ink);line-height:1.5;}
+  .envio-info[hidden]{display:none;}
+  .envio-info strong{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-soft);font-weight:500;margin-bottom:4px;}
+  .envio-info ul{list-style:none;}
+  .envio-info li{position:relative;padding-left:12px;color:var(--muted);}
+  .envio-info li::before{content:"·";position:absolute;left:2px;color:var(--gold-soft);font-weight:600;}
+
+  /* pestaña «El Probador» (NUEVO) */
+  .tab-probador{color:var(--gold-soft);}
+  .tab-probador.active{color:var(--ink);}
+  .tab-probador-in{padding:5px 10px;border:1px solid rgba(184,137,74,.6);border-radius:999px;animation:probadorBrillo 2.8s ease-in-out infinite;}
+  .tab-nuevo{display:inline-block;margin-left:6px;padding:2px 5px 1px;border-radius:3px;background:var(--gold);color:var(--ink);font-size:8.5px;font-weight:600;letter-spacing:.12em;line-height:1.2;vertical-align:2px;}
+  @keyframes probadorBrillo{0%,100%{box-shadow:0 0 0 0 rgba(184,137,74,0);}50%{box-shadow:0 0 12px 1px rgba(184,137,74,.45);}}
+  @media(prefers-reduced-motion:reduce){ .tab-probador-in{animation:none;box-shadow:0 0 8px rgba(184,137,74,.3);} }
+
+  /* cabecera de «El Probador» */
+  .probador-head{max-width:760px;margin:12px auto 0;padding:26px 22px 22px;text-align:center;background:linear-gradient(160deg,rgba(184,137,74,.10),var(--panel) 70%);border:1px solid var(--gold);border-radius:4px;box-shadow:0 0 0 1px rgba(184,137,74,.2) inset;}
+  .probador-head .eyebrow{margin-bottom:8px;}
+  .probador-head h2{font-size:clamp(30px,6vw,42px);font-weight:600;color:var(--ink);line-height:1.1;}
+  .probador-head h2 span{color:var(--gold-soft);font-style:italic;font-weight:500;}
+  .probador-sub{margin:8px auto 16px;max-width:480px;color:var(--muted);font-size:14px;line-height:1.6;}
+  .probador-puntos{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:18px;}
+  .probador-puntos li{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:8px 14px;font-size:12.5px;color:var(--ink);line-height:1.35;}
+  .probador-contador{max-width:420px;margin:0 auto;}
+  .probador-barra{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:8px;}
+  .probador-barra span{height:6px;border-radius:3px;background:var(--line);transition:background .3s ease;}
+  .probador-barra span.on{background:var(--gold);}
+  .probador-texto{font-size:12.5px;color:var(--gold-soft);letter-spacing:.02em;}
+  .probador-contador.ok .probador-texto{color:var(--ink);font-weight:500;}
+  @media(max-width:520px){ .probador-head{margin:10px 12px 0;padding:22px 14px 18px;} .probador-puntos li{font-size:12px;padding:7px 12px;} }
+  .probador-sub50{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin:8px 0 -8px;}
+  .probador-sub50-line{flex:1;height:1px;background:var(--line);}
+  .probador-sub50 h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:22px;color:var(--gold-soft);text-align:center;line-height:1.25;}
+  @media(max-width:520px){ .probador-sub50{gap:10px;} .probador-sub50 h3{font-size:19px;} }
 </style>
 </head>
 <body>
+
+<div class="navidad-bar" id="navidadBar" role="note" aria-label="Promoción de Navidad">🎄 <strong>Pide antes del 19/12</strong> y recíbelo antes de Nochebuena + <strong>decant de 35 ml de REGALO</strong></div>
 
 <div class="announce-bar" id="announceBar" role="note" aria-label="Ventajas de compra">
   <div class="announce-bar-inner">
     <span class="announce-item">🚚 <strong>Envíos 24-72h</strong></span>
     <span class="announce-sep">|</span>
     <span class="announce-item">💳 <strong>Paga con tarjeta, PayPal o Bizum</strong></span>
+    <span class="announce-sep">|</span>
+    <span class="announce-item">✔ <strong>Perfumes 100% originales</strong></span>
     <span class="announce-sep">|</span>
     <span class="announce-item">💬 Atención 100% personalizada</span>
     <span class="announce-sep">|</span>
@@ -1444,6 +1526,21 @@ montarAtelierLuego();
 <!-- ============ FIN Atelier 3D ============ -->
 
 <div class="subbar" id="subbar"></div>
+<!-- «El Probador»: cabecera que sale encima de los decants al tocar su pestaña -->
+<section class="probador-head" id="probadorHead" style="display:none" aria-labelledby="probadorTitulo">
+  <div class="eyebrow">Nuevo</div>
+  <h2 id="probadorTitulo">El <span>Probador</span></h2>
+  <p class="probador-sub">¿Y si no te gusta? Pruébalo antes de comprar el grande.</p>
+  <ul class="probador-puntos">
+    <li>🧪 Elige 5 → envío GRATIS</li>
+    <li>💸 5 decants por unos 20 €</li>
+    <li>🎁 ¿Has comprado 5? Mándame la foto y te regalo uno en tu próxima compra</li>
+  </ul>
+  <div class="probador-contador" id="probadorContador" aria-live="polite">
+    <div class="probador-barra" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="probador-texto" id="probadorTexto">Llevas 0/5 · con 5 el envío es gratis</div>
+  </div>
+</section>
 <div class="count" id="count"></div>
 <div class="grid" id="grid"></div>
 
@@ -1579,7 +1676,8 @@ montarAtelierLuego();
 <footer>
   <div class="brand" id="footerBrand">Esencia Dorada</div>
   <span id="footerText">Pedidos y envíos · Escríbenos por WhatsApp o llámanos al <a href="tel:+34677324515" style="color:inherit">677 324 515</a></span><br>
-  <span id="footerCopy">© 2026 — Reventa autorizada de fragancias</span>
+  <span id="footerCopy">© 2026 — Reventa autorizada de fragancias · Perfumes 100% originales</span><br>
+  <button type="button" class="footer-link" id="devolLink" aria-haspopup="dialog">Envíos y devoluciones</button>
 </footer>
 
 <button class="cart-fab" id="cartFab">
@@ -1594,7 +1692,7 @@ montarAtelierLuego();
   <div class="cart-footer">
     <div class="cart-payment-note cart-pay-options" role="radiogroup" aria-label="Entrega">
       <span class="pay-title">¿Dónde lo recibes?</span>
-      <label class="pay-opt"><input type="radio" name="zona" value="espana" checked> <span>📦 <strong>Envío a la península</strong> <small>(+<span id="envioTxt">5,95 €</span>, 24-72 h · no enviamos a Baleares, Canarias, Ceuta ni Melilla)</small></span></label>
+      <label class="pay-opt"><input type="radio" name="zona" value="espana" checked> <span>📦 <strong>Envío a la península</strong> <small>(<span id="envioTxt">Envío 5,95 € · GRATIS desde 5 perfumes o decants</span> · 24-72 h · no enviamos a Baleares, Canarias, Ceuta ni Melilla)</small></span></label>
       <label class="pay-opt"><input type="radio" name="zona" value="elche"> <span>📍 <strong>Elche: te lo llevo yo</strong> <small>(gratis, pagas antes con tarjeta, PayPal o Bizum)</small></span></label>
     </div>
     <div class="cart-payment-note cart-pay-options" role="radiogroup" aria-label="Método de pago" style="margin-top:12px">
@@ -1610,7 +1708,18 @@ montarAtelierLuego();
       <div style="display:flex;gap:8px"><input class="dc-in" id="dcCP" placeholder="Código postal" inputmode="numeric" autocomplete="postal-code" style="flex:0 0 40%"><input class="dc-in" id="dcCiudad" placeholder="Ciudad" autocomplete="address-level2"></div>
       <div class="checkout-microtext" id="dcError" style="color:#a3312b;text-align:left"></div>
     </div>
-    <div class="cart-total cart-subline" id="envioLine"><span>Envío</span><span id="cartEnvio">5,95 €</span></div>
+    <div class="cart-total cart-subline" id="envioLine"><span>Envío <button type="button" class="envio-info-btn" id="envioInfoBtn" aria-expanded="false" aria-controls="envioInfo" aria-label="¿Cómo funciona el envío?" title="¿Cómo funciona el envío?">ⓘ</button></span><span id="cartEnvio">5,95 €</span></div>
+    <div class="envio-info" id="envioInfo" hidden>
+      <strong>¿Cómo funciona el envío?</strong>
+      <ul>
+        <li>De 1 a 4 perfumes: 5,95 €</li>
+        <li>5 o más: GRATIS (perfumes, decants o mezclados)</li>
+        <li>Elche: entrega en mano GRATIS</li>
+        <li>Envíos 24-72 h a península.</li>
+        <li>📸 Antes de enviarlo te mandamos una foto de tu pedido listo.</li>
+      </ul>
+    </div>
+    <div class="cart-envio-avisos" id="cartEnvioAvisos"></div>
     <div class="cart-total"><span>Total</span><span id="cartTotal">0,00 €</span></div>
     <div id="paypalBox" style="display:none">
       <div id="paypalButtons"></div>
@@ -1660,6 +1769,53 @@ montarAtelierLuego();
   </div>
 </div>
 
+<!-- WhatsApp: botón flotante justo encima del asistente IA -->
+<a class="wa-fab" id="waFab" href="https://wa.me/34677324515?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20un%20perfume" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- Envíos y devoluciones: ventana que se abre desde el pie -->
+<div class="info-overlay" id="devolOverlay"></div>
+<div class="info-modal" id="devolModal" role="dialog" aria-modal="true" aria-labelledby="devolTitulo" aria-hidden="true">
+  <div class="info-modal-head">
+    <h3 id="devolTitulo">Envíos y devoluciones</h3>
+    <button type="button" class="info-modal-close" id="devolClose" aria-label="Cerrar">×</button>
+  </div>
+  <div class="info-modal-body">
+    <div>
+      <h4>Envíos</h4>
+      <ul>
+        <li>De 1 a 4 perfumes: 5,95 €</li>
+        <li>5 o más: GRATIS (perfumes, decants o mezclados)</li>
+        <li>Elche: entrega en mano GRATIS</li>
+        <li>Envíos 24-72 h a península.</li>
+        <li>📸 Antes de enviarlo te mandamos una foto de tu pedido listo.</li>
+        <li>No se envía a Baleares, Canarias, Ceuta ni Melilla.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Devoluciones (desistimiento)</h4>
+      <ul>
+        <li>Tienes <strong>14 días naturales</strong> desde que lo recibes, <strong>solo si el perfume está sin abrir y con su precinto/celofán intacto</strong>.</li>
+        <li>Por razones de higiene, un perfume desprecintado o usado no se puede devolver (art. 103 e) del TRLGDCU).</li>
+        <li>Los gastos de devolución corren a cargo del cliente. El reembolso se hace por el mismo medio de pago en un máximo de 14 días desde que nos avisas (podemos esperar a recibir el producto devuelto).</li>
+      </ul>
+    </div>
+    <div>
+      <h4>¿Ha llegado roto, defectuoso o no es lo que pediste?</h4>
+      <ul>
+        <li>Escríbenos por WhatsApp con fotos (mejor en las primeras 48 h) y lo solucionamos.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/34677324515" target="_blank" rel="noopener">WhatsApp</a> / <a href="tel:+34677324515">677 324 515</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
 <script>
 // =====================================================================
 // 1. Configuración
@@ -1674,6 +1830,53 @@ var PAYPAL_CLIENT_ID = "BAArH4emJmwKw8BHpuuyCuPEBdwzlY8bWfK85c667sZ0Qe7JUdRG61wS
 var ENVIO_PENINSULA = 5.95;
 // Entrega en mano en Elche.
 var ENVIO_ELCHE = 0;
+// Desde cuántas unidades el envío es gratis (perfumes, decants o mezclados).
+var ENVIO_GRATIS_DESDE = 5;
+// NAVIDAD: se ve hasta el 19/12/2026 a las 23:59 (hora de Madrid). Para verlo después en pruebas: ?navidad=1
+var NAVIDAD_FIN = Date.UTC(2026, 11, 19, 23, 0, 0); // = 20/12/2026 00:00 en Madrid (UTC+1)
+function navidadActiva(ahora){
+  try{ if(new URLSearchParams(location.search).get("navidad") === "1") return true; }catch(e){}
+  return (ahora != null ? +ahora : Date.now()) < NAVIDAD_FIN;
+}
+// ENVÍO — una sola función para el carrito, PayPal/tarjeta, Bizum y el aviso por correo.
+// «pequeño/decant» = categoría «Mini 35ml» o «50ml»; «grande» = todo lo demás (100ml, Pack, Ambientador…).
+// Suman todos juntos. Península: 5,95 € de 1 a 4 unidades; GRATIS desde 5. Elche: gratis.
+function esPequeno(p){
+  return !!p && (p.categoria === "Mini 35ml" || p.categoria === "50ml");
+}
+function calcularEnvio(carrito, enElche){
+  let grandes = 0, decants = 0, subtotalC = 0;
+  Object.keys(carrito || {}).forEach(id => {
+    const q = parseInt(carrito[id], 10) || 0;
+    if(q <= 0) return;
+    const p = productos.find(x => x.id === parseInt(id, 10));
+    if(!p) return;
+    subtotalC += Math.round(p.precio * 100) * q;
+    if(esPequeno(p)) decants += q; else grandes += q;
+  });
+  let envio = ENVIO_PENINSULA, motivo = "normal";
+  if(enElche){ envio = ENVIO_ELCHE; motivo = "elche"; }
+  else if(grandes + decants >= ENVIO_GRATIS_DESDE){ envio = 0; motivo = "gratis"; }
+  const envioC = Math.round(envio * 100);
+  const etiqueta = motivo === "elche" ? "Gratis (entrega en mano en Elche)" :
+                   motivo === "gratis" ? "Gratis (5 o más)" : fmt(envio);
+  const avisos = [];
+  if(motivo === "normal"){
+    const faltan = ENVIO_GRATIS_DESDE - grandes - decants;
+    if(grandes + decants > 0 && faltan > 0) avisos.push(faltan === 1 ? "Te falta 1 para el envío GRATIS" : "Te faltan " + faltan + " para el envío GRATIS");
+  }
+  return { grandes, decants, unidades: grandes + decants, motivo, etiqueta, avisos,
+           envio: envioC / 100, subtotal: subtotalC / 100, total: (subtotalC + envioC) / 100 };
+}
+// Contador de la cabecera de «El Probador» (unidades que lleva en el carrito)
+function actualizarProbador(){
+  const box = document.getElementById("probadorContador");
+  if(!box) return;
+  const n = calcularEnvio(cart, false).unidades;
+  box.classList.toggle("ok", n >= 5);
+  document.getElementById("probadorTexto").textContent = n >= 5 ? "✅ ¡Envío gratis conseguido!" : `Llevas ${n}/5 · con 5 el envío es gratis`;
+  box.querySelectorAll(".probador-barra span").forEach((s, i) => s.classList.toggle("on", i < n));
+}
 var pedidoActual = null, paypalCargado = false, paypalPintado = false;
 // AVISOS DE PEDIDO: cada pedido (pagado con tarjeta/PayPal o pendiente de Bizum) se manda por correo a la tienda.
 // AVISO_PEDIDOS_DESTINO: tras activar FormSubmit, se puede cambiar el correo por el código que manda FormSubmit.
@@ -1692,10 +1895,11 @@ function avisarPedido(o){
       "Fecha": d.toLocaleDateString("es-ES"), "Hora": d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" }),
       "Pago": o.pago,
       "Productos": o.p.lines,
-      "Subtotal": fmt(o.p.total - o.p.envio), "Envío": o.p.envio ? fmt(o.p.envio) : "Gratis (entrega en mano en Elche)", "TOTAL": fmt(o.p.total),
+      "Subtotal": fmt(o.p.total - o.p.envio), "Envío": o.p.envioTxt || (o.p.envio ? fmt(o.p.envio) : "Gratis"), "TOTAL": fmt(o.p.total),
       "Nombre": o.nombre || "-", "Teléfono": o.telefono || "-", "Dirección de envío": o.direccion || "-",
       "Email del cliente": o.email || "-", "Referencia PayPal": o.ref || "-"
     };
+    if(navidadActiva()) datos["Regalo Navidad"] = "decant 35 ml";
     // si en ese momento no hay conexión, lo reintenta (2 s, 6 s, 15 s y 40 s)
     const enviar = esperas => fetch("https://formsubmit.co/" + AVISO_PEDIDOS_DESTINO, {
       method: "POST", mode: "no-cors", keepalive: true,
@@ -7475,6 +7679,14 @@ function marcarPestanaSegunScroll(){
 }
 window.addEventListener("scroll", marcarPestanaSegunScroll, { passive: true });
 
+// Pestaña «🧪 El Probador» (NUEVO): enseña solo los decants, con su cabecera encima
+const probadorTabEl = document.createElement("div");
+probadorTabEl.className = "tab tab-probador";
+probadorTabEl.dataset.key = "Probador";
+probadorTabEl.innerHTML = `<span class="tab-probador-in">🧪 El Probador<span class="tab-nuevo">Nuevo</span></span>`;
+probadorTabEl.onclick = () => { genero = "Probador"; familia = "Todas"; searchTerm = ""; searchInput.value = ""; renderAll(); };
+tabsEl.appendChild(probadorTabEl);
+
 TABS.forEach(t => {
   const el = document.createElement("div");
   el.className = "tab" + (t.key === genero ? " active" : "");
@@ -7534,6 +7746,9 @@ function renderSubbar(){
 function getFiltered(){
   const term = searchTerm.trim().toLowerCase();
   const viendoPruebas = (genero === "Mujer" || genero === "Hombre") && familia === "__DECANTS__";
+  // «El Probador»: primero los «Mini 35ml» y después los «50ml» (cada grupo por precio)
+  if(genero === "Probador") return productos.filter(p => esPequeno(p) && (!term || p.nombre.toLowerCase().includes(term)))
+    .sort((a,b) => ((a.categoria === "50ml") - (b.categoria === "50ml")) || (a.precio - b.precio));
   return productos.filter(p => {
     if(genero === "TopVentas"){
       if(!p.topVenta) return false;
@@ -7657,6 +7872,13 @@ function renderGrid(){
     const trozo = editMode ? list.slice(hechos) : list.slice(hechos, hechos + TANDA);
     const frag = document.createDocumentFragment();
     trozo.forEach((p, k) => {
+      // «El Probador»: subbloque de los 50 ml justo antes del primero
+      if(genero === "Probador" && p.categoria === "50ml" && !gridEl.querySelector(".probador-sub50") && !frag.querySelector(".probador-sub50")){
+        const sep = document.createElement("div");
+        sep.className = "probador-sub50";
+        sep.innerHTML = `<span class="probador-sub50-line"></span><h3>También en 50 ml — 5 = envío gratis</h3><span class="probador-sub50-line"></span>`;
+        frag.appendChild(sep);
+      }
       const card = document.createElement("div");
       const isEditing = editMode && openEditIds.has(p.id);
       card.className = "card" + (isEditing ? " editing" : "");
@@ -7789,6 +8011,8 @@ function renderAll(){
   const compareSectionEl = document.getElementById("compare");
   if(countEl) countEl.style.display = isCompare ? "none" : "";
   if(gridEl) gridEl.style.display = isCompare ? "none" : "";
+  const probadorHeadEl = document.getElementById("probadorHead");
+  if(probadorHeadEl) probadorHeadEl.style.display = genero === "Probador" ? "" : "none";
   renderSubbar();
   if(isCompare){
     if(compareSectionEl) compareSectionEl.style.display = "";
@@ -7883,6 +8107,7 @@ function renderProductPage(id){
       ${scentHTML}
       ${uso ? `<div class="pm-section"><h4>Para qué se suele utilizar</h4><p>${esc(uso)}</p></div>` : ""}
       <button class="pm-add-btn" id="pmAddBtn">Añadir al carrito</button>
+      ${p.categoria !== "Mini 35ml" ? `<div class="pm-original">✔ Original y precintado</div>` : ""}
     </div>`;
   const pmAddBtn = document.getElementById("pmAddBtn");
   pmAddBtn.addEventListener("click", () => {
@@ -7939,6 +8164,7 @@ pmLightbox.addEventListener("click", () => pmLightbox.classList.remove("open"));
 
 function renderCart(){
   saveCart();
+  actualizarProbador();
   const ids = Object.keys(cart).filter(id => cart[id] > 0);
   const totalUnits = ids.reduce((s,id) => s + cart[id], 0);
 
@@ -7951,6 +8177,7 @@ function renderCart(){
     checkoutBtn.setAttribute("disabled","disabled");
     document.getElementById("paypalBox").style.display = "none";
     document.getElementById("cartEnvio").textContent = "—";
+    document.getElementById("cartEnvioAvisos").innerHTML = "";
     return;
   }
   checkoutBtn.removeAttribute("disabled");
@@ -8003,12 +8230,20 @@ function renderCart(){
   const enElche = zona === "elche";
   const paySel = document.querySelector('input[name="payMethod"]:checked');
   const metodo = paySel ? paySel.value : "tarjeta";
-  const envio = enElche ? ENVIO_ELCHE : ENVIO_PENINSULA;
-  const totalConEnvio = total + envio;
-  document.getElementById("cartEnvio").textContent = envio ? fmt(envio) : "Gratis";
-  document.getElementById("envioTxt").textContent = fmt(ENVIO_PENINSULA);
+  const calc = calcularEnvio(cart, enElche);
+  const envio = calc.envio;
+  const totalConEnvio = calc.total;
+  const cartEnvioEl = document.getElementById("cartEnvio");
+  if(calc.motivo === "gratis") cartEnvioEl.innerHTML = `Gratis <small class="cart-envio-motivo">(llevas 5 o más)</small>`;
+  else cartEnvioEl.textContent = envio ? fmt(envio) : "Gratis";
+  document.getElementById("envioTxt").textContent = `Envío ${fmt(ENVIO_PENINSULA)} · GRATIS desde ${ENVIO_GRATIS_DESDE} perfumes o decants`;
+  const notas = calc.avisos.map(a => `<div class="cart-envio-aviso">${esc(a)}</div>`);
+  if(navidadActiva()) notas.push(`<div class="cart-nota navidad">🎁 Regalo de Navidad: decant de 35 ml incluido</div>`);
+  if(calc.decants >= 5) notas.push(`<div class="cart-nota">🎁 Llevas 5 decants: mándame la foto de esta compra por WhatsApp y en la próxima te regalo uno</div>`);
+  notas.push(`<div class="cart-nota">📸 Antes de enviarlo te mandamos una foto de tu pedido listo</div>`);
+  document.getElementById("cartEnvioAvisos").innerHTML = notas.join("");
   cartTotalEl.textContent = fmt(totalConEnvio);
-  pedidoActual = { lines, total: totalConEnvio, envio, enElche, items: ids.map(id => {
+  pedidoActual = { lines, total: totalConEnvio, envio, envioTxt: calc.etiqueta, enElche, items: ids.map(id => {
     const p = productos.find(x => x.id === parseInt(id));
     return p ? { name: buildDisplayName(p).slice(0,120), qty: cart[id], price: p.precio } : null;
   }).filter(Boolean) };
@@ -8017,7 +8252,7 @@ function renderCart(){
     tarjeta: "Tarjeta / PayPal",
     bizum: "Bizum (por favor, pasadme el número para el Bizum)"
   };
-  const entregaTxt = enElche ? "Entrega en mano en Elche (gratis)" : `Envío a domicilio (${fmt(envio)})`;
+  const entregaTxt = enElche ? "Entrega en mano en Elche (gratis)" : `Envío a domicilio (${calc.etiqueta})`;
   const msg = `Hola, quiero hacer el siguiente pedido:\n${lines}\n\nEntrega: ${entregaTxt}\nTotal: ${fmt(totalConEnvio)}\n\nMétodo de pago: ${textos[metodo]}` +
               (enElche ? "\n\nMis datos:\nNombre:\nDirección en Elche:\nTeléfono:" : "\n\nMis datos de envío:\nNombre:\nDirección:\nCódigo postal y ciudad:\nTeléfono:");
   checkoutBtn.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
@@ -8044,7 +8279,7 @@ checkoutBtn.addEventListener("click", (e) => {
   if(fallo){ e.preventDefault(); err.textContent = "⚠️ " + fallo; return; }
   err.textContent = "";
   const num = numeroPedido();
-  const msg = `Hola, quiero hacer el pedido ${num}:\n${p.lines}\n\nProductos: ${fmt(p.total - p.envio)}\nEnvío: ${p.envio ? fmt(p.envio) : "gratis (Elche)"}\nTotal: ${fmt(p.total)}\n\nPago: Bizum (pasadme el número, por favor)\n\nNombre: ${d.nombre}\nTeléfono: ${d.telefono}\nDirección: ${d.direccion}, ${d.cp} ${d.ciudad}`;
+  const msg = `Hola, quiero hacer el pedido ${num}:\n${p.lines}\n\nProductos: ${fmt(p.total - p.envio)}\nEnvío: ${p.envioTxt}\nTotal: ${fmt(p.total)}\n\nPago: Bizum (pasadme el número, por favor)\n\nNombre: ${d.nombre}\nTeléfono: ${d.telefono}\nDirección: ${d.direccion}, ${d.cp} ${d.ciudad}`;
   checkoutBtn.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
   avisarPedido({ num, pago: "Bizum (PENDIENTE de cobrar: comprueba el Bizum antes de enviar)", p, nombre: d.nombre, telefono: d.telefono, direccion: `${d.direccion}, ${d.cp} ${d.ciudad}`, email: "", ref: "" });
 });
@@ -8133,8 +8368,8 @@ function prepararPaypal(){
         cart = {}; renderCart();
         const ok = document.getElementById("paypalOk");
         ok.style.display = "";
-        ok.innerHTML = `✅ <b>¡Pago recibido!</b> Referencia: ${esc(det.id)}.<br>Te enviamos el pedido en 24-72 h. ` +
-          `<a href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Avísanos por WhatsApp</a> si quieres seguirlo.`;
+        ok.innerHTML = `✅ <b>¡Pago recibido!</b> Referencia: ${esc(det.id)}.<br>Te lo enviamos en 24-72 h y antes te mandamos una foto de tu pedido listo 📸. ` +
+          `<a href="https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> para recibirla.`;
         }, err => {
           if(rechazado(err)){ borrarPendiente(); if(actions.restart) return actions.restart(); throw err; }
           avisarPendiente();
@@ -8362,6 +8597,39 @@ renderAll();
 renderCart();
 renderComparaciones();
 syncAnnounceHeight();
+
+// ---------------------------------------------------------------------
+// Navidad (franja de arriba, solo hasta el 19/12) y ventana «Envíos y devoluciones» del pie
+// ---------------------------------------------------------------------
+(function(){
+  const bar = document.getElementById("navidadBar");
+  if(bar && navidadActiva()) bar.classList.add("on");
+  // ⓘ del envío en el carrito: abre/cierra la cajita con las reglas
+  const infoBtn = document.getElementById("envioInfoBtn"), infoBox = document.getElementById("envioInfo");
+  if(infoBtn && infoBox) infoBtn.addEventListener("click", () => {
+    const abrir = infoBox.hidden;
+    infoBox.hidden = !abrir;
+    infoBtn.setAttribute("aria-expanded", String(abrir));
+  });
+  const link = document.getElementById("devolLink"), modal = document.getElementById("devolModal");
+  const ov = document.getElementById("devolOverlay"), btnCerrar = document.getElementById("devolClose");
+  if(!link || !modal || !ov || !btnCerrar) return;
+  let focoAntes = null;
+  function abrir(){
+    focoAntes = document.activeElement;
+    ov.classList.add("open"); modal.classList.add("open"); modal.setAttribute("aria-hidden", "false");
+    btnCerrar.focus();
+  }
+  function cerrar(){
+    if(!modal.classList.contains("open")) return;
+    ov.classList.remove("open"); modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true");
+    if(focoAntes && focoAntes.focus) focoAntes.focus();
+  }
+  link.addEventListener("click", abrir);
+  btnCerrar.addEventListener("click", cerrar);
+  ov.addEventListener("click", cerrar);
+  document.addEventListener("keydown", e => { if(e.key === "Escape") cerrar(); });
+})();
 
 // =====================================================================
 // SOMMELIER IA — asistente conversacional de recomendación de perfumes
@@ -8856,7 +9124,7 @@ syncAnnounceHeight();
     },
     {
       keywords: ["original","originales","inspiracion","inspiraciones","es autentico","es una copia","es igual al original","calidad del perfume"],
-      reply: "Trabajamos con fragancias e inspiraciones seleccionadas por su intensidad y fijación duradera, para que disfrutes un aroma de calidad al mejor precio."
+      reply: "Sí: todos nuestros perfumes son 100% originales de sus marcas (Lattafa, Armaf, Afnan, Rasasi…) y llegan precintados. Muchos están inspirados en perfumes de diseñador, pero no son copias: son fragancias propias de esas casas árabes, con gran intensidad y fijación al mejor precio."
     },
     {
       keywords: ["que es un decant","decant","decants","que significa decant"],

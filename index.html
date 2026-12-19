@@ -221,6 +221,76 @@
   .pm-note-row:last-child{border-bottom:none;}
   .pm-note-label{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold-soft);min-width:120px;flex-shrink:0;}
   .pm-note-val{font-size:13px;color:var(--muted);line-height:1.5;}
+  /* ---- notas en el aire: animación de la ficha ---- */
+  .pm-img.ol{position:relative;display:block;aspect-ratio:auto;height:580px;padding:0;overflow:hidden;cursor:pointer;background:#140d08;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;--b:205,150,80;--boca:40%;}
+  .ol-luz,.ol-f{position:absolute;inset:0;}
+  .ol-luz{background:radial-gradient(ellipse 62% 44% at 50% 62%,rgba(var(--b),.6),rgba(var(--b),.17) 55%,transparent 100%),linear-gradient(rgba(var(--b),.1),rgba(0,0,0,.3));}
+  .ol-f{opacity:0;transition:opacity 1.4s ease;background:radial-gradient(ellipse 95% 52% at 18% 6%,rgba(var(--c),.4),transparent 72%),radial-gradient(ellipse 90% 46% at 92% 98%,rgba(var(--c),.36),transparent 74%);}
+  .ol-f.on{opacity:1;}
+  .ol-b{position:absolute;opacity:0;transition:opacity .5s ease;transform-origin:var(--x,50%) var(--y,92%);}
+  .ol.lista .ol-b{opacity:1;}
+  .pm-img.ol .ol-b img,.pm-img.ol:hover .ol-b img{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;object-fit:contain;transform:none;filter:brightness(1.05);}
+  .ol-b::after{content:"";position:absolute;inset:0;mix-blend-mode:multiply;background:linear-gradient(transparent calc(var(--y) - 7%),rgba(20,12,6,.9) var(--y)),radial-gradient(ellipse 46% 62% at var(--x) 46%,rgb(255,250,242),rgb(206,190,172));}
+  .ol-suelo{position:absolute;left:12%;right:12%;bottom:var(--s,62px);height:40px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);}
+  .ol.pulsa .ol-b{animation:olPulsa .38s ease;}
+  .ol-cab{position:absolute;left:20px;top:16px;pointer-events:none;color:#fff;opacity:0;transition:opacity .5s ease;}
+  .ol.viva .ol-cab{opacity:1;}
+  .ol.solo .ol-cab,.ol.solo .ol-t{display:none;}
+  .ol-cab small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,240,220,.62);}
+  .ol-cab b{display:block;font-family:'Cormorant Garamond',serif;font-size:33px;line-height:1.1;font-weight:600;font-variant-numeric:lining-nums;color:#fff7ea;}
+  .ol.fija .ol-cab b{font-size:26px;line-height:1.35;}
+  .ol-cab span{display:block;font-size:12px;color:#e3bd7c;}
+  .ol-aire,.ol-vaho{position:absolute;inset:0;pointer-events:none;}
+  .ol-n{position:absolute;width:96px;margin:-38px 0 0 -48px;text-align:center;opacity:0;animation:olNace 1s cubic-bezier(.2,.85,.3,1.1) var(--d) forwards;}
+  .ol-n.va{animation:olVa .6s ease forwards;}
+  .ol-g{width:60px;height:60px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fffdf8 42%,rgb(238,222,200));box-shadow:0 0 0 1.5px rgba(var(--c),.95),0 0 24px rgba(var(--c),.75),0 8px 18px rgba(0,0,0,.45);animation:olFlota 3.6s ease-in-out calc(var(--d)*-4) infinite alternate;display:flex;align-items:center;justify-content:center;}
+  .ol-n em{display:inline-block;margin-top:7px;padding:3px 9px;border-radius:12px;font-style:normal;font-size:11.5px;font-weight:500;line-height:1.2;color:#fff7ea;background:rgba(18,11,6,.66);}
+  .ol-i{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;font-size:27px;line-height:1;border-radius:50%;mix-blend-mode:multiply;background-size:1000% 900%;}
+  .ol-aire.muchas .ol-g{width:52px;height:52px;} .ol-aire.muchas .ol-i{width:39px;height:39px;font-size:24px;}
+  .ol-vaho i{position:absolute;left:50%;top:var(--boca);width:4px;height:4px;margin:-2px;border-radius:50%;opacity:0;background:#fff3dc;animation:olGota 1.25s ease-out var(--d) forwards;}
+  .ol-vaho i.n{width:74px;height:74px;margin:-37px;background:radial-gradient(circle,rgba(255,236,205,.62),rgba(255,226,180,0) 68%);animation:olVaho 1.9s ease-out var(--d) forwards;}
+  .ol-lupa{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,235,205,.3);background:rgba(20,12,6,.45);font-size:14px;cursor:zoom-in;z-index:2;}
+  .ol-pista{position:absolute;left:0;right:0;top:calc(var(--boca) - 62px);text-align:center;pointer-events:none;opacity:0;transition:opacity .3s ease;}
+  .ol.lista .ol-pista{opacity:1;} .ol.viva .ol-pista{opacity:0;}
+  .ol-pista span{display:inline-block;padding:8px 17px;border-radius:20px;border:1px solid #e3bd7c;background:rgba(20,12,6,.7);color:#f2d6a4;font-size:13.5px;letter-spacing:.04em;}
+  .ol-pista i{position:absolute;left:50%;top:40px;width:64px;height:64px;margin-left:-32px;border-radius:50%;border:2px solid #e3bd7c;animation:olLate 1.5s ease-out infinite;}
+  .ol-t{position:absolute;left:18px;right:18px;bottom:14px;display:flex;gap:8px;}
+  .ol-t button{flex:1;background:none;border:none;padding:8px 0 0;cursor:pointer;font-family:'Jost',sans-serif;font-size:12px;letter-spacing:.05em;color:rgba(255,240,220,.6);text-align:center;}
+  .ol-t button::before{content:"";display:block;height:3px;border-radius:3px;margin-bottom:8px;background:linear-gradient(#e3bd7c,#e3bd7c) no-repeat rgba(255,235,205,.22);background-size:0 100%;}
+  .ol-t .ya::before{background-size:100% 100%;}
+  .ol-t .on{color:#fff7ea;font-weight:500;}
+  .ol-t .on::before{animation:olLlena 5.6s linear forwards;}
+  .ol.fija .ol-t .on::before{animation:none;background-size:100% 100%;}
+  .ol-ficha{background:linear-gradient(160deg,#2c1e13,#17100a);border-radius:16px;padding:20px 18px 18px!important;color:#f6eadb;}
+  .ol-ficha h4{color:#e3bd7c!important;} .ol-ficha ol+h4{margin-top:18px;}
+  .ol-ev{list-style:none;margin:0;padding:0;}
+  .ol-ev li{position:relative;padding:0 0 18px 24px;opacity:.72;transition:opacity .5s ease;}
+  .ol-ev li::before{content:"";position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;border:2px solid #e3bd7c;background:#17100a;box-sizing:border-box;transition:all .5s ease;z-index:1;}
+  .ol-ev li::after{content:"";position:absolute;left:5px;top:12px;bottom:-4px;width:1px;background:rgba(227,189,124,.35);}
+  .ol-ev li:last-child{padding-bottom:4px;} .ol-ev li:last-child::after{display:none;}
+  .ol-ev li.on{opacity:1;} .ol-ev li.on::before{background:#e3bd7c;box-shadow:0 0 0 5px rgba(227,189,124,.22);}
+  .ol-ev li>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+  .ol-ev b{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1;font-weight:600;color:#fff7ea;}
+  .ol-ev small{font-size:11.5px;color:#e3bd7c;white-space:nowrap;}
+  .ol-ev p{margin:3px 0 10px!important;font-size:12.5px!important;color:rgba(246,234,219,.66)!important;}
+  .pm-notas{display:flex;flex-wrap:wrap;gap:8px;}
+  .pm-notas span{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#f6eadb;background:rgba(255,240,220,.08);border-radius:18px;padding:3px 12px 3px 3px;}
+  .pm-notas u{display:flex;width:30px;height:30px;border-radius:50%;background:#fdf8ef;text-decoration:none;}
+  .pm-notas .ol-i{width:30px;height:30px;font-size:18px;}
+  .pm-acordes{display:grid;gap:8px;}
+  .pm-acordes div{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:10px;font-size:12.5px;color:#f6eadb;}
+  .pm-acordes i{height:7px;border-radius:7px;background:rgba(255,240,220,.12);overflow:hidden;} .pm-acordes b{display:block;height:100%;border-radius:7px;background:rgb(var(--c));}
+  .ol-nota{display:block;margin-top:14px;font-size:11px;color:rgba(246,234,219,.5);}
+  @keyframes olNace{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(.12);}40%{opacity:1;}100%{opacity:1;transform:none;}}
+  @keyframes olVa{0%{opacity:1;transform:none;}100%{opacity:0;transform:translateY(-44px) scale(.6);}}
+  @keyframes olFlota{from{transform:translateY(-5px);}to{transform:translateY(6px);}}
+  @keyframes olVaho{0%{opacity:0;transform:scale(.12);}14%{opacity:1;}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(2.7);}}
+  @keyframes olGota{0%{opacity:0;}12%{opacity:1;}70%{opacity:.8;}100%{opacity:0;transform:translate(var(--x),var(--y));}}
+  @keyframes olPulsa{40%{transform:scale(1.012,.97);}}
+  @keyframes olLate{0%{transform:scale(.55);opacity:1;}100%{transform:scale(1.15);opacity:0;}}
+  @keyframes olLlena{from{background-size:0 100%;}to{background-size:100% 100%;}}
+  @media(min-width:760px){.pm-img.ol{height:700px;}.ol-n{width:124px;margin:-50px 0 0 -62px;}.ol-g{width:82px;height:82px;}.ol-n .ol-i{width:62px;height:62px;font-size:38px;}.ol-aire.muchas .ol-g{width:72px;height:72px;}.ol-aire.muchas .ol-i{width:54px;height:54px;font-size:33px;}.ol-n em{font-size:13.5px;}.ol-cab b{font-size:40px;}.ol.fija .ol-cab b{font-size:34px;line-height:1.25;}.ol-vaho i.n{width:110px;height:110px;margin:-55px;}}
+  @media(prefers-reduced-motion:reduce){.ol *,.ol-t button::before{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important;}.ol-vaho{display:none;}}
   .pm-add-btn{margin-top:auto;background:var(--garnet);color:var(--cream);border:none;padding:15px;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.05em;text-transform:uppercase;border-radius:2px;cursor:pointer;transition:background .2s ease;}
   .pm-add-btn:hover{background:var(--garnet-light);}
   .pm-add-btn.added{background:var(--gold);color:var(--ink);}
@@ -880,13 +950,13 @@ const PERFUMES = [
   },
   {
     id: "the-kingdom", image: "the-kingdom", color: "#C9A227",
-    name: "The Kingdom", family: "Oriental amaderado",
+    name: "The Kingdom", family: "Aromático vainilla",
     notes: {
-      top: ["Azafrán", "Pimienta rosa"],
-      heart: ["Rosa", "Oud"],
-      base: ["Ámbar", "Sándalo", "Almizcle"]
+      top: ["Lavanda", "Menta", "Salvia"],
+      heart: ["Vainilla", "Tabaco", "Azahar"],
+      base: ["Haba tonka", "Benjuí", "Ládano"]
     },
-    description: "Un oriental amaderado de gran carácter, con oud y rosa sobre un fondo ambarado envolvente. Una firma imponente para ocasiones especiales."
+    description: "Fresco al principio y cálido al final: lavanda, menta y salvia sobre un corazón de vainilla y tabaco. Elegante y seductor, ideal para la noche."
   },
   {
     id: "glacier-le-noir", image: "glacier-le-noir", color: "#4A4A52",
@@ -1962,7 +2032,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/2f4ab51186219fb3.webp"
+    "img": "img/u/2f4ab51186219fb3.webp",
+    "notas": "azafrán, almendra amarga|jazmín egipcio, cedro|ámbar gris, ambroxan, almizcle"
   },
   {
     "nombre": "Barakkat Rouge 540",
@@ -1972,7 +2043,8 @@ const productosData = [
     "genero": "Mujer",
     "familia": "Oriental",
     "topVenta": true,
-    "img": "img/u/044b31d30147c44e.webp"
+    "img": "img/u/044b31d30147c44e.webp",
+    "notas": "azafrán, almendra amarga|jazmín egipcio, cedro|ámbar gris, ambroxan, almizcle"
   },
   {
     "nombre": "Eclaire Banoffi",
@@ -1982,7 +2054,8 @@ const productosData = [
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
     "topVenta": true,
-    "img": "img/u/9747d1ef56eae8f9.webp"
+    "img": "img/u/9747d1ef56eae8f9.webp",
+    "notas": "plátano, dulce de leche|vainilla, nata montada|galleta, praliné, almizcle"
   },
   {
     "nombre": "Eclaire Pistache",
@@ -1991,7 +2064,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/f43d1d13fc813bba.webp"
+    "img": "img/u/f43d1d13fc813bba.webp",
+    "notas": "pistacho, crema de pistacho|cacao, nata montada, coco|vainilla, leche, almizcle"
   },
   {
     "nombre": "Eclaire",
@@ -2019,8 +2093,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Hombre",
     "familia": "Amaderado / Oud",
-    "descripcion": "Para conocer sus notas exactas y saber si encaja con lo que buscas, escríbenos por WhatsApp y te asesoramos personalmente.",
-    "img": "img/u/cd521349e5ade6a3.webp"
+    "img": "img/u/cd521349e5ade6a3.webp",
+    "notas": "grosella negra, bergamota|rosa, jazmín, fresia|pachulí, vainilla, ambroxan"
   },
   {
     "nombre": "Khamrah Dukhan",
@@ -2029,7 +2103,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Unisex",
     "familia": "Especiado",
-    "descripcion": "La versión más ahumada de la familia Khamrah. Especias, pimienta de Jamaica y mandarina en la salida; láudano, incienso, azahar y pachulí en el corazón; y un fondo de tabaco, praliné, ámbar, benjuí y haba tonka. Profundo y elegante para las noches frías.",
+    "descripcion": "La versión más ahumada de la familia Khamrah. Especias, pimienta de Jamaica y mandarina en la salida; ládano, incienso, azahar y pachulí en el corazón; y un fondo de tabaco, praliné, ámbar, benjuí y haba tonka. Profundo y elegante para las noches frías.",
     "img": "img/u/ba7c78306bd9cf31.webp"
   },
   {
@@ -2061,7 +2135,8 @@ const productosData = [
     "genero": "Hombre",
     "familia": "Gourmand / Vainilla",
     "descripcion": "Goloso, afrutado y especiado. Piña y crema catalana en la salida; canela, cúrcuma, pimienta negra y benjuí en el corazón; y vainilla, sándalo, cashmeran y musgo en el fondo. Dulce y cálido pero sorprendentemente versátil, incluso para días templados. Formato prueba (decant), pensado para conocer la fragancia antes de adquirir el tamaño completo.",
-    "img": "img/u/1d47307017e0f8ee.webp"
+    "img": "img/u/1d47307017e0f8ee.webp",
+    "notas": "piña, crema catalana|canela, cúrcuma, pimienta negra, benjuí|vainilla, sándalo, cashmeran, musgo"
   },
   {
     "nombre": "Haya",
@@ -2070,7 +2145,8 @@ const productosData = [
     "categoria": "Mini 35ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/cd13961869f7dd32.webp"
+    "img": "img/u/cd13961869f7dd32.webp",
+    "notas": "champán, fresa, mandarina, naranja sanguina, rosa|gardenia, jazmín, orquídea de vainilla|ámbar, sándalo, castaña"
   },
   {
     "nombre": "Her Confesión",
@@ -2079,7 +2155,8 @@ const productosData = [
     "categoria": "Mini 35ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/3769edad8ead3539.webp"
+    "img": "img/u/3769edad8ead3539.webp",
+    "notas": "canela|nardo, jazmín, incienso|vainilla, almizcle, haba tonka"
   },
   {
     "nombre": "Pack Yara + Yara Candy 5º Aniversario",
@@ -2097,7 +2174,8 @@ const productosData = [
     "categoria": "Mini 35ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/9af2b52a020e4b36.webp"
+    "img": "img/u/9af2b52a020e4b36.webp",
+    "notas": "bizcocho|azúcar, almendra, glaseado, canela|vainilla, mantequilla, almizcle"
   },
   {
     "nombre": "Western Ranches",
@@ -2116,7 +2194,8 @@ const productosData = [
     "categoria": "Mini 35ml",
     "genero": "Mujer",
     "familia": "Especiado",
-    "img": "img/u/098af6d2303917c5.webp"
+    "img": "img/u/098af6d2303917c5.webp",
+    "notas": "bergamota, grosella negra, azahar|jazmín, caléndula, nardo|pachulí, vainilla, almizcle blanco, cedro"
   },
   {
     "nombre": "Odyssey Mandarin Sky",
@@ -2146,7 +2225,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/5b2ac26e70892aa7.webp"
+    "img": "img/u/5b2ac26e70892aa7.webp",
+    "notas": "grosella negra, mora, bergamota, romero|frambuesa, vodka, lirio de los valles, albahaca|melocotón, fresa, sándalo, incienso, ámbar, pachulí, almizcle"
   },
   {
     "nombre": "Vulcan Negro",
@@ -2188,7 +2268,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/31273384d6d16298.webp"
+    "img": "img/u/31273384d6d16298.webp",
+    "notas": "coñac|canela, haba tonka, roble|sándalo, vainilla, praliné"
   },
   {
     "nombre": "Kenzie Exotic Apple Crush",
@@ -2197,7 +2278,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/349b58ed58b84495.webp"
+    "img": "img/u/349b58ed58b84495.webp",
+    "notas": "manzana, grosella negra, pomelo, lichi|frutos rojos, frambuesa, jazmín, rosa|almizcle, vainilla, ámbar, musgo"
   },
   {
     "nombre": "Yara",
@@ -2235,7 +2317,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/916a272f8d188920.webp"
+    "img": "img/u/916a272f8d188920.webp",
+    "notas": "fresa, grosella negra|jazmín, azahar|vainilla, caramelo, ámbar, almizcle"
   },
   {
     "nombre": "Yara Moi",
@@ -2273,7 +2356,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/27298d1c11aaf3cb.webp"
+    "img": "img/u/27298d1c11aaf3cb.webp",
+    "notas": "orquídea, heliotropo, mandarina|notas dulces, frutas tropicales|vainilla, almizcle, sándalo"
   },
   {
     "nombre": "Pack 4 Yaras",
@@ -2332,7 +2416,8 @@ const productosData = [
     "categoria": "Mini 35ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/6566751d4b03c891.webp"
+    "img": "img/u/6566751d4b03c891.webp",
+    "notas": "café, pistacho, praliné, kunafa, avellana|chocolate, vainilla, cardamomo|caramelo, maderas ambaradas, haba tonka"
   },
   {
     "nombre": "Marshmallow Dream",
@@ -2341,7 +2426,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/0d98908f75482175.webp"
+    "img": "img/u/0d98908f75482175.webp",
+    "notas": "manzana, limón, fresia, flor de nectarina|azahar, nube de azúcar, fresa, coco|vainilla, frambuesa, almizcle, ambroxan"
   },
   {
     "nombre": "Ambientador Bourboun",
@@ -2359,7 +2445,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/fcc940c4d792058d.webp"
+    "img": "img/u/fcc940c4d792058d.webp",
+    "notas": "pera, nube de azúcar, crema de vainilla|chicle, gominola, caramelo|azúcar, haba tonka, sándalo, pachulí, cashmeran"
   },
   {
     "nombre": "D. Vainilla 70",
@@ -2368,7 +2455,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/b3e2d1a97f1eb9a6.webp"
+    "img": "img/u/b3e2d1a97f1eb9a6.webp",
+    "notas": "vainilla|azúcar moreno, haba tonka|ámbar, almizcle"
   },
   {
     "nombre": "D. Marshmallow",
@@ -2377,7 +2465,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/d8004108073d1b86.webp"
+    "img": "img/u/d8004108073d1b86.webp",
+    "notas": "manzana, limón, fresia, flor de nectarina|nube de azúcar, fresa, coco, azahar|vainilla, nata montada, azúcar, frambuesa, almizcle, ambroxan"
   },
   {
     "nombre": "Afeef",
@@ -2396,7 +2485,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/8d1aa600865862df.webp"
+    "img": "img/u/8d1aa600865862df.webp",
+    "notas": "higo, mandarina verde, melón, agua de coco|loto, nenúfar, jazmín|sándalo, vainilla, almizcle, ambroxan"
   },
   {
     "nombre": "Mayar Cherry Intense",
@@ -2405,7 +2495,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/aad68e9567766b8f.webp"
+    "img": "img/u/aad68e9567766b8f.webp",
+    "notas": "fresa, bergamota|cereza, cacao|vainilla, pachulí, ámbar"
   },
   {
     "nombre": "Mayar",
@@ -2414,7 +2505,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/b9f1bdb80c6d33af.webp"
+    "img": "img/u/b9f1bdb80c6d33af.webp",
+    "notas": "lichi, frambuesa, hoja de violeta|rosa blanca, peonía, jazmín|almizcle, vainilla"
   },
   {
     "nombre": "Asad",
@@ -2423,8 +2515,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Hombre",
     "familia": "Especiado",
-    "descripcion": "Intenso y masculino desde el primer momento. La pimienta negra, la piña y el tabaco abren paso a un corazón de pachulí, café e iris, y a un fondo de vainilla, ámbar, maderas secas, benjuí y láudano. Perfecto para la noche y los días frescos.",
-    "img": "img/bff21a587371724a.webp"
+    "descripcion": "Intenso y masculino desde el primer momento. La pimienta negra, la piña y el tabaco abren paso a un corazón de pachulí, café e iris, y a un fondo de vainilla, ámbar, maderas secas, benjuí y ládano. Perfecto para la noche y los días frescos.",
+    "img": "img/u/asad-limpia.webp"
   },
   {
     "nombre": "Asad Zanzibar",
@@ -2473,9 +2565,9 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Especiado",
-    "descripcion": "Intenso y masculino desde el primer momento. La pimienta negra, la piña y el tabaco abren paso a un corazón de pachulí, café e iris, y a un fondo de vainilla, ámbar, maderas secas, benjuí y láudano. Perfecto para la noche y los días frescos.",
+    "descripcion": "Intenso y masculino desde el primer momento. La pimienta negra, la piña y el tabaco abren paso a un corazón de pachulí, café e iris, y a un fondo de vainilla, ámbar, maderas secas, benjuí y ládano. Perfecto para la noche y los días frescos.",
     "topVenta": true,
-    "img": "img/bff21a587371724a.webp"
+    "img": "img/u/asad-limpia.webp"
   },
   {
     "nombre": "Ameerat",
@@ -2484,7 +2576,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/aed762f005bfee19.webp"
+    "img": "img/u/aed762f005bfee19.webp",
+    "notas": "cítricos, bergamota|almizcle blanco, aloe vera|jazmín, almizcle, maderas, oud"
   },
   {
     "nombre": "Ameerat Al Arab",
@@ -2493,7 +2586,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6a8b0d3c42a7950f.webp"
+    "img": "img/u/6a8b0d3c42a7950f.webp",
+    "notas": "cítricos, bergamota|almizcle blanco, aloe vera|jazmín, almizcle, maderas, oud"
   },
   {
     "nombre": "Pack 4 Asad",
@@ -2514,7 +2608,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Amaderado / Oud",
-    "img": "img/u/7c848933e58b3a7d.webp"
+    "img": "img/u/7c848933e58b3a7d.webp",
+    "notas": "lichi, grosella negra, manzana, limón|violeta, rosa, jazmín|ámbar, vainilla, almizcle, cedro"
   },
   {
     "nombre": "Club de Nuit Milestone",
@@ -2544,7 +2639,7 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Hombre",
     "familia": "Cítrico / Fresco",
-    "descripcion": "Fresco, aromático y muy versátil. Pomelo, limón, menta, pimienta rosa y cilantro en la salida; jengibre, melón, nuez moscada y jazmín en el corazón; y sándalo, ámbar, incienso, cedro, pachulí y láudano en el fondo. Perfecto para el trabajo y los meses cálidos.",
+    "descripcion": "Fresco, aromático y muy versátil. Pomelo, limón, menta, pimienta rosa y cilantro en la salida; jengibre, melón, nuez moscada y jazmín en el corazón; y sándalo, ámbar, incienso, cedro, pachulí y ládano en el fondo. Perfecto para el trabajo y los meses cálidos.",
     "img": "img/u/7b9a3b494c3306fe.webp"
   },
   {
@@ -2593,8 +2688,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Unisex",
     "familia": "Cuero / Intenso",
-    "descripcion": "Para conocer sus notas exactas y saber si encaja con lo que buscas, escríbenos por WhatsApp y te asesoramos personalmente.",
-    "img": "img/u/0a64b7b725a35432.webp"
+    "img": "img/u/0a64b7b725a35432.webp",
+    "notas": "bergamota, manzana, sal|jazmín, lirio, frutos rojos, ylang-ylang|almizcle, haba tonka, vainilla"
   },
   {
     "nombre": "Oud Mood",
@@ -2613,7 +2708,8 @@ const productosData = [
     "categoria": "Mini 35ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/a24c8f62ecec6da5.webp"
+    "img": "img/u/a24c8f62ecec6da5.webp",
+    "notas": "fruta de la pasión, mandarina, notas ozónicas|azahar, rosa, frambuesa, sal|almizcle, vainilla, praliné, caramelo"
   },
   {
     "nombre": "Bourboun",
@@ -2632,8 +2728,8 @@ const productosData = [
     "categoria": "Mini 35ml",
     "genero": "Hombre",
     "familia": "Especiado",
-    "descripcion": "Para conocer sus notas exactas y saber si encaja con lo que buscas, escríbenos por WhatsApp y te asesoramos personalmente. Formato prueba (decant), pensado para conocer la fragancia antes de adquirir el tamaño completo.",
-    "img": "img/u/bc330a02a707744a.webp"
+    "img": "img/u/bc330a02a707744a.webp",
+    "notas": "pomelo, cardamomo, pimienta rosa|nardo, notas solares, artemisa|ámbar, cashmeran, cuero, ládano"
   },
   {
     "nombre": "Fakhar",
@@ -2642,8 +2738,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Hombre",
     "familia": "Especiado",
-    "descripcion": "Para conocer sus notas exactas y saber si encaja con lo que buscas, escríbenos por WhatsApp y te asesoramos personalmente.",
-    "img": "img/u/bc330a02a707744a.webp"
+    "img": "img/u/bc330a02a707744a.webp",
+    "notas": "notas afrutadas, lirio, granada, aldehídos|nardo, jazmín, gardenia, ylang-ylang, rosa, madreselva, peonía|vainilla, almizcle blanco, sándalo, ambroxan"
   },
   {
     "nombre": "Hayaati Florence Lattafa",
@@ -2652,7 +2748,8 @@ const productosData = [
     "categoria": "Mini 35ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/20d9bca1616b47f7.webp"
+    "img": "img/u/20d9bca1616b47f7.webp",
+    "notas": "lichi, pomelo, grosella roja|rosa, melocotón, cedro|vainilla, praliné, ámbar"
   },
   {
     "nombre": "Gissah",
@@ -2681,8 +2778,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Hombre",
     "familia": "Cítrico / Fresco",
-    "descripcion": "Para conocer sus notas exactas y saber si encaja con lo que buscas, escríbenos por WhatsApp y te asesoramos personalmente.",
-    "img": "img/u/d73e34a4e004e593.webp"
+    "img": "img/u/d73e34a4e004e593.webp",
+    "notas": "cítricos|notas marinas|notas frescas"
   },
   {
     "nombre": "Me",
@@ -2691,7 +2788,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/144c0cb21445ac27.webp"
+    "img": "img/u/144c0cb21445ac27.webp",
+    "notas": "grosella negra, bergamota|rosa, jazmín, fresia|pachulí, vainilla, ambroxan"
   },
   {
     "nombre": "So Cute",
@@ -2700,7 +2798,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/b6f70829ae38fa44.webp"
+    "img": "img/u/b6f70829ae38fa44.webp",
+    "notas": "notas afrutadas, cítricos, jazmín|notas afrutadas, maderas, notas florales|notas dulces, ámbar, maderas"
   },
   {
     "nombre": "Andaleeb",
@@ -2709,7 +2808,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/5832e6c87588870e.webp"
+    "img": "img/u/5832e6c87588870e.webp",
+    "notas": "naranja, mandarina, bergamota|jazmín, rosa|pachulí, sándalo, vetiver"
   },
   {
     "nombre": "Atlantis",
@@ -2718,8 +2818,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Cítrico / Fresco",
-    "descripcion": "Para conocer sus notas exactas y saber si encaja con lo que buscas, escríbenos por WhatsApp y te asesoramos personalmente.",
-    "img": "img/u/e292e7ce57ef61ac.webp"
+    "img": "img/u/e292e7ce57ef61ac.webp",
+    "notas": "mandarina, naranja, limón|sandía, coco|cacao, maderas ambaradas, ámbar gris"
   },
   {
     "nombre": "Esta Flor",
@@ -2728,7 +2828,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/bcc6f196b86a8f8a.webp"
+    "img": "img/u/bcc6f196b86a8f8a.webp",
+    "notas": "piña, bergamota, mandarina, jacinto|mora, iris, jazmín, pimienta rosa|almizcle, oud, sándalo, ámbar, vainilla"
   },
   {
     "nombre": "Island",
@@ -2738,7 +2839,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/6a1c8d8fb294a50b.webp"
+    "img": "img/u/6a1c8d8fb294a50b.webp",
+    "notas": "melocotón, frutos del bosque|rosa|almizcle"
   },
   {
     "nombre": "Flash Kissing",
@@ -2747,7 +2849,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/9f53691a1e754415.webp"
+    "img": "img/u/9f53691a1e754415.webp",
+    "notas": "azafrán, almendra amarga|jazmín egipcio, cedro|ámbar gris, ambroxan, almizcle"
   },
   {
     "nombre": "Dalal",
@@ -2756,7 +2859,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d48ae01a9d69e8af.webp"
+    "img": "img/u/d48ae01a9d69e8af.webp",
+    "notas": "manzana, mandarina|ylang-ylang, jazmín, azahar|vainilla, almizcle blanco, musgo de roble"
   },
   {
     "nombre": "Kenzie Vainilla",
@@ -2765,7 +2869,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/b3c289a962acdc47.webp"
+    "img": "img/u/b3c289a962acdc47.webp",
+    "notas": "vainilla, pera, melocotón|praliné, azahar|sándalo, almizcle, ámbar"
   },
   {
     "nombre": "Nitro White",
@@ -2813,7 +2918,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/c22573ab684fc72e.webp"
+    "img": "img/u/c22573ab684fc72e.webp",
+    "notas": "rosa|jazmín, pimienta rosa|vainilla, almizcle"
   },
   {
     "nombre": "You",
@@ -2822,7 +2928,8 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/3b6b147e84cb8271.webp"
+    "img": "img/u/3b6b147e84cb8271.webp",
+    "notas": "notas aromáticas, cítricos, lavanda|notas florales, notas afrutadas, maderas|ámbar, almizcle, notas dulces"
   },
   {
     "nombre": "Veneno Blanco",
@@ -2832,7 +2939,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6b3baaaa242ea693.webp"
+    "img": "img/u/6b3baaaa242ea693.webp",
+    "notas": "neroli, bergamota, leche|flores blancas, flor de tiaré, ylang-ylang|guayaco, coco, ládano, vainilla"
   },
   {
     "nombre": "Veneno Scarlet",
@@ -2842,7 +2950,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/2f9479edc1777721.webp"
+    "img": "img/u/2f9479edc1777721.webp",
+    "notas": "fresa, mora, caramelo|cedro, frambuesa, canela|cuero, caramelo, pachulí, vainilla, haba tonka, abeto"
   },
   {
     "nombre": "Pack de Yara",
@@ -2861,7 +2970,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/9133170bf5918873.webp"
+    "img": "img/u/9133170bf5918873.webp",
+    "notas": "notas verdes, pachulí, iris|mimosa, pachulí|pachulí, nube de azúcar, civeta"
   },
   {
     "nombre": "Hayaati",
@@ -2892,7 +3002,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/fa846846be86dd56.webp"
+    "img": "img/u/fa846846be86dd56.webp",
+    "notas": "fruta de la pasión, melocotón, pera, frambuesa, grosella negra|lirio de los valles|almizcle, sándalo, vainilla, pachulí"
   },
   {
     "nombre": "Lord Of Flames",
@@ -2901,7 +3012,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f1be8de3d0665496.webp"
+    "img": "img/u/f1be8de3d0665496.webp",
+    "notas": "romero, bergamota, grosella negra|vodka, frambuesa, albahaca|pachulí, ámbar, incienso, almizcle"
   },
   {
     "nombre": "Lattafa Yara Tous Estuche",
@@ -2919,7 +3031,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/0545456bb3e42fc8.webp"
+    "img": "img/u/0545456bb3e42fc8.webp",
+    "notas": "pera, mandarina|gardenia, jazmín, lirio de los valles|cedro, almizcle"
   },
   {
     "nombre": "Fragrance World Nudo Green Iris",
@@ -2928,7 +3041,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/ae44f2570a21e1e0.webp"
+    "img": "img/u/ae44f2570a21e1e0.webp",
+    "notas": "limón, mandarina|notas florales|maderas, vainilla, almizcle, ámbar"
   },
   {
     "nombre": "Red Sky",
@@ -2937,7 +3051,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/69dba7d4af14d74f.webp"
+    "img": "img/u/69dba7d4af14d74f.webp",
+    "notas": "almendra amarga, bergamota|ylang-ylang, rosa, peonía|cumarina, vainilla"
   },
   {
     "nombre": "Arabiyat Azúcar Mango Affogato",
@@ -2946,7 +3061,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/75ba96965f313dc6.webp"
+    "img": "img/u/75ba96965f313dc6.webp",
+    "notas": "nuez moscada, mango, clavo|azafrán, cuero, ámbar, musgo|pachulí, vetiver, cipriol"
   },
   {
     "nombre": "Rey De Arabia",
@@ -2965,7 +3081,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/e2896d5f99c76cd8.webp"
+    "img": "img/u/e2896d5f99c76cd8.webp",
+    "notas": "caramelo, leche|notas dulces, lirio de los valles|vainilla, almizcle, praliné"
   },
   {
     "nombre": "Home Air Freshener Bianco Latte DE 12 PIEZA",
@@ -2983,7 +3100,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/e25b6bf4e0006ddb.webp"
+    "img": "img/u/e25b6bf4e0006ddb.webp",
+    "notas": "pimienta negra, bergamota, azafrán|cashmeran, ambroxan, notas empolvadas|almizcle, sándalo"
   },
   {
     "nombre": "Urban Woman Paradise",
@@ -2992,7 +3110,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/26a49dfc286b34dd.webp"
+    "img": "img/u/26a49dfc286b34dd.webp",
+    "notas": "agua de coco|iris, jazmín|sándalo, vainilla, ámbar"
   },
   null /* Golden Elixir Reserva Riff  quitado: repetido de #260 */,
   {
@@ -3002,7 +3121,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/f7143b32b085f79d.webp"
+    "img": "img/u/f7143b32b085f79d.webp",
+    "notas": "coco, heliotropo|vainilla, almendra|palo santo, almizcle"
   },
   {
     "nombre": "Fursan White",
@@ -3011,7 +3131,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8797c9963d44c126.webp"
+    "img": "img/u/8797c9963d44c126.webp",
+    "notas": "bergamota, jazmín|coco, almizcle, almendra|vainilla, cedro, nuez moscada"
   },
   {
     "nombre": "Cofee Blend Maison Asrar",
@@ -3020,7 +3141,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/2c042342cac05938.webp"
+    "img": "img/u/2c042342cac05938.webp",
+    "notas": "almendra, leche, café|flores blancas, ámbar, regaliz|almizcle, caramelo, frutos secos, vainilla"
   },
   {
     "nombre": "Jean Lowe Fraiche Maison Alambra",
@@ -3029,8 +3151,9 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Oriental",
-    "descripcion": "Una mezcla original de frescura y calidez. Melón, jengibre, nuez moscada y jazmín se funden con un fondo amaderado de láudano, pachulí, sándalo, cedro y ámbar. Elegante y diferente, sirve tanto de día como de noche.",
-    "img": "img/u/d4a39f437d7aede5.webp"
+    "descripcion": "Una mezcla original de frescura y calidez. Melón, jengibre, nuez moscada y jazmín se funden con un fondo amaderado de ládano, pachulí, sándalo, cedro y ámbar. Elegante y diferente, sirve tanto de día como de noche.",
+    "img": "img/u/d4a39f437d7aede5.webp",
+    "notas": "ládano, pachulí, sándalo|melón, jengibre, nuez moscada, jazmín|ámbar, cedro"
   },
   {
     "nombre": "Vulcan Feu French Avenew",
@@ -3039,7 +3162,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f6459be7cd99e66f.webp"
+    "img": "img/u/f6459be7cd99e66f.webp",
+    "notas": "mango, jengibre, limón, frutos rojos|cumarina, jazmín, cedro|almizcle, oud, ámbar, cipriol"
   },
   {
     "nombre": "Paris Corner Indoor",
@@ -3048,7 +3172,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/b0809cae9c0b33a9.webp"
+    "img": "img/u/b0809cae9c0b33a9.webp",
+    "notas": "clementina, naranja|maderas, manzana, pimienta negra|neroli, ámbar, almizcle blanco"
   },
   {
     "nombre": "Vanilla Freak",
@@ -3057,7 +3182,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/ddcef314a1e78262.webp"
+    "img": "img/u/ddcef314a1e78262.webp",
+    "notas": "bizcocho|azúcar, glaseado, almendra, canela|mantequilla, vainilla, almizcle"
   },
   {
     "nombre": "Odyssey Go Mango",
@@ -3066,7 +3192,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/aa962c532120a6ba.webp"
+    "img": "img/u/aa962c532120a6ba.webp",
+    "notas": "jengibre, limón, pimienta rosa, flores blancas|mango, haba tonka, maderas|ámbar, guayaco, almizcle, frutos secos, vainilla"
   },
   {
     "nombre": "Hawas Reina",
@@ -3075,7 +3202,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/dc53e888c8f74866.webp"
+    "img": "img/u/dc53e888c8f74866.webp",
+    "notas": "albaricoque, pera, canela|jazmín, frangipani, azahar, coco, café|vainilla, almizcle blanco, sándalo, ámbar, azúcar"
   },
   null /* Mezcla De Café Maison EUA Asrar 100ml quitado: repetido de #117 */,
   {
@@ -3085,7 +3213,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/0046b54df0584603.webp"
+    "img": "img/u/0046b54df0584603.webp",
+    "notas": "heliotropo, orquídea, mandarina|notas dulces, frutas tropicales|vainilla, almizcle, sándalo"
   },
   {
     "nombre": "Choco Overdose Lattafa",
@@ -3094,7 +3223,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/17d377a676eb970e.webp"
+    "img": "img/u/17d377a676eb970e.webp",
+    "notas": "chocolate|bizcocho, cacao|vainilla, benjuí, caramelo"
   },
   {
     "nombre": "Nudo Exotic",
@@ -3103,7 +3233,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/ff88c33e0ff7232c.webp"
+    "img": "img/u/ff88c33e0ff7232c.webp",
+    "notas": "frutos rojos, pimienta negra, pimienta rosa|coñac|vainilla, tabaco"
   },
   {
     "nombre": "Nasmaat",
@@ -3112,7 +3243,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/07265fc024ecdf45.webp"
+    "img": "img/u/07265fc024ecdf45.webp",
+    "notas": "grosella negra, piña, albaricoque|magnolia, jazmín, ciclamen, azahar|vainilla, cashmeran, sándalo, caramelo"
   },
   {
     "nombre": "Lattafa Angham Second",
@@ -3121,7 +3253,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/4ea62b1d0a318f89.webp"
+    "img": "img/u/4ea62b1d0a318f89.webp",
+    "notas": "flor de peral, bergamota|azahar, praliné, peonía|ambroxan, vainilla, haba tonka, almizcle"
   },
   {
     "nombre": "Emper Floretta Jouri",
@@ -3130,7 +3263,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/7100327375b063ce.webp"
+    "img": "img/u/7100327375b063ce.webp",
+    "notas": "grosella negra, pera|iris, jazmín, azahar|praliné, vainilla, pachulí, haba tonka"
   },
 
   {
@@ -3150,7 +3284,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/1782db5ae201a36b.webp"
+    "img": "img/u/1782db5ae201a36b.webp",
+    "notas": "castaña, especias, elemí|salvia, lavanda|vainilla, oud, guayaco, cuero"
   },
   {
     "nombre": "Lattafa Sehr",
@@ -3159,7 +3294,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/e8f216e375a156d9.webp"
+    "img": "img/u/e8f216e375a156d9.webp",
+    "notas": "almendra, canela|jazmín|vainilla, haba tonka, ámbar"
   },
   {
     "nombre": "Obsidian",
@@ -3168,7 +3304,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a7e44a79de8df7b1.webp"
+    "img": "img/u/a7e44a79de8df7b1.webp",
+    "notas": "pomelo, aldehídos, bergamota|mirra, ládano, jazmín|haba tonka, ámbar, vainilla"
   },
   {
     "nombre": "Dark Door Sport",
@@ -3178,7 +3315,8 @@ const productosData = [
     "genero": "Hombre",
     "familia": "Cítrico / Fresco",
     "descripcion": "Fresco, limpio y con un fondo amaderado. Abre con cítricos luminosos, pasa a un corazón de elemí y pimienta rosa, y termina en maderas, incienso y ámbar. Versátil para el día a día, desde primavera hasta otoño.",
-    "img": "img/u/a0ee256a79bb86fd.webp"
+    "img": "img/u/a0ee256a79bb86fd.webp",
+    "notas": "limón, bergamota|elemí, pimienta rosa|maderas, incienso, ámbar"
   },
   {
     "nombre": "Glacier Ultra",
@@ -3197,7 +3335,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/71e3195756f5dedd.webp"
+    "img": "img/u/71e3195756f5dedd.webp",
+    "notas": "fresa, mora, caramelo|frambuesa, cedro, canela|cuero, caramelo, vainilla, pachulí, haba tonka, abeto"
   },
   {
     "nombre": "Ana Abiyadh Passion",
@@ -3206,7 +3345,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a60e3320d6889a49.webp"
+    "img": "img/u/a60e3320d6889a49.webp",
+    "notas": "bergamota, fruta de la pasión|cashmeran|vainilla, haba tonka, almizcle"
   },
   {
     "nombre": "Al Haramain Amber Oud Gold Edition",
@@ -3226,7 +3366,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/05e006ac4a7eda6f.webp"
+    "img": "img/u/05e006ac4a7eda6f.webp",
+    "notas": "pimienta rosa, bergamota, lavanda, elemí|geranio, vainilla, iris, leche|haba tonka, cedro, vetiver"
   },
   {
     "nombre": "Rasasi Hawas Pink For Her",
@@ -3235,7 +3376,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/76da3cce187e1d71.webp"
+    "img": "img/u/76da3cce187e1d71.webp",
+    "notas": "neroli, canela, nuez moscada|azahar, nardo, nube de azúcar|algodón de azúcar, vainilla, haba tonka"
   },
   {
     "nombre": "Arabiyat Prestige Marwa",
@@ -3244,7 +3386,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6aacd391ea5313f4.webp"
+    "img": "img/u/6aacd391ea5313f4.webp",
+    "notas": "bergamota, limón, naranja|canela, jengibre, neroli|ambroxan, té, guayaco, incienso"
   },
   {
     "nombre": "Asdaaf Badria",
@@ -3253,7 +3396,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/0eebe880dc38725b.webp"
+    "img": "img/u/0eebe880dc38725b.webp",
+    "notas": "manzana, bergamota, limón|lirio de los valles, jazmín, rosa|almizcle, cedro, ámbar"
   },
   {
     "nombre": "Lattafa Tharwah Silver",
@@ -3262,7 +3406,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/4951fcda53cede6b.webp"
+    "img": "img/u/4951fcda53cede6b.webp",
+    "notas": "menta, bergamota|salvia, lavanda|cedro, almizcle, vetiver"
   },
   {
     "nombre": "Ajwaa",
@@ -3271,7 +3416,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d1a9984358a52c4d.webp"
+    "img": "img/u/d1a9984358a52c4d.webp",
+    "notas": "notas afrutadas|rosa, jazmín|vainilla, almizcle, ámbar, cedro"
   },
   {
     "nombre": "Burj Al Shiekh",
@@ -3280,7 +3426,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/493cc29f7ee2891b.webp"
+    "img": "img/u/493cc29f7ee2891b.webp",
+    "notas": "mandarina, bergamota, jengibre, pimienta rosa|oud, rosa, jazmín, azahar, especias|ámbar, sándalo, vainilla, haba tonka, almizcle, pachulí"
   },
   {
     "nombre": "Magnetiq Aromatix X Frehc Avenue",
@@ -3299,7 +3446,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/19975d8534444c4e.webp"
+    "img": "img/u/19975d8534444c4e.webp",
+    "notas": "frutos rojos, ruibarbo, lichi|rosa, incienso, cedro|vainilla, almizcle, ámbar gris"
   },
   {
     "nombre": "Infinito Plata",
@@ -3308,7 +3456,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Amaderado / Oud",
-    "img": "img/u/9df1fadedc88009c.webp"
+    "img": "img/u/9df1fadedc88009c.webp",
+    "notas": "bergamota, jengibre, pomelo|rosa, geranio, manzana, cardamomo|cedro, vetiver, cashmeran"
   },
   {
     "nombre": "Rayhaan Lion",
@@ -3317,7 +3466,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/9afa2ba825701bba.webp"
+    "img": "img/u/9afa2ba825701bba.webp",
+    "notas": "pera, lavanda, menta, bergamota|canela, salvia, comino|vainilla, ámbar, pachulí, cedro"
   },
   null /* Obsidiana Francés Avenue 100ml quitado: repetido de #134 */,
   {
@@ -3327,7 +3477,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/f5a6f3100ae5c7bc.webp"
+    "img": "img/u/f5a6f3100ae5c7bc.webp",
+    "notas": "mango, pimienta negra, mora|loto, iris, jazmín|vainilla, pachulí"
   },
   {
     "nombre": "Velvet Musk",
@@ -3336,7 +3487,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8bcff30208415d47.webp"
+    "img": "img/u/8bcff30208415d47.webp",
+    "notas": "almizcle blanco, té|iris, vainilla|cedro, ámbar"
   },
   null /* RAYHAAN 100ml quitado: repetido de #589 */,
   {
@@ -3346,7 +3498,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6f8817f4592c315e.webp"
+    "img": "img/u/6f8817f4592c315e.webp",
+    "notas": "chocolate, vainilla|leche|almizcle"
   },
   {
     "nombre": "Imaginari Jacques Yves",
@@ -3355,7 +3508,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a61e6828239042da.webp"
+    "img": "img/u/a61e6828239042da.webp",
+    "notas": "cidra, bergamota, naranja|neroli, canela, jengibre|guayaco, té"
   },
   {
     "nombre": "Imperial Blue Riffs",
@@ -3364,7 +3518,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/77c0174fde5de71a.webp"
+    "img": "img/u/77c0174fde5de71a.webp",
+    "notas": "limón, manzana, menta|geranio, vetiver, musgo|vainilla, haba tonka, cedro"
   },
   {
     "nombre": "Armaf Mirage Man",
@@ -3383,7 +3538,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d2503bcc605dde3f.webp"
+    "img": "img/u/d2503bcc605dde3f.webp",
+    "notas": "fresa, frambuesa, coco, praliné|azahar, leche condensada, caramelo, flores blancas|vainilla, haba tonka, almizcle, sándalo"
   },
   {
     "nombre": "Philos Rosso de Maison Alhambra",
@@ -3392,7 +3548,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/e91bf336da927c8e.webp"
+    "img": "img/u/e91bf336da927c8e.webp",
+    "notas": "frambuesa, limón|jazmín, rosa|ámbar, vainilla, almizcle"
   },
   {
     "nombre": "Aribiyat Sugar",
@@ -3401,7 +3558,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/7a24e410e0b554fd.webp"
+    "img": "img/u/7a24e410e0b554fd.webp",
+    "notas": "leche de coco, nuez pecana, mantequilla|avellana, almendra, frutos secos, notas empolvadas|avellana, vainilla, ámbar gris"
   },
   {
     "nombre": "Night Club Silky",
@@ -3410,7 +3568,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/3b84edffdea09467.webp"
+    "img": "img/u/3b84edffdea09467.webp",
+    "notas": "magnolia, osmanto, azafrán|nardo, pachulí, fruta de la pasión, oud|almizcle, vainilla, ambroxan, incienso, cedro, mirra"
   },
   
   {
@@ -3420,7 +3579,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Cítrico / Fresco",
-    "img": "img/u/f95a0800f17d424f.webp"
+    "img": "img/u/f95a0800f17d424f.webp",
+    "notas": "naranja sanguina, melón, limón|sandía, coco|madera ambarada, cacao, notas marinas"
   },
   {
     "nombre": "Néctar De Eccasy",
@@ -3429,7 +3589,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/1e4ef8602dc37771.webp"
+    "img": "img/u/1e4ef8602dc37771.webp",
+    "notas": "acai, arándano|fresia, lirio de los valles|notas dulces, ámbar, cedro"
   },
   null /* Dulce Caramelo 100ml quitado: repetido de #319 */,
   {
@@ -3439,7 +3600,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/47314f0bd7925c59.webp"
+    "img": "img/u/47314f0bd7925c59.webp",
+    "notas": "caramelo, azúcar moreno, galleta|vainilla, toffee, ámbar|almizcle blanco, praliné"
   },
   {
     "nombre": "Elysia Pista Sundae",
@@ -3448,7 +3610,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/9f640f16be89c08c.webp"
+    "img": "img/u/9f640f16be89c08c.webp",
+    "notas": "pistacho, avellana, cardamomo, ron|pera, frambuesa, jazmín|vainilla, nube de azúcar"
   },
   {
     "nombre": "Le Falcone Juman Precious Juman",
@@ -3457,7 +3620,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/5c1ed916324f48e1.webp"
+    "img": "img/u/5c1ed916324f48e1.webp",
+    "notas": "grosella negra, frambuesa|ron|vainilla"
   },
   {
     "nombre": "Hulm",
@@ -3466,7 +3630,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/3f5ac64ad4ea5ff8.webp"
+    "img": "img/u/3f5ac64ad4ea5ff8.webp",
+    "notas": "frambuesa, melocotón, rosa de mayo, ciruela|peonía, nardo, raíz de iris|almizcle blanco"
   },
   {
     "nombre": "Caramelo Fundido",
@@ -3475,7 +3640,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/f0a1e6b6205421e2.webp"
+    "img": "img/u/f0a1e6b6205421e2.webp",
+    "notas": "chocolate blanco|caramelo, leche|azúcar moreno, vainilla, praliné"
   },
   {
     "nombre": "Milky Way Maison Asrar",
@@ -3484,7 +3650,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/9940dee07be7cedb.webp"
+    "img": "img/u/9940dee07be7cedb.webp",
+    "notas": "leche, caramelo, ciruela|cashmeran, jazmín, iris, ylang-ylang|sándalo, vainilla, haba tonka"
   },
   {
     "nombre": "Top G By Gulf Orchid",
@@ -3493,8 +3660,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Oriental",
-    "descripcion": "Para conocer sus notas exactas y saber si encaja con lo que buscas, escríbenos por WhatsApp y te asesoramos personalmente.",
-    "img": "img/u/33cf11061a03f185.webp"
+    "img": "img/u/33cf11061a03f185.webp",
+    "notas": "mandarina, naranja, bergamota, piña, menta|cardamomo, pachulí|ante, ámbar, almizcle"
   },
   {
     "nombre": "Lattafa Pride Al Qiam Gold",
@@ -3503,7 +3670,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8b021397d83827dd.webp"
+    "img": "img/u/8b021397d83827dd.webp",
+    "notas": "azafrán, frambuesa|pachulí, cuero|ámbar, oud, guayaco, vetiver, benjuí"
   },
   {
     "nombre": "Al Dur Al Maknoon Silver",
@@ -3522,7 +3690,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/26b564d0c695c819.webp"
+    "img": "img/u/26b564d0c695c819.webp",
+    "notas": "bergamota, menta|té, jengibre, lavanda|ambroxan, canela, incienso"
   },
   {
     "nombre": "Rasasi Hawas Chrome",
@@ -3541,7 +3710,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/773ed4dddf2b38fa.webp"
+    "img": "img/u/773ed4dddf2b38fa.webp",
+    "notas": "bergamota, jengibre|pomelo|ambroxan, almizcle"
   },
   {
     "nombre": "Dark Door Intense Maison",
@@ -3570,7 +3740,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d9854aece054a6cf.webp"
+    "img": "img/u/d9854aece054a6cf.webp",
+    "notas": "caramelo, pera, néctar, naranja|lirio de los valles, jazmín, leche|benjuí, almizcle, ambroxan, vainilla"
   },
   {
     "nombre": "Lattafa Al Noble Ameer",
@@ -3579,7 +3750,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Amaderado / Oud",
-    "descripcion": "Especiado, amaderado y con mucha presencia. Manzana, pimienta rosa y romero en la salida; clavo y flores en el corazón; y oud, pachulí, láudano, vetiver y ciprés en el fondo. Cálido y elegante, perfecto para otoño, invierno y la noche.",
+    "descripcion": "Especiado, amaderado y con mucha presencia. Manzana, pimienta rosa y romero en la salida; clavo y flores en el corazón; y oud, pachulí, ládano, vetiver y ciprés en el fondo. Cálido y elegante, perfecto para otoño, invierno y la noche.",
     "img": "img/u/4f8daa99b8a1a5a2.webp"
   },
   {
@@ -3599,7 +3770,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/386a2e85fc0156af.webp"
+    "img": "img/u/386a2e85fc0156af.webp",
+    "notas": "romero, cedro, bergamota, limón|especias, cedro, guayaco|resinas, ámbar, almizcle"
   },
   null /* Check Mate Reina 100ml quitado: repetido de #591 */,
   {
@@ -3609,7 +3781,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/1c0f6c1c6ef2c4f8.webp"
+    "img": "img/u/1c0f6c1c6ef2c4f8.webp",
+    "notas": "cacao, avellana, naranja|ámbar, cashmeran, mirra|almizcle, sándalo, haba tonka, vainilla"
   },
   {
     "nombre": "Ombre Dor Armaf",
@@ -3618,7 +3791,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6c139cb089ec3a3f.webp"
+    "img": "img/u/6c139cb089ec3a3f.webp",
+    "notas": "lima, almizcle|notas metálicas, azafrán, iris, rosa|incienso, maderas, ámbar"
   },
   {
     "nombre": "Infinity Gold",
@@ -3627,7 +3801,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/dcd4e97a4a386479.webp"
+    "img": "img/u/dcd4e97a4a386479.webp",
+    "notas": "flores blancas, manzana|flores blancas, notas empolvadas|notas animales, almizcle"
   },
   {
     "nombre": "Spectre Riffs Surge",
@@ -3636,7 +3811,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/7056bd05ad4276a3.webp"
+    "img": "img/u/7056bd05ad4276a3.webp",
+    "notas": "pomelo, pimienta rosa, limón|vetiver, maderas secas, salvia|almizcle, ámbar, cuero"
   },
   {
     "nombre": "Pear Potion",
@@ -3645,7 +3821,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/7aad4381ad681b70.webp"
+    "img": "img/u/7aad4381ad681b70.webp",
+    "notas": "pera, manzana|jazmín, caramelo|frambuesa, almizcle"
   },
   {
     "nombre": "Eternal Oud",
@@ -3654,7 +3831,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Oriental",
-    "descripcion": "Ambarado, empolvado y cálido. Ciruela y pomelo en la salida; heliotropo y orquídea en el corazón; y ámbar, benjuí, vainilla, láudano, haba tonka y oud en el fondo. Envolvente y duradero, ideal para noches y los meses fríos.",
+    "descripcion": "Ambarado, empolvado y cálido. Ciruela y pomelo en la salida; heliotropo y orquídea en el corazón; y ámbar, benjuí, vainilla, ládano, haba tonka y oud en el fondo. Envolvente y duradero, ideal para noches y los meses fríos.",
     "img": "img/u/0cb9a07d822537fb.webp"
   },
   {
@@ -3664,7 +3841,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/28788c3e82363d37.webp"
+    "img": "img/u/28788c3e82363d37.webp",
+    "notas": "azahar, jazmín|rosa, notas florales|notas empolvadas, almizcle blanco"
   },
   {
     "nombre": "Shaheen La Falcone",
@@ -3673,7 +3851,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/7fa1d3ef332ecdfc.webp"
+    "img": "img/u/7fa1d3ef332ecdfc.webp",
+    "notas": "piña, manzana, mandarina, limón, pomelo, bergamota|vainilla, cedro, jazmín|ámbar gris, almizcle, cuero, pachulí"
   },
   {
     "nombre": "Nitro Negro",
@@ -3712,7 +3891,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/0d78daa3ddd3196f.webp"
+    "img": "img/u/0d78daa3ddd3196f.webp",
+    "notas": "piña, pomelo|higo, lavanda|vainilla, haba tonka, pachulí"
   },
   {
     "nombre": "Odyssey Homme",
@@ -3731,7 +3911,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a79c5efb8495e2ce.webp"
+    "img": "img/u/a79c5efb8495e2ce.webp",
+    "notas": "limón, bergamota|notas ozónicas, geranio, salvia|musgo, almizcle, ámbar"
   },
   {
     "nombre": "Armaf Odyssey Aoud",
@@ -3760,7 +3941,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/0800fdefd1991428.webp"
+    "img": "img/u/0800fdefd1991428.webp",
+    "notas": "davana, ciruela|siempreviva|vainilla, bálsamo de Tolú, tabaco"
   },
   null /* Arte del Universo 100ml quitado: repetido de #348 */,
   {
@@ -3771,7 +3953,8 @@ const productosData = [
     "genero": "Hombre",
     "familia": "Cítrico / Fresco",
     "descripcion": "Cítrico, luminoso y muy limpio. Limón de Calabria y mandarina siciliana en la salida, un toque suave y dulce en el corazón, y un fondo amaderado que lo hace durar. Ideal para el calor, la oficina y el día a día.",
-    "img": "img/u/4151f05c3bc99ebb.webp"
+    "img": "img/u/4151f05c3bc99ebb.webp",
+    "notas": "limón, mandarina, bergamota, cardamomo, pimienta rosa, canela|ylang-ylang, azahar|vetiver, sándalo"
   },
   {
     "nombre": "Veneno Negro Francés Avenew",
@@ -3780,7 +3963,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/75b689cca64869e9.webp"
+    "img": "img/u/75b689cca64869e9.webp",
+    "notas": "manzana, canela, humo|musgo, tabaco|vainilla"
   },
   {
     "nombre": "Paquete Fakhar",
@@ -3798,7 +3982,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6522c72ec056e3a4.webp"
+    "img": "img/u/6522c72ec056e3a4.webp",
+    "notas": "limón, mandarina, bergamota, naranja sanguina, jengibre, enebro, salvia|cashmeran, notas marinas, geranio, rosa, manzana|ámbar, almizcle, sándalo"
   },
   null /* Very 100ml quitado: repetido de #133 */,
   {
@@ -3818,7 +4003,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/5fe06db87a6900d4.webp"
+    "img": "img/u/5fe06db87a6900d4.webp",
+    "notas": "jazmín|cuero, jazmín, notas dulces|pachulí, almizcle"
   },
   {
     "nombre": "Khadlaj Shiyaaka Snow",
@@ -3837,7 +4023,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Especiado",
-    "img": "img/u/bcfce08c94e67044.webp"
+    "img": "img/u/bcfce08c94e67044.webp",
+    "notas": "azafrán, bergamota|licor de ciruela, canela|ámbar, haba tonka, benjuí"
   },
   {
     "nombre": "Cassandra Diva Lumina Volaré",
@@ -3846,7 +4033,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/e7f42806a59a8494.webp"
+    "img": "img/u/e7f42806a59a8494.webp",
+    "notas": "kumquat, lima|violeta, iris, lila, jazmín, lirio de los valles|vainilla, malta, almizcle blanco, ambreta, sándalo, cedro"
   },
   {
     "nombre": "Voux Zingy Paris Corner",
@@ -3855,7 +4043,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d2b4e4aebb955e81.webp"
+    "img": "img/u/d2b4e4aebb955e81.webp",
+    "notas": "albahaca, bergamota, cidra, limón|jazmín, verbena|almizcle"
   },
   {
     "nombre": "Hawas For Him",
@@ -3884,7 +4073,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f6c54c157c265e57.webp"
+    "img": "img/u/f6c54c157c265e57.webp",
+    "notas": "pomelo, higo, bergamota|hoja de violeta, hoja de higuera, musgo de roble|almizcle, pachulí, sándalo"
   },
   {
     "nombre": "Azul Pacífico Maison",
@@ -3893,7 +4083,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8d9297292af1b2f3.webp"
+    "img": "img/u/8d9297292af1b2f3.webp",
+    "notas": "limón, mandarina, bergamota, naranja amarga, romero, lavanda|neroli, azahar, jazmín|ámbar, ambreta"
   },
   {
     "nombre": "Swiss Arabian Shaghaf Oud Tonka",
@@ -3913,7 +4104,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/c1f031bca91c51a9.webp"
+    "img": "img/u/c1f031bca91c51a9.webp",
+    "notas": "azahar|nardo, jazmín|leche"
   },
   null /* Precious Night Club  quitado: repetido de #68 */,
   {
@@ -3923,7 +4115,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f061b9dd8859b32b.webp"
+    "img": "img/u/f061b9dd8859b32b.webp",
+    "notas": "coñac, canela, ciruela|iris, mirra|haba tonka, vainilla, sándalo"
   },
   {
     "nombre": "Club de Nuit Bling",
@@ -3932,7 +4125,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/45ae51e4252d4cf7.webp"
+    "img": "img/u/45ae51e4252d4cf7.webp",
+    "notas": "cítricos||vainilla, maderas"
   },
   {
     "nombre": "Pendora Scents Wish",
@@ -3941,7 +4135,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/433656177941c7d2.webp"
+    "img": "img/u/433656177941c7d2.webp",
+    "notas": "pomelo, mora|lirio de los valles, cedro|jazmín, vetiver, almizcle"
   },
   {
     "nombre": "Raqm",
@@ -3950,7 +4145,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/096907ff70cedea8.webp"
+    "img": "img/u/096907ff70cedea8.webp",
+    "notas": "sal marina, jengibre|algas, vetiver|cedro, musgo de roble"
   },
   {
     "nombre": "Shaghaf Oud Ahmar Swiss Arabian",
@@ -3969,7 +4165,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/4a08e80bc5f60fba.webp"
+    "img": "img/u/4a08e80bc5f60fba.webp",
+    "notas": "mandarina, frutos rojos|gardenia, nardo, ylang-ylang|coco, sándalo, almizcle, maderas secas"
   },
   {
     "nombre": "Negro Árabe",
@@ -3978,7 +4175,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/85d023aade8b61d5.webp"
+    "img": "img/u/85d023aade8b61d5.webp",
+    "notas": "azafrán, bergamota|oud, rosa|caña de azúcar, haba tonka, ámbar, almizcle blanco"
   },
   {
     "nombre": "Samah Royale",
@@ -3987,7 +4185,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/24be83c1de3875ff.webp"
+    "img": "img/u/24be83c1de3875ff.webp",
+    "notas": "naranja, melón|frutos secos, fruta de la pasión, ámbar|ámbar gris, sándalo, vainilla"
   },
   {
     "nombre": "Noche De Salida Afnan",
@@ -3996,7 +4195,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f9bac84c91fe4ebe.webp"
+    "img": "img/u/f9bac84c91fe4ebe.webp",
+    "notas": "pitahaya, bergamota, coñac, lavanda, manzana|cardamomo, ante, toffee, cedro|haba tonka, maderas, ámbar gris, pachulí"
   },
   {
     "nombre": "Lionheart Heritage",
@@ -4005,8 +4205,9 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Gourmand / Vainilla",
-    "descripcion": "Fresco al principio y muy cálido al final. Menta y lavanda en la salida, vainilla y benjuí en el corazón, y miel, haba tonka y tabaco en el fondo. Seductor y con buena duración, pensado para citas, noches y otoño o invierno.",
-    "img": "img/u/cccf7902d1b8bab4.webp"
+    "descripcion": "Cálido y envolvente. Vainilla y lavanda en la salida, jengibre y cacao en el corazón, y vainilla en el fondo. Seductor, pensado para citas, noches y otoño o invierno.",
+    "img": "img/u/cccf7902d1b8bab4.webp",
+    "notas": "vainilla, lavanda|jengibre, cacao|vainilla"
   },
   {
     "nombre": "Opulence Leather de Maison Alhambra",
@@ -4015,7 +4216,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/481d9694a72e8700.webp"
+    "img": "img/u/481d9694a72e8700.webp",
+    "notas": "cardamomo|cuero, jazmín|ámbar, musgo de roble, pachulí"
   },
   {
     "nombre": "Riiffs Seasons Rise",
@@ -4024,7 +4226,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a557931b68acb8d0.webp"
+    "img": "img/u/a557931b68acb8d0.webp",
+    "notas": "azahar, pimienta rosa, nuez moscada, iris|salvia, canela, caramelo, toffee|vainilla, cashmeran, ambroxan, praliné, ámbar"
   },
   {
     "nombre": "Dusky Vanilla Pendora Scents",
@@ -4033,7 +4236,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/62f18e7ae4d616ac.webp"
+    "img": "img/u/62f18e7ae4d616ac.webp",
+    "notas": "pimienta rosa, limón, chocolate|leche, benjuí, jazmín|vainilla, sándalo, azúcar"
   },
   {
     "nombre": "Rasasi Hawas Black",
@@ -4052,7 +4256,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/da34a1e0d27556d3.webp"
+    "img": "img/u/da34a1e0d27556d3.webp",
+    "notas": "naranja amarga, petitgrain|lirio de los valles, jazmín, ylang-ylang|vainilla, benjuí"
   },
   {
     "nombre": "Ana Abiydh Coral",
@@ -4061,7 +4266,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/fcde6100376b5cb7.webp"
+    "img": "img/u/fcde6100376b5cb7.webp",
+    "notas": "sandía, melocotón, naranja|coco, flores blancas|vainilla, ámbar, almizcle"
   },
   {
     "nombre": "Armaf Nomad The Wanderer",
@@ -4070,7 +4276,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/0081e0062ab05215.webp"
+    "img": "img/u/0081e0062ab05215.webp",
+    "notas": "ciruela, manzana, azafrán, bergamota|jazmín|ámbar, almizcle, maderas"
   },
   {
     "nombre": "Lattafa Confidential Private Gold",
@@ -4079,7 +4286,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/0e29f0d6066f92cd.webp"
+    "img": "img/u/0e29f0d6066f92cd.webp",
+    "notas": "melocotón, pera, frambuesa, fruta de la pasión, grosella negra|lirio de los valles|almizcle, vainilla, sándalo, pachulí, heliotropo"
   },
   null /* Piel Opulenta de Maison Alhambra 100ml quitado: repetido de #233 */,
   
@@ -4090,8 +4298,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Amaderado / Oud",
-    "descripcion": "Para conocer sus notas exactas y saber si encaja con lo que buscas, escríbenos por WhatsApp y te asesoramos personalmente.",
-    "img": "img/u/de6d40db61eb5db8.webp"
+    "img": "img/u/de6d40db61eb5db8.webp",
+    "notas": "pomelo, bergamota, hoja de higuera|papiro, hoja de violeta|almizcle, pachulí, ambroxan"
   },
   {
     "nombre": "SUAVE INTENSE Pimienta y Bergamota",
@@ -4100,7 +4308,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Especiado",
-    "img": "img/u/35752b61aec35f3e.webp"
+    "img": "img/u/35752b61aec35f3e.webp",
+    "notas": "pimienta, bergamota|pachulí, geranio, vetiver, pimienta rosa, elemí|cedro, ládano, ambroxan"
   },
   {
     "nombre": "Armaf Infusion",
@@ -4109,7 +4318,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6e234a7a8b7684b6.webp"
+    "img": "img/u/6e234a7a8b7684b6.webp",
+    "notas": "bergamota, mandarina, pimienta rosa|lirio de los valles, peonía, té negro, especias|cedro, mate"
   },
   {
     "nombre": "Golden Hour Volaré",
@@ -4118,7 +4328,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8f300f8612b73661.webp"
+    "img": "img/u/8f300f8612b73661.webp",
+    "notas": "bergamota, limón, naranja, mandarina|flor de tiaré|almizcle, notas empolvadas, sándalo"
   },
   {
     "nombre": "Altira Volare",
@@ -4127,7 +4338,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/b47bb821bd36b148.webp"
+    "img": "img/u/b47bb821bd36b148.webp",
+    "notas": "jazmín sambac|cashmeran|ámbar blanco"
   },
   {
     "nombre": "Volare Marroquí Dream",
@@ -4136,7 +4348,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/ebfe65c1ae75e0ea.webp"
+    "img": "img/u/ebfe65c1ae75e0ea.webp",
+    "notas": "mandarina, pera|notas florales|ambreta, benjuí, almizcle"
   },
   {
     "nombre": "Brioche Vainilla Lattafa Orgullo",
@@ -4145,7 +4358,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/22f1f9e5a827a3e3.webp"
+    "img": "img/u/22f1f9e5a827a3e3.webp",
+    "notas": "bergamota, fresia, brioche|heliotropo, bálsamo de abeto|benjuí, vainilla, praliné"
   },
   {
     "nombre": "Khadlaj Shiyaaka Sky",
@@ -4164,7 +4378,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/2a6092815453a9dd.webp"
+    "img": "img/u/2a6092815453a9dd.webp",
+    "notas": "uva, chicle, incienso, davana|ron, manzana, jazmín|vainilla, pachulí"
   },
   {
     "nombre": "Oud Suizo Árabe Shaghaf",
@@ -4183,7 +4398,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/2462bcb43d85fb0c.webp"
+    "img": "img/u/2462bcb43d85fb0c.webp",
+    "notas": "fruta de la pasión, bergamota, canela|rosa, incienso, cuero|sándalo, ládano, pachulí"
   },
   null /* Rayhaan 100ml quitado: repetido de #586 */,
   null /* Volare Gold 100ml quitado: repetido de #39 */,
@@ -4194,7 +4410,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6706ede411c0d851.webp"
+    "img": "img/u/6706ede411c0d851.webp",
+    "notas": "notas marinas, sal, limón|davana, iris|ámbar gris, musgo de roble, sándalo"
   },
   {
     "nombre": "Avenew Cocao Morado Francés",
@@ -4203,7 +4420,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d9b0c33086a17c7b.webp"
+    "img": "img/u/d9b0c33086a17c7b.webp",
+    "notas": "pimienta rosa, canela, cardamomo, nuez moscada, jengibre, azafrán|oud, maderas ambaradas, caramelo, dátiles, incienso, mirra|benjuí, cacao, ládano, cuero, vainilla, almizcle, pachulí"
   },
   
   {
@@ -4213,7 +4431,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Cuero / Intenso",
-    "img": "img/u/6aec3c6fdad7483b.webp"
+    "img": "img/u/6aec3c6fdad7483b.webp",
+    "notas": "ciruela, grosella negra, higo|rosa, ruibarbo, cuero|oud, ámbar gris, vainilla"
   },
   {
     "nombre": "Riiffs Ashwaar",
@@ -4222,7 +4441,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6cefdfd91b99bae2.webp"
+    "img": "img/u/6cefdfd91b99bae2.webp",
+    "notas": "jengibre, bergamota, limón, pomelo, cardamomo|lirio de los valles, grosella negra, salvia, lavanda, manzana|vainilla, ambroxan, cashmeran"
   },
   {
     "nombre": "Ajwad Pink To Pink",
@@ -4231,7 +4451,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/5a82f0192b2edca3.webp"
+    "img": "img/u/5a82f0192b2edca3.webp",
+    "notas": "guayaba, pomelo, lichi, pimienta rosa|rosa, peonía, magnolia|cuero, almizcle, ámbar gris, vainilla, musgo de roble"
   },
   {
     "nombre": "Golden Elixir Reserve Riiffs Perfumes",
@@ -4240,7 +4461,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a85e520f5ff72bb0.webp"
+    "img": "img/u/a85e520f5ff72bb0.webp",
+    "notas": "canela, cardamomo, coñac, café|praliné, dátiles, haba tonka|vainilla, oud, almizcle"
   },
   {
     "nombre": "Maison Alhambra Toro Pour Homme Glace",
@@ -4260,7 +4482,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/1d56fc0883766cba.webp"
+    "img": "img/u/1d56fc0883766cba.webp",
+    "notas": "bergamota, ruibarbo, lichi|rosa, peonía, lirio de los valles|vainilla, almizcle blanco, cashmeran"
   },
   null /* Club de Nuit Bling  quitado: repetido de #224 */,
   {
@@ -4270,7 +4493,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/00713903bc110500.webp"
+    "img": "img/u/00713903bc110500.webp",
+    "notas": "flor de la pasión, rocío|orquídea, jazmín|vainilla, maderas ambaradas"
   },
   {
     "nombre": "Lattafa Musamam White Intense",
@@ -4279,7 +4503,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/ab6f437473cfb1e6.webp"
+    "img": "img/u/ab6f437473cfb1e6.webp",
+    "notas": "bergamota, naranja, especias|coco, ylang-ylang, ambroxan|sándalo, benjuí, almizcle"
   },
   {
     "nombre": "Ventana Pour Homme Por Armaf Homme",
@@ -4300,7 +4525,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/28775c78c11f1ce3.webp"
+    "img": "img/u/28775c78c11f1ce3.webp",
+    "notas": "cardamomo, bergamota|manzana, ron, brandy, piña, vainilla, musgo|ambroxan, cedro"
   },
   {
     "nombre": "Bade Femme Maison Alambra",
@@ -4309,7 +4535,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/875de583c5076b46.webp"
+    "img": "img/u/875de583c5076b46.webp",
+    "notas": "bergamota, almendra, café, limón|nardo, rosa, azahar, jazmín, iris|vainilla, haba tonka, cacao, praliné, almizcle, canela, ámbar"
   },
   {
     "nombre": "Odyssey Ba Ha Mas",
@@ -4318,7 +4545,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/5d8f5379855f9082.webp"
+    "img": "img/u/5d8f5379855f9082.webp",
+    "notas": "melón, manzana, pera, ciruela, algas, sal|notas acuáticas, nenúfar, incienso, musgo de roble|almizcle, cedro, ámbar, azúcar"
   },
   {
     "nombre": "Glacier Bella Maison Alambra",
@@ -4327,7 +4555,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/2eecc910b5c1725d.webp"
+    "img": "img/u/2eecc910b5c1725d.webp",
+    "notas": "pera, bergamota|notas florales, cuero|vainilla, vetiver, ámbar, almizcle"
   },
   {
     "nombre": "Rasasi Hawas Elixir",
@@ -4347,7 +4576,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/c3c9265ea56a7b88.webp"
+    "img": "img/u/c3c9265ea56a7b88.webp",
+    "notas": "mango, mora, pimienta negra|jazmín, iris, loto|vainilla, azúcar glas, pachulí"
   },
   {
     "nombre": "Pack De Badee Blanco",
@@ -4365,7 +4595,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/7d8f8a8ffb101531.webp"
+    "img": "img/u/7d8f8a8ffb101531.webp",
+    "notas": "pimienta negra, pimienta rosa, elemí|incienso, azafrán|vainilla, ante, cedro"
   },
   {
     "nombre": "Mahir Negro Lataffa",
@@ -4374,7 +4605,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Cuero / Intenso",
-    "descripcion": "Oscuro, ahumado y muy intenso. Pimienta negra, pimienta rosa y azafrán en la salida; aceite de cade, láudano, bálsamo y ruibarbo en el corazón; y cuero, cedro, guayaco, pachulí, musgo y almizcle en el fondo. Para quien busca un perfume con carácter y gran duración.",
+    "descripcion": "Oscuro, ahumado y muy intenso. Pimienta negra, pimienta rosa y azafrán en la salida; aceite de cade, ládano, bálsamo y ruibarbo en el corazón; y cuero, cedro, guayaco, pachulí, musgo y almizcle en el fondo. Para quien busca un perfume con carácter y gran duración.",
     "img": "img/u/7393500ee81ca835.webp"
   },
   {
@@ -4403,7 +4634,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/cf8e8aae1a3afe80.webp"
+    "img": "img/u/cf8e8aae1a3afe80.webp",
+    "notas": "pimienta negra, bergamota, azafrán|cashmeran, ambroxan, notas empolvadas|almizcle, sándalo"
   },
   {
     "nombre": "Rehyaan Giza",
@@ -4412,7 +4644,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d91dedd782a0e372.webp"
+    "img": "img/u/d91dedd782a0e372.webp",
+    "notas": "cacao, especias|almendra amarga, cumarina|vainilla, haba tonka"
   },
   {
     "nombre": "Casablanca Swiss Arabian",
@@ -4421,7 +4654,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/f723b5013f5cb2d8.webp"
+    "img": "img/u/f723b5013f5cb2d8.webp",
+    "notas": "manzana, uva|maderas blancas, pachulí, iris|caramelo, ámbar, ante, bálsamo del Perú, almizcle"
   },
   {
     "nombre": "Biscotti Melon Misk Khadlaj",
@@ -4430,7 +4664,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a8e221b3e3043c10.webp"
+    "img": "img/u/a8e221b3e3043c10.webp",
+    "notas": "pomelo, bergamota, limón|melón, leche de coco, rosa|vainilla, azúcar, musgo de roble"
   },
   {
     "nombre": "Khadlaj Karus Gold Absolu",
@@ -4439,7 +4674,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Cítrico / Fresco",
-    "img": "img/u/25ed9c3214b2ef6f.webp"
+    "img": "img/u/25ed9c3214b2ef6f.webp",
+    "notas": "grosella negra, limón confitado, bergamota|praliné, magnolia, violeta|almizcle, vetiver"
   },
   {
     "nombre": "Francés Avenew Spectre Wraith",
@@ -4458,7 +4694,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f4a9c985d50793b8.webp"
+    "img": "img/u/f4a9c985d50793b8.webp",
+    "notas": "frambuesa, pimienta rosa, chocolate|jazmín, rosa|vainilla, benjuí, cedro"
   },
   {
     "nombre": "Santorini Beaches de Volare",
@@ -4467,7 +4704,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/09e7b4745383755b.webp"
+    "img": "img/u/09e7b4745383755b.webp",
+    "notas": "pera, grosella negra, ruibarbo|nardo, azahar, rosa turca|avellana, sándalo, maderas"
   },
   {
     "nombre": "Ajayeb Dubai",
@@ -4476,7 +4714,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/6d0fde8b19da88c8.webp"
+    "img": "img/u/6d0fde8b19da88c8.webp",
+    "notas": "piña, azafrán|café, hoja de violeta|toffee, vainilla, sándalo"
   },
   {
     "nombre": "Ateeq Riffs",
@@ -4485,7 +4724,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/b8812a12d39f44a9.webp"
+    "img": "img/u/b8812a12d39f44a9.webp",
+    "notas": "canela, miel, ámbar, pomelo, lima|lavanda, jazmín, tabaco|vainilla, orquídea, cedro, cumarina, haba tonka, almizcle"
   },
   {
     "nombre": "Fragrance World Esencia De Blanc",
@@ -4494,7 +4734,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/fc0d71938971a0f3.webp"
+    "img": "img/u/fc0d71938971a0f3.webp",
+    "notas": "naranja, bergamota, cítricos, petitgrain|jengibre, menta, especias|notas florales, notas acuáticas, ámbar gris"
   },
   {
     "nombre": "Maison Alhambra Sceptre Desierto Frutal",
@@ -4503,7 +4744,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Amaderado / Oud",
-    "img": "img/u/a1504fe770e3d7c2.webp"
+    "img": "img/u/a1504fe770e3d7c2.webp",
+    "notas": "fresa, frambuesa, canela|mora, caramelo, cedro|cuero, vainilla, pachulí, haba tonka"
   },
   {
     "nombre": "Lattafa Mishlah",
@@ -4512,7 +4754,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Amaderado / Oud",
-    "img": "img/u/aef8198352b3cf31.webp"
+    "img": "img/u/aef8198352b3cf31.webp",
+    "notas": "bergamota, pimienta negra, lavanda|petitgrain, iris|almizcle, cedro, ámbar, incienso"
   },
   {
     "nombre": "Ana Al Malikah",
@@ -4521,7 +4764,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f620eba4a09f5c7a.webp"
+    "img": "img/u/f620eba4a09f5c7a.webp",
+    "notas": "bergamota, cereza, rosa|jazmín, azahar, peonía|almizcle"
   },
   {
     "nombre": "Liquid Brun Limited Edition",
@@ -4530,7 +4774,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/4b17aa21423ff0f5.webp"
+    "img": "img/u/4b17aa21423ff0f5.webp",
+    "notas": "cardamomo, lavanda, cítricos|azahar, guayaco, rosa|vainilla, haba tonka, ámbar, musgo de roble"
   },
   {
     "nombre": "Malika Green",
@@ -4539,7 +4784,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d9b34cb04a229012.webp"
+    "img": "img/u/d9b34cb04a229012.webp",
+    "notas": "manzana, grosella negra, pomelo, lichi|frambuesa, jazmín, rosa|azúcar, vainilla, musgo, ámbar, almizcle"
   },
   {
     "nombre": "Suqraat",
@@ -4558,7 +4804,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/580a85218a898042.webp"
+    "img": "img/u/580a85218a898042.webp",
+    "notas": "bergamota, limón, salvia, enebro|té blanco, sándalo, cardamomo, incienso|ámbar gris, cedro, pachulí, cashmeran"
   },
   {
     "nombre": "Hawas For Her Éclat",
@@ -4567,7 +4814,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/85752db9d89d9a06.webp"
+    "img": "img/u/85752db9d89d9a06.webp",
+    "notas": "lichi, bergamota, pera, pistacho|rosa, incienso|vainilla, ámbar, almizcle"
   },
   {
     "nombre": "Freeze",
@@ -4576,7 +4824,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/267b0390b932848a.webp"
+    "img": "img/u/267b0390b932848a.webp",
+    "notas": "bergamota, pomelo, limón, hierbabuena|jengibre, té, salvia|cedro, peonía"
   },
   {
     "nombre": "Masa Para Galletas Arabiyat Azúcar",
@@ -4585,7 +4834,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/548e91440a304ee5.webp"
+    "img": "img/u/548e91440a304ee5.webp",
+    "notas": "leche de coco, mantequilla, cacao|orquídea|sándalo, vainilla, almizcle"
   },
   {
     "nombre": "Badee Al Oud Honor & Glory",
@@ -4605,7 +4855,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Especiado",
-    "img": "img/u/21a86c2595f544f2.webp"
+    "img": "img/u/21a86c2595f544f2.webp",
+    "notas": "ámbar, cardamomo, canela, benjuí|cashmeran, heliotropo, jazmín, tabaco|vainilla, haba tonka, pachulí"
   },
   {
     "nombre": "Hawas Viper",
@@ -4635,7 +4886,8 @@ const productosData = [
     "genero": "Unisex",
     "familia": "Frutal",
     "topVenta": true,
-    "img": "img/u/785e78bd71ae9c4d.webp"
+    "img": "img/u/785e78bd71ae9c4d.webp",
+    "notas": "bergamota, naranja|vainilla, pera|almizcle, ámbar"
   },
   {
     "nombre": "Eternal Vanilla Lattafa Pride",
@@ -4644,7 +4896,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/58def6b9d3167f06.webp"
+    "img": "img/u/58def6b9d3167f06.webp",
+    "notas": "mora|cacao, vainilla|cedro, haba tonka, almizcle, benjuí"
   },
   {
     "nombre": "La Rouge Barroco",
@@ -4653,7 +4906,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/08acc57069fa8abc.webp"
+    "img": "img/u/08acc57069fa8abc.webp",
+    "notas": "azafrán, pera, mandarina|jazmín, ylang-ylang|cashmeran, ámbar, almizcle"
   },
   {
     "nombre": "Check Mate King",
@@ -4683,7 +4937,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/ca6a50528bacd3de.webp"
+    "img": "img/u/ca6a50528bacd3de.webp",
+    "notas": "melocotón, nectarina, caramelo|especias, iris, guayaba|vainilla, almizcle, maderas, ámbar, bálsamo del Perú"
   },
   {
     "nombre": "Hawas Atlantis Usa",
@@ -4693,7 +4948,8 @@ const productosData = [
     "genero": "Hombre",
     "familia": "Cítrico / Fresco",
     "descripcion": "Fresco, marino y muy limpio. Abre con bergamota, pasa a un corazón acuático con un toque especiado y termina en un fondo amaderado y almizclado que dura horas. Ideal para primavera, verano, la oficina y el día a día.",
-    "img": "img/u/bc10dc2a3db36fe7.webp"
+    "img": "img/u/bc10dc2a3db36fe7.webp",
+    "notas": "manzana, bergamota, limón, canela|notas acuáticas, ciruela, azahar, cardamomo|ámbar gris, almizcle, maderas, pachulí"
   },
   {
     "nombre": "Salvo",
@@ -4702,7 +4958,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Cítrico / Fresco",
-    "descripcion": "Fresco, especiado y muy versátil. Abre con bergamota de Calabria y pimienta, sigue con pimienta de Sichuan, lavanda, geranio, vetiver y pachulí, y termina en ambroxan, cedro y láudano. Un perfume para todo, del trabajo a una cena.",
+    "descripcion": "Fresco, especiado y muy versátil. Abre con bergamota de Calabria y pimienta, sigue con pimienta de Sichuan, lavanda, geranio, vetiver y pachulí, y termina en ambroxan, cedro y ládano. Un perfume para todo, del trabajo a una cena.",
     "img": "img/u/ddf05f4471eeb4e4.webp"
   },
   {
@@ -4712,7 +4968,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/240409b7fa26115b.webp"
+    "img": "img/u/240409b7fa26115b.webp",
+    "notas": "bergamota, canela, nuez moscada, pimienta de jamaica|lavanda, elemí|pachulí, sándalo, cedro, vetiver, ámbar"
   },
   {
     "nombre": "Paris Corner Oud Holiday Pendora",
@@ -4731,7 +4988,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/60d90d128aa1dee7.webp"
+    "img": "img/u/60d90d128aa1dee7.webp",
+    "notas": "lavanda, cardamomo|especias, pimienta negra|incienso, pachulí, vainilla, haba tonka"
   },
   {
     "nombre": "Camara Sweet Candy Edp",
@@ -4740,7 +4998,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/b5ac029cc7d50d10.webp"
+    "img": "img/u/b5ac029cc7d50d10.webp",
+    "notas": "lima, mojito, algodón de azúcar|menta|lirio, vainilla, haba tonka"
   },
   {
     "nombre": "Niche Emarati Durrah",
@@ -4749,7 +5008,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/ba0180dde344d82a.webp"
+    "img": "img/u/ba0180dde344d82a.webp",
+    "notas": "melocotón, peonía|osmanto, heliotropo, jazmín|almizcle, pachulí"
   },
   {
     "nombre": "Al Haramain Amber Oud Tobacco Edition",
@@ -4768,7 +5028,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/bb91bfa2e7ff4acb.webp"
+    "img": "img/u/bb91bfa2e7ff4acb.webp",
+    "notas": "jengibre, mango, limón, ruibarbo|flores blancas, ámbar, regaliz|almizcle, vainilla, caramelo"
   },
   {
     "nombre": "Red Velvet Armaf",
@@ -4777,7 +5038,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/ced9d04630d25bce.webp"
+    "img": "img/u/ced9d04630d25bce.webp",
+    "notas": "limón, fresa|azúcar, frangipani|vainilla, ámbar, almizcle"
   },
   {
     "nombre": "Invicto Victorious Absolu de Fragrance",
@@ -4816,7 +5078,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/0ced10a90d2872ab.webp"
+    "img": "img/u/0ced10a90d2872ab.webp",
+    "notas": "frambuesa, grosella negra|rosa, peonía|nata montada, vainilla, almizcle"
   },
   {
     "nombre": "Dubai Nights Midnight",
@@ -4835,7 +5098,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/4cf7a2200273a74f.webp"
+    "img": "img/u/4cf7a2200273a74f.webp",
+    "notas": "bergamota, frambuesa, mandarina|cardamomo, nuez moscada|ámbar, cedro, ante"
   },
   {
     "nombre": "Elinor Green French Avenue",
@@ -4844,7 +5108,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/148cb143107699a6.webp"
+    "img": "img/u/148cb143107699a6.webp",
+    "notas": "higo, grosella negra, notas acuáticas|iris, jazmín, flores blancas|almizcle, vainilla, sándalo, pachulí"
   },
   {
     "nombre": "Manual",
@@ -4853,7 +5118,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/91b2e49e7104e812.webp"
+    "img": "img/u/91b2e49e7104e812.webp",
+    "notas": "lavanda, bergamota|almendra, pistacho, flores blancas|vainilla, cacao, sándalo"
   },
   {
     "nombre": "Rayhaan Elixir Rayhaan",
@@ -4862,7 +5128,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/052595b6d1583536.webp"
+    "img": "img/u/052595b6d1583536.webp",
+    "notas": "menta, bergamota|benjuí, lavanda|vainilla, haba tonka"
   },
   {
     "nombre": "Petra",
@@ -4871,7 +5138,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/9cdb109926b4cf42.webp"
+    "img": "img/u/9cdb109926b4cf42.webp",
+    "notas": "ciruela, ron|nardo, coco|praliné, almizcle, vainilla"
   },
   {
     "nombre": "French Avenue Spirito Ignite Extract",
@@ -4891,7 +5159,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/7f6350a3fed84e2d.webp"
+    "img": "img/u/7f6350a3fed84e2d.webp",
+    "notas": "fruta de la pasión, mandarina, notas ozónicas|azahar, rosa, frambuesa, sal|almizcle, vainilla, praliné, caramelo"
   },
   {
     "nombre": "Lail Maleki",
@@ -4900,7 +5169,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Unisex",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/e351027e141f75fb.webp"
+    "img": "img/u/e351027e141f75fb.webp",
+    "notas": "notas afrutadas, cítricos, especias|jazmín, gardenia, orquídea, miel|sándalo, ámbar, almizcle, caramelo"
   },
   {
     "nombre": "LATTAFA Whipped Pleasure Give Me Gourmand",
@@ -4909,7 +5179,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/3ecc6c857a14c52d.webp"
+    "img": "img/u/3ecc6c857a14c52d.webp",
+    "notas": "palomitas, caramelo salado, caramelo|leche, jazmín|haba tonka, benjuí, almizcle"
   },
   {
     "nombre": "Nitro Rojo Intenso",
@@ -4928,7 +5199,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/02376482c9d27b3d.webp"
+    "img": "img/u/02376482c9d27b3d.webp",
+    "notas": "azúcar, azafrán, mandarina|haba tonka, rosa, oud|caramelo, maderas ambaradas, cedro"
   },
   {
     "nombre": "Incienso Cereza",
@@ -4937,7 +5209,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/2356602724dd8f92.webp"
+    "img": "img/u/2356602724dd8f92.webp",
+    "notas": "cereza, azafrán|osmanto, rosa, jazmín|notas ahumadas, maderas, ciprés"
   },
   {
     "nombre": "Stallion 53",
@@ -4956,7 +5229,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/3b9044749507d344.webp"
+    "img": "img/u/3b9044749507d344.webp",
+    "notas": "caramelo, leche|miel, haba tonka|almizcle, vainilla"
   },
   {
     "nombre": "Cocoa Purple",
@@ -4965,7 +5239,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/058bc59e64c95271.webp"
+    "img": "img/u/058bc59e64c95271.webp",
+    "notas": "cardamomo, canela, jengibre, nuez moscada, pimienta rosa, azafrán|oud, dátiles, davana, mirra, incienso, caramelo, caña de azúcar|benjuí, manteca de cacao, ládano, cuero, vainilla, mate, almizcle"
   },
   {
     "nombre": "Khair Fussion",
@@ -4974,7 +5249,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/b613fcddd3ec0348.webp"
+    "img": "img/u/b613fcddd3ec0348.webp",
+    "notas": "lichi, grosella negra, manzana|jazmín, rosa, violeta|sándalo, vainilla, azúcar"
   },
   {
     "nombre": "Mahir Legacy",
@@ -4993,7 +5269,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/727411e04232cb76.webp"
+    "img": "img/u/727411e04232cb76.webp",
+    "notas": "manzana, bergamota, petitgrain|cashmeran, cedro, violeta|musgo de roble, almizcle, ámbar"
   },
   {
     "nombre": "Art Of Universe",
@@ -5002,7 +5279,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Cítrico / Fresco",
-    "img": "img/u/30ed5add0b89c8b6.webp"
+    "img": "img/u/30ed5add0b89c8b6.webp",
+    "notas": "mandarina, bergamota, jengibre, menta|pera, azahar|almizcle, ámbar, cedro"
   },
   {
     "nombre": "Tag Donna Di Terra",
@@ -5011,7 +5289,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Especiado",
-    "img": "img/u/b27732a2868bb6cd.webp"
+    "img": "img/u/b27732a2868bb6cd.webp",
+    "notas": "cítricos, pimienta rosa|especias, rosa|pachulí"
   },
   {
     "nombre": "Liam Grey",
@@ -5020,7 +5299,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Unisex",
     "familia": "Oriental",
-    "descripcion": "Cremoso, especiado y muy elegante. Higo, cardamomo y té negro en la salida; láudano, iris y vetiver en el corazón; y sándalo, vainilla, pachulí y haba tonka en el fondo. Unisex y sofisticado, ideal para otoño, invierno y primavera.",
+    "descripcion": "Cremoso, especiado y muy elegante. Higo, cardamomo y té negro en la salida; ládano, iris y vetiver en el corazón; y sándalo, vainilla, pachulí y haba tonka en el fondo. Unisex y sofisticado, ideal para otoño, invierno y primavera.",
     "img": "img/u/09aee7b6a87dd39e.webp"
   },
   {
@@ -5040,7 +5319,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/50b05f01c8db04e5.webp"
+    "img": "img/u/50b05f01c8db04e5.webp",
+    "notas": "pistacho, miel|bizcocho, melocotón, leche|haba tonka, vainilla, sándalo, cedro, caramelo"
   },
   null /* French Avenue Veneno Blanco 100ml quitado: repetido de #94 */,
   {
@@ -5050,7 +5330,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/b2430630914b3958.webp"
+    "img": "img/u/b2430630914b3958.webp",
+    "notas": "lichi, bergamota, nuez moscada|rosa turca, peonía, vainilla, almizcle|incienso, cashmeran, cedro, vetiver"
   },
   {
     "nombre": "La Viva Volare",
@@ -5059,7 +5340,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/61fca0c8876d6533.webp"
+    "img": "img/u/61fca0c8876d6533.webp",
+    "notas": "azahar, bergamota|jazmín, nardo|vainilla, almizcle, cedro"
   },
   {
     "nombre": "Ámbar Bleu Rave",
@@ -5068,7 +5350,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8a3b638cde7f6021.webp"
+    "img": "img/u/8a3b638cde7f6021.webp",
+    "notas": "limón, pimienta rosa|nuez moscada, jazmín|vetiver, cedro, sándalo"
   },
   null /* Salvo Maison Alhambra  quitado: repetido de #315 */,
   {
@@ -5078,7 +5361,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Cítrico / Fresco",
-    "img": "img/u/a9934e1fc6c8baf4.webp"
+    "img": "img/u/a9934e1fc6c8baf4.webp",
+    "notas": "limón, naranja, mandarina, bergamota|jengibre, azahar, notas marinas|ámbar, almizcle, té"
   },
   {
     "nombre": "Royal Blend Sequia French Avenew",
@@ -5087,7 +5371,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/816a39938593e16b.webp"
+    "img": "img/u/816a39938593e16b.webp",
+    "notas": "frambuesa, coñac, licor|rosa, musgo|roble, sándalo, praliné"
   },
   {
     "nombre": "Emir Factory Edition Camp Fire",
@@ -5096,7 +5381,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/08c4df8bb21ec742.webp"
+    "img": "img/u/08c4df8bb21ec742.webp",
+    "notas": "clavo, pimienta rosa, azahar|castaña, guayaco, enebro|vainilla, bálsamo del Perú, cashmeran"
   },
   {
     "nombre": "Kismet Magic Maison",
@@ -5105,7 +5391,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8fc4e67c52e7b1c0.webp"
+    "img": "img/u/8fc4e67c52e7b1c0.webp",
+    "notas": "coñac|canela, haba tonka, roble|praliné, vainilla, sándalo"
   },
   null /* Nightclub Estelage 105ml quitado: repetido de #545 */,
   {
@@ -5115,7 +5402,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/0c603741228e2e88.webp"
+    "img": "img/u/0c603741228e2e88.webp",
+    "notas": "bergamota, mandarina verde|lavanda, lentisco, romero, ciprés|almizcle, pachulí, ámbar"
   },
   {
     "nombre": "Club Nocturno Icónico",
@@ -5124,7 +5412,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Cítrico / Fresco",
-    "descripcion": "Fresco, aromático y muy versátil. Pomelo, limón, menta, pimienta rosa y cilantro en la salida; jengibre, melón, nuez moscada y jazmín en el corazón; y sándalo, ámbar, incienso, cedro, pachulí y láudano en el fondo. Perfecto para el trabajo y los meses cálidos.",
+    "descripcion": "Fresco, aromático y muy versátil. Pomelo, limón, menta, pimienta rosa y cilantro en la salida; jengibre, melón, nuez moscada y jazmín en el corazón; y sándalo, ámbar, incienso, cedro, pachulí y ládano en el fondo. Perfecto para el trabajo y los meses cálidos.",
     "img": "img/u/3260f5a40da7bd04.webp"
   },
   {
@@ -5154,8 +5442,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Especiado",
-    "descripcion": "Intenso y masculino desde el primer momento. La pimienta negra, la piña y el tabaco abren paso a un corazón de pachulí, café e iris, y a un fondo de vainilla, ámbar, maderas secas, benjuí y láudano. Perfecto para la noche y los días frescos.",
-    "img": "img/bff21a587371724a.webp"
+    "descripcion": "Intenso y masculino desde el primer momento. La pimienta negra, la piña y el tabaco abren paso a un corazón de pachulí, café e iris, y a un fondo de vainilla, ámbar, maderas secas, benjuí y ládano. Perfecto para la noche y los días frescos.",
+    "img": "img/u/asad-limpia.webp"
   },
   {
     "nombre": "Bergamota de Calabria",
@@ -5164,8 +5452,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Amaderado / Oud",
-    "descripcion": "Para conocer sus notas exactas y saber si encaja con lo que buscas, escríbenos por WhatsApp y te asesoramos personalmente.",
-    "img": "img/u/96854cb9d4de17a8.webp"
+    "img": "img/u/96854cb9d4de17a8.webp",
+    "notas": "frambuesa, manzana roja, fruta de la pasión, hierbabuena, bergamota|lavanda, salvia, té, hierbabuena|almizcle, cedro"
   },
   {
     "nombre": "Rayhaan Obsidian de Rayhaan",
@@ -5174,7 +5462,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/147a3796985d52b9.webp"
+    "img": "img/u/147a3796985d52b9.webp",
+    "notas": "iris, cítricos|ante, cuero, notas florales|cedro, sándalo, ambreta, oud"
   },
   {
     "nombre": "Supremacía en Oud de Afnan Supremacy I",
@@ -5193,7 +5482,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8d92da587e01f681.webp"
+    "img": "img/u/8d92da587e01f681.webp",
+    "notas": "ron, elemí, bergamota|lavanda, davana|vainilla, castaña, cedro, pachulí"
   },
   {
     "nombre": "Ambientador para el Hogar Gourmand 12 Piezas",
@@ -5211,7 +5501,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/b9d7c3d7ca6499a2.webp"
+    "img": "img/u/b9d7c3d7ca6499a2.webp",
+    "notas": "caramelo|miel, cumarina|vainilla, almizcle blanco"
   },
   {
     "nombre": "Extracto Riffs Spectre Surge",
@@ -5220,7 +5511,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/64e961a7c6de728c.webp"
+    "img": "img/u/64e961a7c6de728c.webp",
+    "notas": "pomelo, pimienta rosa, limón|vetiver, maderas secas, salvia|almizcle, ámbar, cuero"
   },
   null /* Jengibre French Avenue Ravine 100ml quitado: repetido de #396 */,
   {
@@ -5230,7 +5522,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Cítrico / Fresco",
-    "img": "img/u/ec522761505ebcf9.webp"
+    "img": "img/u/ec522761505ebcf9.webp",
+    "notas": "lima, menta, limón, agua tónica|grosella negra, romero, jazmín|ámbar gris, sándalo, almizcle, musgo de roble"
   },
   {
     "nombre": "Lattafa Yara (Set de 2 Piezas)",
@@ -5248,8 +5541,9 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Hombre",
     "familia": "Especiado",
-    "descripcion": "Intenso, dulce y especiado. Pimienta negra, tabaco y piña en la salida; pachulí, iris y café en el corazón; y maderas, ámbar, vainilla, benjuí y láudano en el fondo. Con mucha presencia, ideal para la noche y los meses fríos.",
-    "img": "img/u/c58ed1b084aecbbd.webp"
+    "descripcion": "Intenso y especiado. Canela, nuez moscada, cardamomo y pomelo en la salida; lavanda en el corazón; y regaliz, sándalo, ámbar, pachulí y vetiver en el fondo. Con mucha presencia, ideal para la noche y los meses fríos.",
+    "img": "img/u/c58ed1b084aecbbd.webp",
+    "notas": "canela, nuez moscada, cardamomo, pomelo|lavanda|regaliz, sándalo, ámbar, pachulí, vetiver"
   },
   {
     "nombre": "Radio Vintage",
@@ -5258,7 +5552,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/bbef4dfa1a8a32ed.webp"
+    "img": "img/u/bbef4dfa1a8a32ed.webp",
+    "notas": "lavanda, salvia, bergamota|ciruela, palo santo, pimienta negra|sándalo, oud"
   },
   {
     "nombre": "French Avenue Royale Blend Nero",
@@ -5267,7 +5562,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/114b75ec3c37d2d9.webp"
+    "img": "img/u/114b75ec3c37d2d9.webp",
+    "notas": "bergamota, nuez moscada, dátiles, manzana|canela, azafrán, maderas secas|vainilla, benjuí, haba tonka"
   },
   {
     "nombre": "Club de Nuit Untold",
@@ -5296,7 +5592,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Amaderado / Oud",
-    "img": "img/u/85e018ae7ede3f29.webp"
+    "img": "img/u/85e018ae7ede3f29.webp",
+    "notas": "cardamomo, té negro, higo|vetiver, jara, ládano|pachulí, vainilla, sándalo, cedro, haba tonka"
   },
   {
     "nombre": "Matcha Latte",
@@ -5305,7 +5602,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8b6fb834bb56a2e3.webp"
+    "img": "img/u/8b6fb834bb56a2e3.webp",
+    "notas": "coco, melocotón, lirio de los valles|caramelo, leche de arroz, azahar|haba tonka, sándalo, almizcle"
   },
   {
     "nombre": "Hartnell",
@@ -5314,7 +5612,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a0fb2be44c69587f.webp"
+    "img": "img/u/a0fb2be44c69587f.webp",
+    "notas": "lavanda, mandarina|azafrán, praliné|oud, cedro"
   },
   {
     "nombre": "Philos Opence Noir",
@@ -5323,7 +5622,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f8ac23571b78d6cb.webp"
+    "img": "img/u/f8ac23571b78d6cb.webp",
+    "notas": "notas afrutadas, rosa|ylang-ylang, cuero, ámbar, nuez moscada|cedro, vainilla, almizcle, vetiver, pachulí"
   },
   {
     "nombre": "Mocha By Fragrance World",
@@ -5332,7 +5632,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/85949a8764897b8f.webp"
+    "img": "img/u/85949a8764897b8f.webp",
+    "notas": "cardamomo|café, osmanto, rosa|cacao"
   },
   {
     "nombre": "Pinaza Oryn",
@@ -5341,7 +5642,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/0b4b5419c6d7541a.webp"
+    "img": "img/u/0b4b5419c6d7541a.webp",
+    "notas": "mandarina, bergamota|jengibre|ámbar gris"
   },
   null /* Armaf Club de Nuit Précieux IV  quitado: repetido de #69 */,
   {
@@ -5351,7 +5653,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/294feabadf0c4791.webp"
+    "img": "img/u/294feabadf0c4791.webp",
+    "notas": "limón, geranio|lavanda, salvia, sal|musgo, ambroxan, cedro"
   },
   {
     "nombre": "Classic Stone",
@@ -5360,7 +5663,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/72fd236a4273e8d7.webp"
+    "img": "img/u/72fd236a4273e8d7.webp",
+    "notas": "violeta, azafrán, cardamomo, comino|ante, osmanto, clavo, nuez moscada|maderas, ámbar gris, musgo de roble, almizcle"
   },
   {
     "nombre": "Armaf Kunafa Chocolate",
@@ -5369,7 +5673,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/6f40c91aa0818f4b.webp"
+    "img": "img/u/6f40c91aa0818f4b.webp",
+    "notas": "azúcar, cacao, pistacho|cashmeran, chocolate, caramelo|vainilla, sándalo, benjuí, ámbar"
   },
   {
     "nombre": "Night Club Absolute",
@@ -5378,8 +5683,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Oriental",
-    "descripcion": "Para conocer sus notas exactas y saber si encaja con lo que buscas, escríbenos por WhatsApp y te asesoramos personalmente.",
-    "img": "img/u/f4e8b4c7bfd90aff.webp"
+    "img": "img/u/f4e8b4c7bfd90aff.webp",
+    "notas": "pomelo, bergamota, grosella negra|jengibre, canela, cidra, cardamomo|pimienta rosa, pachulí, vetiver"
   },
   {
     "nombre": "Rehyaan Italia",
@@ -5388,7 +5693,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/601fb10eda7b372e.webp"
+    "img": "img/u/601fb10eda7b372e.webp",
+    "notas": "lavanda, limón, bergamota|miel, canela, cashmeran, jazmín|tabaco, vainilla, haba tonka"
   },
   {
     "nombre": "Burj Dubai Pure Oud",
@@ -5397,7 +5703,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Amaderado / Oud",
-    "descripcion": "Un oud resinoso y floral. Láudano en la salida; pachulí, azafrán y rosa en el corazón; y sándalo, madera de agar, cedro y oud en el fondo. Intenso y con mucha estela, ideal para noches y meses fríos.",
+    "descripcion": "Un oud resinoso y floral. Ládano en la salida; pachulí, azafrán y rosa en el corazón; y sándalo, madera de agar, cedro y oud en el fondo. Intenso y con mucha estela, ideal para noches y meses fríos.",
     "img": "img/u/c0535282cd0529c4.webp"
   },
   {
@@ -5407,7 +5713,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Especiado",
-    "img": "img/u/1834ab5075d07f30.webp"
+    "img": "img/u/1834ab5075d07f30.webp",
+    "notas": "jengibre, bergamota, limón|azahar, jazmín, magnolia, rosa|almizcle, vainilla, ámbar, sándalo, pachulí, cashmeran"
   },
   {
     "nombre": "Eclaire",
@@ -5445,7 +5752,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/7e983bafa9ec657c.webp"
+    "img": "img/u/7e983bafa9ec657c.webp",
+    "notas": "naranja, mandarina, bergamota|jazmín, rosa|pachulí, sándalo, vetiver"
   },
   {
     "nombre": "Ajwaa Red Concentrated Nusuk Elegante",
@@ -5454,7 +5762,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/16d8123f3d0fa265.webp"
+    "img": "img/u/16d8123f3d0fa265.webp",
+    "notas": "pera, ruibarbo, grosella negra|nardo, azahar, rosa|sándalo, avellana, maderas"
   },
   {
     "nombre": "Odyssey Soda Pop",
@@ -5463,7 +5772,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/5034a5697fa6a2d9.webp"
+    "img": "img/u/5034a5697fa6a2d9.webp",
+    "notas": "cítricos, jengibre, cola, menta, lavanda|neroli, canela, nuez moscada, té negro|vainilla, haba tonka, madera ambarada, sándalo, pachulí, incienso, almizcle blanco"
   },
   {
     "nombre": "QISA",
@@ -5472,7 +5782,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/2a8264627d6ef9ee.webp"
+    "img": "img/u/2a8264627d6ef9ee.webp",
+    "notas": "chocolate negro, naranja, nata montada|coco, nube de azúcar, jazmín|vainilla, maderas suaves, almizcle blanco"
   },
   {
     "nombre": "Match Point Armaf",
@@ -5481,7 +5792,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d26374205c2900e2.webp"
+    "img": "img/u/d26374205c2900e2.webp",
+    "notas": "piña, bergamota, cardamomo|lavanda, geranio, canela|pachulí, cedro, almizcle"
   },
   {
     "nombre": "Elysia Aura Riffe",
@@ -5490,7 +5802,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/1ae470679c072eca.webp"
+    "img": "img/u/1ae470679c072eca.webp",
+    "notas": "canela, naranja, nuez moscada|vainilla, coñac, cacao|cedro, pachulí, vainilla"
   },
   {
     "nombre": "Reina de Rosas",
@@ -5499,7 +5812,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/89dfaeeeaea02e84.webp"
+    "img": "img/u/89dfaeeeaea02e84.webp",
+    "notas": "rosa, pimienta rosa|pachulí, azafrán|ámbar, almizcle, vainilla"
   },
   {
     "nombre": "French Avenue Fierte Luna",
@@ -5508,7 +5822,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a14d6430dc2db1dc.webp"
+    "img": "img/u/a14d6430dc2db1dc.webp",
+    "notas": "lavanda, bergamota, limón|miel, canela, cashmeran, jazmín|tabaco, vainilla, haba tonka"
   },
   {
     "nombre": "Fire On Ice",
@@ -5517,7 +5832,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Amaderado / Oud",
-    "img": "img/u/26244cfc8b79ec5b.webp"
+    "img": "img/u/26244cfc8b79ec5b.webp",
+    "notas": "coñac, canela, frambuesa|rosa, musgo, caramelo|roble, mirra, cedro, ambroxan"
   },
   {
     "nombre": "Paris Corner Taskeen Edp",
@@ -5526,7 +5842,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/e1fc1a3ec9da7e23.webp"
+    "img": "img/u/e1fc1a3ec9da7e23.webp",
+    "notas": "melocotón, naranja sanguina, cardamomo|heliotropo, davana, coñac, jazmín|sándalo, benjuí, cashmeran, vainilla, haba tonka, ládano, pachulí"
   },
   {
     "nombre": "Ambition Guideline",
@@ -5535,7 +5852,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/566d0ccc8be76cd3.webp"
+    "img": "img/u/566d0ccc8be76cd3.webp",
+    "notas": "pera, incienso, avellana|azafrán, rosa, jazmín|ámbar gris, sándalo, vainilla"
   },
   {
     "nombre": "Ameer Al Oudh Intense Oud",
@@ -5554,7 +5872,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/891f928081c2add7.webp"
+    "img": "img/u/891f928081c2add7.webp",
+    "notas": "vainilla, licor, cashmeran|ámbar, cedro, caña de azúcar|haba tonka, ládano, sándalo, almizcle"
   },
   {
     "nombre": "Opus Grande French Avenue",
@@ -5563,7 +5882,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/eabc051f9ff490bf.webp"
+    "img": "img/u/eabc051f9ff490bf.webp",
+    "notas": "lichi, mandarina, grosella negra|nenúfar, peonía, jazmín|ambroxan, vainilla, almizcle, musgo de roble"
   },
   {
     "nombre": "Barakkat Gentle Gold",
@@ -5572,7 +5892,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/5b3774f94237b9a0.webp"
+    "img": "img/u/5b3774f94237b9a0.webp",
+    "notas": "almizcle, vainilla, ámbar|maderas, enebro|cilantro, nuez moscada"
   },
   {
     "nombre": "Taskeen Wowie",
@@ -5581,7 +5902,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6a04b842b18f6c86.webp"
+    "img": "img/u/6a04b842b18f6c86.webp",
+    "notas": "mandarina, naranja, aldehídos|ron, iris, canela|haba tonka, caramelo, mantequilla"
   },
   {
     "nombre": "Affection",
@@ -5590,7 +5912,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/54ee172f0b87704c.webp"
+    "img": "img/u/54ee172f0b87704c.webp",
+    "notas": "pistacho, avellana, grosella negra|lirio de los valles, jazmín, frambuesa|vainilla, haba tonka"
   },
   null /* Hawas Eclait 100ml quitado: repetido de #300 */,
   {
@@ -5600,7 +5923,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/df5f11b0fab0e834.webp"
+    "img": "img/u/df5f11b0fab0e834.webp",
+    "notas": "anís, manzana, coco|azafrán, rosa, ciruela|ámbar, benjuí, vainilla, cedro, caramelo, musgo"
   },
   {
     "nombre": "Lujain",
@@ -5609,7 +5933,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/870cddb7d6791a8b.webp"
+    "img": "img/u/870cddb7d6791a8b.webp",
+    "notas": "pimienta rosa, rosa|jazmín, nardo|sándalo, haba tonka, vainilla"
   },
   {
     "nombre": "Shaghaf Oud Royale Suizo Árabe",
@@ -5628,7 +5953,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/09819d3412957f1d.webp"
+    "img": "img/u/09819d3412957f1d.webp",
+    "notas": "manzana, grosella negra, ante|lirio de los valles, jazmín, rosa, cashmeran|almizcle blanco, ámbar gris, vainilla, melocotón"
   },
   {
     "nombre": "Rojo Opulento",
@@ -5637,7 +5963,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/6352b9aff9a8a91c.webp"
+    "img": "img/u/6352b9aff9a8a91c.webp",
+    "notas": "pera, cardamomo, pimienta rosa, naranja|nardo, jazmín, heliotropo, coñac|oud, vainilla, ámbar, sándalo, haba tonka, pachulí, cashmeran"
   },
   {
     "nombre": "Odyssey Toffee Coffee",
@@ -5646,7 +5973,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/7e371035f3b42407.webp"
+    "img": "img/u/7e371035f3b42407.webp",
+    "notas": "café, dulce de leche, miel, azafrán, bergamota|toffee, rosa, musgo de roble, flores blancas|maderas, almizcle blanco, vainilla, ámbar, caña de azúcar"
   },
   null /* Afeef 100ml quitado: repetido de #47 */,
   null /* Dalal 100ml quitado: repetido de #86 */,
@@ -5657,7 +5985,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f576847726ee4233.webp"
+    "img": "img/u/f576847726ee4233.webp",
+    "notas": "té, bergamota, cardamomo|jazmín, osmanto|sándalo, tabaco, vainilla"
   },
   {
     "nombre": "The Kingdom",
@@ -5666,7 +5995,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Gourmand / Vainilla",
-    "descripcion": "Fresco al principio y cálido al final. Empieza con lavanda, menta y salvia, pasa a vainilla, tabaco y azahar, y se asienta sobre haba tonka, benjuí y láudano. Elegante y seductor, ideal para la noche.",
+    "descripcion": "Fresco al principio y cálido al final. Empieza con lavanda, menta y salvia, pasa a vainilla, tabaco y azahar, y se asienta sobre haba tonka, benjuí y ládano. Elegante y seductor, ideal para la noche.",
     "topVenta": true,
     "img": "img/u/bd03e1a3f75185eb.webp"
   },
@@ -5677,7 +6006,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/a383b2d3432aed8b.webp"
+    "img": "img/u/a383b2d3432aed8b.webp",
+    "notas": "plátano, melocotón, naranja, piña|lirio de los valles, jazmín, leche|almizcle, vainilla, sándalo, caramelo"
   },
   {
     "nombre": "D’DONNA Expositor 12 Unidades",
@@ -5695,7 +6025,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/d2d02f77a42f6f1a.webp"
+    "img": "img/u/d2d02f77a42f6f1a.webp",
+    "notas": "limón, mandarina, bergamota|manzana, sandía, caramelo|vainilla, coco"
   },
   {
     "nombre": "Tharwah Gold",
@@ -5704,7 +6035,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/15b18be372579976.webp"
+    "img": "img/u/15b18be372579976.webp",
+    "notas": "bergamota, lavanda|azahar, jazmín|vainilla, ámbar, vetiver"
   },
   {
     "nombre": "Ya Habiti Asdaaf",
@@ -5713,7 +6045,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f533803adb451297.webp"
+    "img": "img/u/f533803adb451297.webp",
+    "notas": "mandarina, pomelo|rosa, jazmín|almizcle blanco, sándalo, vainilla, ámbar"
   },
   {
     "nombre": "AROOB",
@@ -5722,7 +6055,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/9e857c11a0d9ebf0.webp"
+    "img": "img/u/9e857c11a0d9ebf0.webp",
+    "notas": "notas florales|jazmín, vetiver, violeta|haba tonka, sándalo, vainilla, almizcle blanco"
   },
   {
     "nombre": "Kayaan Armaaf Braun",
@@ -5731,7 +6065,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/e2b85f6bdceace72.webp"
+    "img": "img/u/e2b85f6bdceace72.webp",
+    "notas": "bergamota, canela, cardamomo, azahar|vainilla, elemí|praliné, almizcle, guayaco, haba tonka, almendra"
   },
   {
     "nombre": "Mirage Citadel",
@@ -5740,7 +6075,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/287f9420a945e52f.webp"
+    "img": "img/u/287f9420a945e52f.webp",
+    "notas": "jengibre, hierba limón, mango|cúrcuma, iris, rosa|cedro, musgo, almizcle, pachulí"
   },
   {
     "nombre": "Nafais Sharq",
@@ -5749,7 +6085,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/88594e1a9cdd9eae.webp"
+    "img": "img/u/88594e1a9cdd9eae.webp",
+    "notas": "gardenia, vainilla, flor de albaricoque|pera, fresia, maderas|almizcle, ámbar, vainilla"
   },
   {
     "nombre": "Cassandra Lila Volare",
@@ -5758,7 +6095,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/51ad83cb80ed0547.webp"
+    "img": "img/u/51ad83cb80ed0547.webp",
+    "notas": "naranja, bergamota, lavanda|jazmín, rosa, canela|vainilla, caramelo, almizcle"
   },
   null /* Hawas Atlantis  quitado: repetido de #314 */,
   {
@@ -5768,7 +6106,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/b0ed4e05265afa57.webp"
+    "img": "img/u/b0ed4e05265afa57.webp",
+    "notas": "bergamota, pimienta negra, lavanda|iris, pera, café, praliné, regaliz|cedro, vetiver, almizcle, cacao"
   },
   {
     "nombre": "Odisea Eau de Montagne",
@@ -5777,7 +6116,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/490e55e6ba9babd7.webp"
+    "img": "img/u/490e55e6ba9babd7.webp",
+    "notas": "almendra, especias|flores blancas|vainilla, cacao, sándalo, almizcle"
   },
   {
     "nombre": "Thouq",
@@ -5786,7 +6126,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/78a517f29bd2d387.webp"
+    "img": "img/u/78a517f29bd2d387.webp",
+    "notas": "lichi, bergamota|rosa, incienso|ámbar, vetiver"
   },
   {
     "nombre": "Paquete de Caramelo",
@@ -5813,7 +6154,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/bc01d8d5346e07a4.webp"
+    "img": "img/u/bc01d8d5346e07a4.webp",
+    "notas": "sal|notas florales|benjuí"
   },
   null /* Royale Vintage French Avenue 100ml quitado: repetido de #202 */,
   {
@@ -5823,7 +6165,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/363d515cdd8b12f2.webp"
+    "img": "img/u/363d515cdd8b12f2.webp",
+    "notas": "piña, cardamomo|incienso, vainilla, salvia|pachulí, sándalo, haba tonka"
   },
   null /* Puro Cristal 100ml quitado: repetido de #488 */,
   {
@@ -5843,7 +6186,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d2f2c59b912d9725.webp"
+    "img": "img/u/d2f2c59b912d9725.webp",
+    "notas": "anís, manzana, coco|azafrán, rosa, ciruela|ámbar, benjuí, vainilla, cedro, caramelo, musgo"
   },
   {
     "nombre": "Angham",
@@ -5852,7 +6196,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/0736c3e5dec48e5d.webp"
+    "img": "img/u/0736c3e5dec48e5d.webp",
+    "notas": "mandarina, jengibre, pimienta rosa|praliné, lavanda, cacao|almizcle, ámbar, vainilla"
   },
   {
     "nombre": "French Avenue Jasmere",
@@ -5861,7 +6206,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8c3d35ac162b870d.webp"
+    "img": "img/u/8c3d35ac162b870d.webp",
+    "notas": "retama, jazmín, flor de tilo|azahar, vetiver, heliotropo|almizcle, maderas"
   },
   {
     "nombre": "ONE SELF",
@@ -5870,7 +6216,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d8dee200db0e3ce6.webp"
+    "img": "img/u/d8dee200db0e3ce6.webp",
+    "notas": "bergamota|azahar|pachulí"
   },
   {
     "nombre": "Season Draft",
@@ -5879,7 +6226,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/351ef6c9f1af1cba.webp"
+    "img": "img/u/351ef6c9f1af1cba.webp",
+    "notas": "pimienta rosa, pomelo, limón|cedro, salvia, jengibre|ámbar, ládano, resinas, sándalo"
   },
   {
     "nombre": "Tag Uomo Nero",
@@ -5898,7 +6246,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/686ab0e372ed6117.webp"
+    "img": "img/u/686ab0e372ed6117.webp",
+    "notas": "naranja, bergamota|notas afrutadas|almizcle blanco, vainilla, ámbar"
   },
   {
     "nombre": "Khadlaj Cloud Candy",
@@ -5907,7 +6256,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Amaderado / Oud",
-    "img": "img/u/ba14b39ca14122e6.webp"
+    "img": "img/u/ba14b39ca14122e6.webp",
+    "notas": "fresa, nata montada|nube de azúcar, azúcar, vainilla, frambuesa|coco, almizcle blanco, ambroxan, mandarina, fresia"
   },
   {
     "nombre": "Discoteca",
@@ -5916,7 +6266,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/05f0db747bbafbee.webp"
+    "img": "img/u/05f0db747bbafbee.webp",
+    "notas": "bergamota, piña, manzana, grosella negra|jazmín, abedul, pachulí, rosa|ámbar, almizcle, vainilla, musgo de roble"
   },
   {
     "nombre": "Armaf INTENSE MAN ABSOLU",
@@ -5925,8 +6276,9 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Cítrico / Fresco",
-    "descripcion": "La versión más concentrada y pulida del Club de Nuit Intense. Piña, limón, lima, bergamota y pimientas en la salida; jazmín, rosa y fresia en el corazón; y almizcle, ámbar gris, cedro, cuero y pachulí en el fondo. Duradero y elegante para cualquier ocasión.",
-    "img": "img/u/c5f2ae3ce7430524.webp"
+    "descripcion": "La versión más concentrada y pulida del Club de Nuit Intense. Piña, limón, lima, bergamota, pimienta negra y pimienta rosa en la salida; jazmín, rosa, lirio de los valles, fresia y abedul en el corazón; y cuero, ámbar gris, ambroxan, cedro, pachulí y vainilla en el fondo. Duradero y elegante para cualquier ocasión.",
+    "img": "img/u/c5f2ae3ce7430524.webp",
+    "notas": "piña, limón, lima, bergamota, pimienta negra, pimienta rosa|jazmín, rosa, lirio de los valles, fresia, abedul|cuero, ámbar gris, ambroxan, cedro, pachulí, vainilla"
   },
   {
     "nombre": "Floretta Hiba de Emper",
@@ -5935,7 +6287,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/e27955fe80d28901.webp"
+    "img": "img/u/e27955fe80d28901.webp",
+    "notas": "rosa, jazmín|vainilla, melocotón, ámbar|sándalo, almizcle"
   },
   null /* Hawas Highness 100ml quitado: repetido de #131 */,
   null /* Al Haramin Amber Oud Gold Ed. Edp 100ml quitado: repetido de #139 */,
@@ -5966,7 +6319,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/7907e55b83060db6.webp"
+    "img": "img/u/7907e55b83060db6.webp",
+    "notas": "azúcar|jazmín, rosa|vainilla, caramelo, almizcle"
   },
   {
     "nombre": "Pacífico Aura",
@@ -5975,7 +6329,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/3879bcfc27436f55.webp"
+    "img": "img/u/3879bcfc27436f55.webp",
+    "notas": "grosella negra, menta, bergamota, limón, mandarina, cilantro|albahaca, zanahoria, rosa|ámbar, ambroxan, higo"
   },
   {
     "nombre": "Riiffs Tahira",
@@ -5984,7 +6339,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/012f3afd3058e7ba.webp"
+    "img": "img/u/012f3afd3058e7ba.webp",
+    "notas": "pitahaya, almendra|rosa de mayo, gardenia, praliné|vainilla, pachulí, haba tonka"
   },
   {
     "nombre": "Feris Al Arab Maison Asrar",
@@ -5993,7 +6349,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a4840b9e153cfb66.webp"
+    "img": "img/u/a4840b9e153cfb66.webp",
+    "notas": "cashmeran, vainilla, licor|cedro, ámbar, caña de azúcar|almizcle, haba tonka, ládano, sándalo"
   },
   {
     "nombre": "Berry On Top Lattafa",
@@ -6002,7 +6359,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d132515735325226.webp"
+    "img": "img/u/d132515735325226.webp",
+    "notas": "fresa, nata montada|mermelada de fresa, azúcar, flores blancas|vainilla, almizcle"
   },
   {
     "nombre": "Hawas Cobra",
@@ -6021,7 +6379,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8ec96374c1f3542d.webp"
+    "img": "img/u/8ec96374c1f3542d.webp",
+    "notas": "nube de azúcar, flor de nectarina, chocolate, bergamota, café|almizcle, almendra, leche, vainilla, galleta|ámbar, almizcle, nata montada, azúcar, caramelo"
   },
   {
     "nombre": "Nitro Platino",
@@ -6040,7 +6399,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6099ca2191a9bd52.webp"
+    "img": "img/u/6099ca2191a9bd52.webp",
+    "notas": "vainilla, jazmín|azúcar moreno, haba tonka|madera ambarada"
   },
   {
     "nombre": "Fragrance World Urban Man Hombre Edp",
@@ -6059,7 +6419,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/7b56d9ceb899130f.webp"
+    "img": "img/u/7b56d9ceb899130f.webp",
+    "notas": "frutos rojos, azafrán|chocolate, rosa, haba tonka|caña de azúcar, almizcle, musgo de roble, ámbar gris"
   },
   null /* Discoteca Malika 100ml quitado: repetido de #553 */,
   {
@@ -6069,7 +6430,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Cítrico / Fresco",
-    "img": "img/u/1b975b55267c0dfb.webp"
+    "img": "img/u/1b975b55267c0dfb.webp",
+    "notas": "cardamomo, davana, manzana roja|incienso, rosa|vainilla, mirra, ámbar"
   },
   null /* ALHAMBRA house-GLACIER BELLA 100ml quitado: repetido de #273 */,
   null /* Kenzien Marshmallow Dream Volare 100ml quitado: repetido de #42 */,
@@ -6080,7 +6442,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/73e0d948524d5fc1.webp"
+    "img": "img/u/73e0d948524d5fc1.webp",
+    "notas": "azahar, neroli, bergamota|pistacho, jazmín, rosa, pimienta|vainilla, sándalo, almizcle"
   },
   {
     "nombre": "Vainilla Latte",
@@ -6089,7 +6452,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/fd51df25aee23fbe.webp"
+    "img": "img/u/fd51df25aee23fbe.webp",
+    "notas": "caramelo, mantequilla|jazmín, haba tonka, miel|vainilla, ámbar, almizcle"
   },
   {
     "nombre": "Voux Torquisa",
@@ -6098,7 +6462,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a173b0a7926df68b.webp"
+    "img": "img/u/a173b0a7926df68b.webp",
+    "notas": "naranja, limón, bergamota|notas afrutadas|vainilla, almizcle blanco, ámbar"
   },
   {
     "nombre": "Oro Ishq al Shuyukh",
@@ -6107,7 +6472,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/62176ca9f78b3acf.webp"
+    "img": "img/u/62176ca9f78b3acf.webp",
+    "notas": "caramelo, azafrán|ante, cuero, haba tonka|vainilla, ámbar, almizcle"
   },
   {
     "nombre": "Scandalous Women So Nice",
@@ -6116,7 +6482,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/4e78b8784f00bb85.webp"
+    "img": "img/u/4e78b8784f00bb85.webp",
+    "notas": "azahar, jazmín|nardo, leche|"
   },
   {
     "nombre": "Odisea Wild One",
@@ -6135,7 +6502,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/eaeb886da854afd3.webp"
+    "img": "img/u/eaeb886da854afd3.webp",
+    "notas": "melocotón, naranja, notas verdes|pachulí|miel, coñac"
   },
   {
     "nombre": "Nudo Tutti Frutti",
@@ -6144,7 +6512,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/8ea6c2fa84fa941d.webp"
+    "img": "img/u/8ea6c2fa84fa941d.webp",
+    "notas": "piña, melón, mandarina|gominolas, jazmín|azúcar, vainilla"
   },
   {
     "nombre": "Milestone Nightclub",
@@ -6163,7 +6532,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/3cadd570605a941f.webp"
+    "img": "img/u/3cadd570605a941f.webp",
+    "notas": "frutos rojos, canela, naranja amarga, pomelo, bergamota|coñac, jengibre, salvia|ámbar, sándalo, cardamomo, vainilla, almizcle, pachulí, vetiver"
   },
   null /* Barakkat Rough 540 100ml quitado: repetido de #1 */,
   {
@@ -6173,7 +6543,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/926eff83e2510a69.webp"
+    "img": "img/u/926eff83e2510a69.webp",
+    "notas": "caramelo, cereza, canela, notas lácteas, flores blancas|dátiles, miel, nuez moscada|praliné, haba tonka, vainilla, maderas, almizcle"
   },
   {
     "nombre": "Al Shuyukh Plata",
@@ -6182,7 +6553,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Cítrico / Fresco",
-    "img": "img/u/f7242908c95832eb.webp"
+    "img": "img/u/f7242908c95832eb.webp",
+    "notas": "limón, bergamota|piña, pimienta negra|vainilla, cedro, madera ambarada, pachulí"
   },
   {
     "nombre": "Haya",
@@ -6191,7 +6563,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/d03a37b0866f90e8.webp"
+    "img": "img/u/d03a37b0866f90e8.webp",
+    "notas": "champán, fresa, mandarina, naranja sanguina, rosa|gardenia, jazmín, orquídea de vainilla|ámbar, sándalo, castaña"
   },
   {
     "nombre": "Asdaaf Ladies Ameerat Al Arab Prive Rose",
@@ -6200,7 +6573,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d82163065c612e5b.webp"
+    "img": "img/u/d82163065c612e5b.webp",
+    "notas": "fresa, uva, naranja|rosa, almizcle blanco, jazmín, gardenia, lirio, ylang-ylang|haba tonka, ámbar, sándalo"
   },
   {
     "nombre": "Estuche Volare Discovery Edp (4 Piezas)",
@@ -6229,7 +6603,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f9d7c9898c9df287.webp"
+    "img": "img/u/f9d7c9898c9df287.webp",
+    "notas": "naranja, bergamota, limón|notas afrutadas|almizcle blanco, vainilla, ámbar"
   },
   {
     "nombre": "Nusuk Ajwaa Roses",
@@ -6238,7 +6613,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/11b8dcc4db72ab1b.webp"
+    "img": "img/u/11b8dcc4db72ab1b.webp",
+    "notas": "lichi, ruibarbo, nuez moscada|rosa turca, peonía, almizcle, vainilla|cashmeran, pimienta negra, vetiver"
   },
   {
     "nombre": "Layaan",
@@ -6247,7 +6623,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/ebef91f5aa29995d.webp"
+    "img": "img/u/ebef91f5aa29995d.webp",
+    "notas": "pera, mandarina|gardenia, jazmín, lirio de los valles|cedro, almizcle"
   },
   {
     "nombre": "IFTINAN",
@@ -6256,7 +6633,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/131cadf9b07250a2.webp"
+    "img": "img/u/131cadf9b07250a2.webp",
+    "notas": "lichi, bergamota, almendra|rosa, violeta|almizcle, vainilla, ámbar, musgo de roble"
   },
   {
     "nombre": "Milena de Ard Al Zaafaran",
@@ -6265,7 +6643,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a99aa4000904c11f.webp"
+    "img": "img/u/a99aa4000904c11f.webp",
+    "notas": "azahar, bergamota, limón, manzana verde|jazmín, ylang-ylang, lavanda, rosa|vainilla, almizcle, sándalo, ámbar, pachulí"
   },
   {
     "nombre": "Le Falcone Muharib Hombre Extracto",
@@ -6274,8 +6653,9 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Cuero / Intenso",
-    "descripcion": "Especiado, amaderado y con cuero. Nuez moscada, azafrán, canela, pimienta negra y bergamota en la salida; iris, peonía, bálsamo, cedro, sándalo y láudano en el corazón; y cuero, oud, pachulí y maderas en el fondo. Potente y elegante, para noches y ocasiones especiales.",
-    "img": "img/u/e288986f6681b2fe.webp"
+    "descripcion": "Especiado, fresco y amaderado. Bergamota, pimienta y nuez moscada en la salida; vetiver, lavanda, pimienta rosa, geranio y elemí en el corazón; y ambroxan, cedro, ládano y pachulí en el fondo. Potente y elegante, para noches y ocasiones especiales.",
+    "img": "img/u/e288986f6681b2fe.webp",
+    "notas": "bergamota, pimienta, nuez moscada|vetiver, lavanda, pimienta de Sichuan, pimienta rosa, geranio, elemí|ambroxan, cedro, ládano, pachulí"
   },
   {
     "nombre": "Riiffs Samah Onyx",
@@ -6284,7 +6664,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d8a3b02ed1467cec.webp"
+    "img": "img/u/d8a3b02ed1467cec.webp",
+    "notas": "especias dulces, notas afrutadas|rosa, notas florales, ámbar|almizcle, sándalo, vainilla"
   },
   {
     "nombre": "Ana Abiaydh Podree",
@@ -6293,7 +6674,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/94ebb34f8b72be9c.webp"
+    "img": "img/u/94ebb34f8b72be9c.webp",
+    "notas": "azahar, jazmín, rosa|almizcle|vainilla, haba tonka, cedro, vetiver, pachulí"
   },
   {
     "nombre": "Bade'e Al Oud Amethyst Lattafa",
@@ -6302,7 +6684,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/ff6ca03920652951.webp"
+    "img": "img/u/ff6ca03920652951.webp",
+    "notas": "pimienta rosa, bergamota|rosa, jazmín|oud, ámbar, vainilla"
   },
   {
     "nombre": "Volare Rouge Mística",
@@ -6311,7 +6694,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/dacba09b61fb76ff.webp"
+    "img": "img/u/dacba09b61fb76ff.webp",
+    "notas": "nardo, salvia, pimienta rosa|azahar, ylang-ylang, jazmín, cashmeran, benjuí|ámbar, nardo"
   },
   null /* Hawas Fire 100ml quitado: repetido de #180 */,
   {
@@ -6321,7 +6705,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/16aa438e24772bd7.webp"
+    "img": "img/u/16aa438e24772bd7.webp",
+    "notas": "almizcle blanco, notas florales|rosa, jazmín, lirio de los valles|almizcle, ámbar, vainilla"
   },
   null /* Club de Nuit Untold 100ml quitado: repetido de #381 */,
   {
@@ -6331,7 +6716,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Cítrico / Fresco",
-    "img": "img/u/5a26a22489b4cac5.webp"
+    "img": "img/u/5a26a22489b4cac5.webp",
+    "notas": "bergamota, mandarina, aldehídos|jengibre, sándalo|almizcle, ámbar, vetiver"
   },
   {
     "nombre": "Royal Blend Sequoia French Avenue",
@@ -6340,7 +6726,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/0b458569db43f8a6.webp"
+    "img": "img/u/0b458569db43f8a6.webp",
+    "notas": "frambuesa, coñac, licor|rosa, musgo de roble|praliné, roble, sándalo"
   },
   {
     "nombre": "Liam Blue Shine",
@@ -6359,7 +6746,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/387b1770b385c31e.webp"
+    "img": "img/u/387b1770b385c31e.webp",
+    "notas": "bergamota, grosella negra, mandarina verde|lavanda, jazmín, pimienta rosa, notas especiadas|ámbar, almizcle, vetiver, maderas"
   },
   {
     "nombre": "French Avenue X Aromatix Aromatix Naughty Dates",
@@ -6368,7 +6756,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/94af3833899e9ff0.webp"
+    "img": "img/u/94af3833899e9ff0.webp",
+    "notas": "cardamomo, bergamota, mandarina|dátiles, café, miel, ébano, canela, avellana|vainilla, caramelo, sándalo, ámbar"
   },
   {
     "nombre": "Shaheen Silver",
@@ -6377,7 +6766,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/5819d3ce8393a113.webp"
+    "img": "img/u/5819d3ce8393a113.webp",
+    "notas": "grosella negra, bergamota|rosa, pachulí|almizcle, musgo de roble, ámbar"
   },
   {
     "nombre": "French Avenue Aromatix Royal Taboo",
@@ -6386,7 +6776,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/c8f67316dc8512a7.webp"
+    "img": "img/u/c8f67316dc8512a7.webp",
+    "notas": "cardamomo, canela, benjuí, ámbar|tabaco, cashmeran, heliotropo, jazmín|vainilla, haba tonka, pachulí, maderas"
   },
   {
     "nombre": "Pachulí Azucarado",
@@ -6395,7 +6786,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/ac41bddd5bbcf337.webp"
+    "img": "img/u/ac41bddd5bbcf337.webp",
+    "notas": "ciruela, ron|crema catalana, rosa, orquídea, osmanto|pachulí, azúcar moreno, oud, almizcle"
   },
   {
     "nombre": "Discoteca",
@@ -6404,7 +6796,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/0b7e14477158970e.webp"
+    "img": "img/u/0b7e14477158970e.webp",
+    "notas": "pomelo, melocotón, bergamota, naranja|jazmín, geranio, rosa, lichi|almizcle, vainilla, vetiver, pachulí"
   },
   {
     "nombre": "Liquid Brun",
@@ -6413,7 +6806,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a9569490aaacf9c0.webp"
+    "img": "img/u/a9569490aaacf9c0.webp",
+    "notas": "canela, azahar, cardamomo, bergamota|vainilla, elemí|praliné, ambroxan, almizcle, guayaco"
   },
   null /* Hawas Black 100ml quitado: repetido de #236 */,
   {
@@ -6423,7 +6817,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f9c7d105b9750d10.webp"
+    "img": "img/u/f9c7d105b9750d10.webp",
+    "notas": "lavanda, piña, bergamota, limón|manzana, musgo de roble, rosa|haba tonka, sándalo"
   },
   null /* Armaf Club de Nuit Précieux IV 100ml quitado: repetido de #69 */,
   {
@@ -6433,7 +6828,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/578d295e94ffbed8.webp"
+    "img": "img/u/578d295e94ffbed8.webp",
+    "notas": "mora, pera, bergamota|grosella negra, jazmín, frangipani, madreselva, nube de azúcar, nata montada|cashmeran, vainilla"
   },
   {
     "nombre": "Odyssey Dubai Chocolat",
@@ -6442,7 +6838,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/529be686f8a41f1e.webp"
+    "img": "img/u/529be686f8a41f1e.webp",
+    "notas": "café, pistacho, praliné, kunafa, avellana|chocolate, vainilla, cardamomo|caramelo, maderas ambaradas, haba tonka"
   },
   {
     "nombre": "Velvet Oud de TALTAFA",
@@ -6461,7 +6858,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/a08a75e1e59046a9.webp"
+    "img": "img/u/a08a75e1e59046a9.webp",
+    "notas": "bergamota|coco, jengibre, piña|ámbar, haba tonka, sándalo"
   },
   {
     "nombre": "ARMAF Ventana Marine",
@@ -6480,7 +6878,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/3a5685dd99efb25c.webp"
+    "img": "img/u/3a5685dd99efb25c.webp",
+    "notas": "lichi, grosella negra, caramelo, piña|rosa, lirio de los valles, ámbar|vainilla, musgo, almizcle"
   },
   {
     "nombre": "French Avenue Eclair Affair",
@@ -6489,7 +6888,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/7e9e48c08ba5c3a0.webp"
+    "img": "img/u/7e9e48c08ba5c3a0.webp",
+    "notas": "jazmín, vainilla, leche de coco|caramelo, ámbar, notas dulces|haba tonka, vainilla, almizcle"
   },
   {
     "nombre": "Club De Nuit Oud",
@@ -6508,7 +6908,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/73718d8e4b1db750.webp"
+    "img": "img/u/73718d8e4b1db750.webp",
+    "notas": "palisandro, lavanda, canela, manzana|rosa, lirio de los valles, cedro|oud, sándalo, vainilla, ámbar, almizcle"
   },
   {
     "nombre": "Maahir",
@@ -6527,7 +6928,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/abe44c71ac871907.webp"
+    "img": "img/u/abe44c71ac871907.webp",
+    "notas": "fruta de la pasión, rosa|lirio de los valles, violeta, iris, jazmín|sándalo, cedro, vainilla, almizcle"
   },
   {
     "nombre": "ABEER RIFFS",
@@ -6536,7 +6938,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/02731271ecb4ac51.webp"
+    "img": "img/u/02731271ecb4ac51.webp",
+    "notas": "almendra, bergamota, neroli|ylang-ylang, peonía, fresia|haba tonka, vainilla, almizcle"
   },
   {
     "nombre": "Lattafa Niche Emarati Khanjar Edp",
@@ -6545,7 +6948,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a9e98f93aca2a6b2.webp"
+    "img": "img/u/a9e98f93aca2a6b2.webp",
+    "notas": "nuez moscada, jengibre, pimienta de jamaica|cashmeran, violeta, pachulí|vetiver, incienso, almizcle, cuero"
   },
   {
     "nombre": "Her Confession",
@@ -6554,7 +6958,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/5587d2bb6b524e94.webp"
+    "img": "img/u/5587d2bb6b524e94.webp",
+    "notas": "canela|nardo, jazmín, incienso|vainilla, almizcle, haba tonka"
   },
   {
     "nombre": "Island Khadlej Vainilla Dunes",
@@ -6563,7 +6968,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/c0562f427df7c32c.webp"
+    "img": "img/u/c0562f427df7c32c.webp",
+    "notas": "vainilla, canela, cardamomo, bergamota|azahar, guayaco|praliné, ámbar, almizcle"
   },
   {
     "nombre": "Mirage Citadel Amaran",
@@ -6572,7 +6978,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/2077883d905faf1b.webp"
+    "img": "img/u/2077883d905faf1b.webp",
+    "notas": "manzana, piña, frutos rojos|cardamomo, cilantro, jazmín, magnolia, rosa|ámbar gris, cedro, musgo, almizcle, vainilla"
   },
   null /* Arabiyat Prestige Marwa  quitado: repetido de #143 */,
   {
@@ -6582,7 +6989,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/58dfdf67c76969f2.webp"
+    "img": "img/u/58dfdf67c76969f2.webp",
+    "notas": "azafrán, té|incienso, ante|maderas ambaradas, almizcle, vainilla"
   },
   {
     "nombre": "Elusia Elegance",
@@ -6591,7 +6999,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/9a54d4ab3391bfd4.webp"
+    "img": "img/u/9a54d4ab3391bfd4.webp",
+    "notas": "mandarina, naranja, pera, melocotón|magnolia, peonía, rosa, violeta|vetiver, vainilla, praliné, almizcle"
   },
   {
     "nombre": "Toro",
@@ -6629,7 +7038,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/cdf53710d8570775.webp"
+    "img": "img/u/cdf53710d8570775.webp",
+    "notas": "grosella negra, pimienta rosa, bergamota|jazmín, ylang-ylang, nardo, azahar|vainilla, cashmeran, guayaco, ámbar"
   },
   null /* Elixir Urban Man 100ml quitado: repetido de #604 */,
   {
@@ -6639,7 +7049,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/b09834c33f8bdc34.webp"
+    "img": "img/u/b09834c33f8bdc34.webp",
+    "notas": "frutos rojos, notas verdes|azahar, nenúfar, coco, leche|vainilla, almizcle, haba tonka"
   },
   {
     "nombre": "Leche de Coco de French Avenue",
@@ -6648,7 +7059,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Frutal",
-    "img": "img/u/87e3e1f9e5f4c7f2.webp"
+    "img": "img/u/87e3e1f9e5f4c7f2.webp",
+    "notas": "coco|nardo|vainilla, benjuí"
   },
   null /* Oud Armaaf De Club Nocturno 100ml quitado: repetido de #531 */,
   {
@@ -6668,8 +7080,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Oriental",
-    "descripcion": "Para conocer sus notas exactas y saber si encaja con lo que buscas, escríbenos por WhatsApp y te asesoramos personalmente.",
-    "img": "img/u/58d8e2fc576d5476.webp"
+    "img": "img/u/58d8e2fc576d5476.webp",
+    "notas": "naranja, bergamota, notas afrutadas|malta, whisky, pachulí, café, cedro|turba, vainilla, ámbar, almizcle"
   },
   {
     "nombre": "Club de Nuit Maleka",
@@ -6678,7 +7090,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Amaderado / Oud",
-    "img": "img/u/51a2cb2d0ae949b0.webp"
+    "img": "img/u/51a2cb2d0ae949b0.webp",
+    "notas": "lichi, bergamota, pimienta rosa|iris|praliné, ambroxan, sándalo"
   },
   {
     "nombre": "Jouri Lattafa",
@@ -6687,7 +7100,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/1b1fbad145f15ecf.webp"
+    "img": "img/u/1b1fbad145f15ecf.webp",
+    "notas": "pitahaya, naranja, cereza|peonía, frangipani, frambuesa, nenúfar|pachulí, haba tonka, vainilla"
   },
   {
     "nombre": "Twinkle Delicado",
@@ -6696,7 +7110,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/d699961d9f8c8756.webp"
+    "img": "img/u/d699961d9f8c8756.webp",
+    "notas": "jengibre, bergamota, naranja amarga|nardo, jazmín, azahar|sándalo, vainilla"
   },
   {
     "nombre": "Toque Eterno Maison Alambra",
@@ -6705,7 +7120,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/1b26d8a9de7f8bee.webp"
+    "img": "img/1b26d8a9de7f8bee.webp",
+    "notas": "notas especiadas, hoja de tabaco|cacao, flor de tabaco, haba tonka, vainilla|frutos secos, maderas"
   },
   {
     "nombre": "Clásico De Agua Athoor Al Alam",
@@ -6714,7 +7130,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/2b657c2478d8043d.webp"
+    "img": "img/u/2b657c2478d8043d.webp",
+    "notas": "ron, pimienta|iris, mirra, incienso|haba tonka, vainilla, benjuí"
   },
   null /* Philos Rosso Maison Alambra 100ml quitado: repetido de #161 */,
   {
@@ -6754,7 +7171,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/57bc4cc314abf455.webp"
+    "img": "img/u/57bc4cc314abf455.webp",
+    "notas": "fresia, limón, flor de nectarina, manzana|nube de azúcar, fresa, coco, azahar|nata montada, azúcar, vainilla, almizcle, frambuesa, ambroxan"
   },
   {
     "nombre": "Aether Extrait French Avenue",
@@ -6763,7 +7181,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/52a325566af7d3fb.webp"
+    "img": "img/u/52a325566af7d3fb.webp",
+    "notas": "manzana, bergamota, mandarina|petitgrain, cedro, violeta, cashmeran|almizcle, musgo de roble, maderas ambaradas"
   },
   {
     "nombre": "Ajwad",
@@ -6772,7 +7191,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/6de2fa33c1482de7.webp"
+    "img": "img/u/6de2fa33c1482de7.webp",
+    "notas": "notas afrutadas|rosa, jazmín|vainilla, almizcle, ámbar, cedro"
   },
   {
     "nombre": "Barakat Blanco Rouge 540",
@@ -6781,7 +7201,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/e90a6e3c951a334d.webp"
+    "img": "img/u/e90a6e3c951a334d.webp",
+    "notas": "azafrán, jazmín|maderas ambaradas, abeto|ámbar gris, cedro"
   },
   null /* Francique de French Avenue 100ml quitado: repetido de #383 */,
   {
@@ -6791,7 +7212,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/37c7c753e90a3d4a.webp"
+    "img": "img/u/37c7c753e90a3d4a.webp",
+    "notas": "notas cremosas, coco, vainilla|notas empolvadas, notas afrutadas, jazmín|maderas, vainilla, almizcle"
   },
   {
     "nombre": "Casa Blanca",
@@ -6800,7 +7222,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/cd22dc2c8388cfb1.webp"
+    "img": "img/u/cd22dc2c8388cfb1.webp",
+    "notas": "manzana, uva|maderas, iris, pachulí|caramelo, ámbar, ante, almizcle, bálsamo del Perú"
   },
   {
     "nombre": "Habik For Men",
@@ -6819,7 +7242,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6d07865df6e20111.webp"
+    "img": "img/u/6d07865df6e20111.webp",
+    "notas": "fresa, coco, limón, manzana|nube de azúcar, azahar, jazmín|vainilla, praliné, almizcle, ambroxan"
   },
   {
     "nombre": "Nebras Elixir",
@@ -6828,7 +7252,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/18c7c9c7fd2550c6.webp"
+    "img": "img/u/18c7c9c7fd2550c6.webp",
+    "notas": "caramelo de leche, nata montada|caña de azúcar, heliotropo|ambroxan, almizcle, vainilla"
   },
   {
     "nombre": "Oud Natural",
@@ -6847,7 +7272,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/e3fea5017d3a8bd1.webp"
+    "img": "img/u/e3fea5017d3a8bd1.webp",
+    "notas": "frambuesa, bergamota, azafrán, nectarina|flores blancas, leche, almizcle, azahar|cashmeran, vainilla, ámbar"
   },
   {
     "nombre": "Club De Nuit Intenso",
@@ -6867,7 +7293,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Floral",
-    "img": "img/u/ce4145991dd40e8f.webp"
+    "img": "img/u/ce4145991dd40e8f.webp",
+    "notas": "cereza, frutos del bosque, bergamota, naranja|vainilla, flores blancas, rosa|notas empolvadas, ámbar, almizcle"
   },
   {
     "nombre": "Classique Azul",
@@ -6876,7 +7303,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/6fdc7608fc490c33.webp"
+    "img": "img/u/6fdc7608fc490c33.webp",
+    "notas": "notas marinas, bergamota, menta|incienso, lavanda, geranio|sándalo, almizcle, cedro"
   },
   {
     "nombre": "Mastermind Men Intense",
@@ -6895,7 +7323,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/01e69bb844a2fd3e.webp"
+    "img": "img/u/01e69bb844a2fd3e.webp",
+    "notas": "jazmín, jazmín sambac|ámbar, cashmeran|vainilla"
   },
   {
     "nombre": "French Avenue Tabaco D´Feu",
@@ -6904,7 +7333,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Amaderado / Oud",
-    "descripcion": "Especiado, ahumado y muy intenso. Comino, cilantro y mandarina en la salida; tabaco, cuero y láudano en el corazón; y oud, incienso y sándalo en el fondo. Para quien busca algo con carácter, sobre todo en otoño e invierno.",
+    "descripcion": "Especiado, ahumado y muy intenso. Comino, cilantro y mandarina en la salida; tabaco, cuero y ládano en el corazón; y oud, incienso y sándalo en el fondo. Para quien busca algo con carácter, sobre todo en otoño e invierno.",
     "img": "img/u/37a827277d303d56.webp"
   },
   {
@@ -6914,7 +7343,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Gourmand / Vainilla",
-    "img": "img/u/be96e6115d743c41.webp"
+    "img": "img/u/be96e6115d743c41.webp",
+    "notas": "fresa, frambuesa|nube de azúcar, fresia|vainilla, nata montada, almizcle"
   },
   null /* Khadlaj Shiyaaka Snow  quitado: repetido de #211 */,
   null /* Kenzie Vainilla 70 Volare 100ml quitado: repetido de #87 */,
@@ -6956,8 +7386,9 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Especiado",
-    "descripcion": "Intenso, dulce y especiado. Pimienta negra, tabaco y piña en la salida; pachulí, iris y café en el corazón; y maderas, ámbar, vainilla, benjuí y láudano en el fondo. Con mucha presencia, ideal para la noche y los meses fríos.",
-    "img": "img/u/bdf5fc8168690dde.webp"
+    "descripcion": "Intenso y especiado. Canela, nuez moscada, cardamomo y pomelo en la salida; lavanda en el corazón; y regaliz, sándalo, ámbar, pachulí y vetiver en el fondo. Con mucha presencia, ideal para la noche y los meses fríos.",
+    "img": "img/u/bdf5fc8168690dde.webp",
+    "notas": "canela, nuez moscada, cardamomo, pomelo|lavanda|regaliz, sándalo, ámbar, pachulí, vetiver"
   },
   {
     "nombre": "Rehyaan Nocturno Elixir",
@@ -6966,7 +7397,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/7c6b0450a96184d7.webp"
+    "img": "img/u/7c6b0450a96184d7.webp",
+    "notas": "cítricos, bergamota|notas aromáticas|sándalo, ámbar"
   },
   {
     "nombre": "Maison Alhambra The Memory Of Oud",
@@ -6975,7 +7407,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Amaderado / Oud",
-    "descripcion": "Un oud afrutado y lujoso. Fruta de la pasión, azafrán y rosa turca en la salida; oud, pachulí y benjuí en el corazón; y cuero, ámbar, vainilla y láudano en el fondo. Intenso y con gran estela, ideal para ocasiones especiales y los meses fríos.",
+    "descripcion": "Un oud afrutado y lujoso. Fruta de la pasión, azafrán y rosa turca en la salida; oud, pachulí y benjuí en el corazón; y cuero, ámbar, vainilla y ládano en el fondo. Intenso y con gran estela, ideal para ocasiones especiales y los meses fríos.",
     "img": "img/u/a84c57c66e9940c6.webp"
   },
   {
@@ -6985,7 +7417,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/c38bbdab555086d8.webp"
+    "img": "img/u/c38bbdab555086d8.webp",
+    "notas": "nardo, hojas verdes|higo, especias|sándalo, notas empolvadas"
   },
   {
     "nombre": "Fiesta en la Playa",
@@ -6994,7 +7427,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Amaderado / Oud",
-    "img": "img/u/ec48d6c30f973371.webp"
+    "img": "img/u/ec48d6c30f973371.webp",
+    "notas": "frutas tropicales, pomelo|notas marinas, guayaba|almizcle, maderas"
   },
   {
     "nombre": "Armaf Checkmate King",
@@ -7033,7 +7467,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/aa4146a0526c76d4.webp"
+    "img": "img/u/aa4146a0526c76d4.webp",
+    "notas": "melocotón, pera, mandarina, ron|nardo, jazmín|sándalo, vainilla, almizcle, vetiver"
   },
   {
     "nombre": "French Avenue Nabatieh",
@@ -7042,7 +7477,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Especiado",
-    "img": "img/u/60d3207727f8cef4.webp"
+    "img": "img/u/60d3207727f8cef4.webp",
+    "notas": "cardamomo, almendra, canela|café, dátiles, iris, vainilla|haba tonka, cedro, humo"
   },
   {
     "nombre": "Armaf Spartacus",
@@ -7063,7 +7499,8 @@ const productosData = [
     "genero": "Hombre",
     "familia": "Gourmand / Vainilla",
     "descripcion": "Dulce, cálido y envolvente, con un corazón de pachulí y un fondo de vainilla y ámbar que deja una estela duradera. Ideal para otoño, invierno y la noche.",
-    "img": "img/u/fc27e8f3352efabf.webp"
+    "img": "img/u/fc27e8f3352efabf.webp",
+    "notas": "tabaco, miel|vainilla, cacao, pachulí|ámbar, ládano"
   },
   {
     "nombre": "Barakkat Gold",
@@ -7072,7 +7509,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/b4cfd2a14c546f38.webp"
+    "img": "img/u/b4cfd2a14c546f38.webp",
+    "notas": "almizcle, vainilla, ámbar|maderas, enebro|cilantro, nuez moscada"
   },
   {
     "nombre": "Paquete Deishq Silver",
@@ -7091,7 +7529,8 @@ const productosData = [
     "genero": "Unisex",
     "familia": "Gourmand / Vainilla",
     "descripcion": "Un postre en forma de perfume. Leche de coco, nata montada, azúcar quemado y vainilla forman un aroma cremoso, dulce y muy acogedor. Unisex, ideal para quien ama los perfumes golosos, sobre todo en otoño e invierno.",
-    "img": "img/u/2ea22939d1da709b.webp"
+    "img": "img/u/2ea22939d1da709b.webp",
+    "notas": "azúcar quemado|nata montada|vainilla, leche de coco"
   },
   {
     "nombre": "Club De Nuit Urban Man Elixir",
@@ -7100,7 +7539,7 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Hombre",
     "familia": "Especiado",
-    "descripcion": "Fresco, especiado y con fondo ambarado. Bergamota, pimienta rosa, jazmín y azahar en la salida; lavanda, geranio, elemí, azafrán y vetiver en el corazón; y ambroxan, ámbar, pachulí, cedro y láudano en el fondo. Ideal para la noche y los meses frescos.",
+    "descripcion": "Fresco, especiado y con fondo ambarado. Bergamota, pimienta rosa, jazmín y azahar en la salida; lavanda, geranio, elemí, azafrán y vetiver en el corazón; y ambroxan, ámbar, pachulí, cedro y ládano en el fondo. Ideal para la noche y los meses frescos.",
     "img": "img/u/242af043bf371641.webp"
   },
   {
@@ -7110,7 +7549,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Cítrico / Fresco",
-    "img": "img/u/59dec58eeadcbfb6.webp"
+    "img": "img/u/59dec58eeadcbfb6.webp",
+    "notas": "bergamota, naranja|fruta de la pasión|almizcle"
   },
   null /* Hawas Elixir 100ml quitado: repetido de #274 */,
   {
@@ -7120,7 +7560,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/369daf0573ecd4fb.webp"
+    "img": "img/u/369daf0573ecd4fb.webp",
+    "notas": "bergamota, pera|lirio de los valles, fresia, jazmín|musgo de roble, ámbar, almizcle"
   },
   {
     "nombre": "Armaf Connoisseur",
@@ -7129,7 +7570,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/256c39600b746632.webp"
+    "img": "img/u/256c39600b746632.webp",
+    "notas": "bergamota, mandarina, pera|azahar, jazmín sambac, neroli|almizcle, vainilla, benjuí, ámbar, haba tonka"
   },
   {
     "nombre": "Maison Alhambra Glacier Bold",
@@ -7159,7 +7601,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/f30163a4d6ee8ebb.webp"
+    "img": "img/u/f30163a4d6ee8ebb.webp",
+    "notas": "lichi, mandarina, melocotón, frambuesa|jazmín, azahar, peonía, rosa, ylang-ylang, magnolia|caramelo, almizcle, sándalo, vainilla, ámbar"
   },
   {
     "nombre": "Warda Red Riffs",
@@ -7168,7 +7611,8 @@ const productosData = [
     "categoria": "100ml",
     "genero": "Mujer",
     "familia": "Oriental",
-    "img": "img/u/a94248fe5136ef9b.webp"
+    "img": "img/u/a94248fe5136ef9b.webp",
+    "notas": "cassis, ciclamen, mandarina|grosella negra, violeta, pera|almizcle, vainilla, sándalo"
   },
   {
     "nombre": "9 PM Afnan",
@@ -7239,7 +7683,7 @@ const productosData = [
     "categoria": "50ml",
     "genero": "Unisex",
     "familia": "Especiado",
-    "descripcion": "La versión más ahumada de la familia Khamrah. Especias, pimienta de Jamaica y mandarina en la salida; láudano, incienso, azahar y pachulí en el corazón; y un fondo de tabaco, praliné, ámbar, benjuí y haba tonka. Profundo y elegante para las noches frías.",
+    "descripcion": "La versión más ahumada de la familia Khamrah. Especias, pimienta de Jamaica y mandarina en la salida; ládano, incienso, azahar y pachulí en el corazón; y un fondo de tabaco, praliné, ámbar, benjuí y haba tonka. Profundo y elegante para las noches frías.",
     "img": "img/u/274c86c61bfad09a.webp"
   }
 ];
@@ -7263,14 +7707,14 @@ const productos = productosData.map((p,i) => p ? ({...p, id:i}) : null).filter(B
 //    salvo que el producto tenga su propia "descripcion" personalizada)
 // =====================================================================
 const familiaDesc = {
-  "Amaderado / Oud":"Un perfil amaderado profundo, con el oud como protagonista: cálido, denso y con un rastro que se queda en la piel durante horas. Pensado para quien quiere notarse en eventos de noche y ocasiones formales, sobre todo en los meses más fríos.",
-  "Especiado":"Una composición envolvente donde las especias cálidas se combinan con un fondo ambarado que invita a acercarse. Ideal para el día a día en otoño e invierno, cuando el frío pide fragancias con más cuerpo.",
+  "Amaderado / Oud":"Un perfil amaderado profundo: cálido, denso y con un rastro que se queda en la piel durante horas. Pensado para quien quiere notarse en eventos de noche y ocasiones formales, sobre todo en los meses más fríos.",
+  "Especiado":"Una composición envolvente donde las especias cálidas se combinan con un fondo que invita a acercarse. Ideal para el día a día en otoño e invierno, cuando el frío pide fragancias con más cuerpo.",
   "Cítrico / Fresco":"Una salida luminosa y vibrante, con cítricos que despiertan los sentidos desde el primer momento y un desarrollo ligero que nunca cansa. Perfecto para el uso diario, el trabajo o cualquier plan bajo el sol.",
-  "Cuero / Intenso":"Una fragancia con carácter, donde el cuero y la madera se funden en una base intensa y sofisticada. Reservada para looks formales y noches en las que quieres dejar huella.",
+  "Cuero / Intenso":"Una fragancia con carácter, con una base intensa y sofisticada. Reservada para looks formales y noches en las que quieres dejar huella.",
   "Floral":"Un ramo de flores delicado y luminoso, que se despliega poco a poco sin llegar a empalagar. Un clásico para el día a día, con ese punto romántico que nunca pasa de moda.",
-  "Gourmand / Vainilla":"Una fragancia golosa y reconfortante, con acordes dulces que recuerdan a postre y un fondo cálido de vainilla que abraza la piel. Perfecta para las tardes y planes informales.",
+  "Gourmand / Vainilla":"Una fragancia golosa y reconfortante, con acordes dulces que recuerdan a postre y un fondo cálido que abraza la piel. Perfecta para las tardes y planes informales.",
   "Frutal":"Una explosión de fruta fresca y jugosa desde el primer spray, luminosa y fácil de llevar. Ideal para el día a día, sobre todo en primavera y verano.",
-  "Oriental":"Una composición envolvente y sensual, con ámbar y especias que se quedan pegadas a la piel durante horas. Pensada para ocasiones especiales y noches en las que el perfume tiene que notarse."
+  "Oriental":"Una composición envolvente y sensual, de las que se quedan pegadas a la piel durante horas. Pensada para ocasiones especiales y noches en las que el perfume tiene que notarse."
 };
 function getDesc(p){
   if(p.descripcion && p.descripcion.trim()) return p.descripcion.trim();
@@ -7321,8 +7765,8 @@ const CURATED_NOTES = {
     top:["plátano","dulce de leche"], heart:["nata montada","vainilla"], base:["praliné","galleta","almizcle"]
   },
   "Eclaire": {
-    intro: "Eclaire es un gourmand goloso y cremoso inspirado en el clásico postre banoffee: dulce sin resultar empalagoso. Su recorrido combina fruta y crema con un fondo cálido de vainilla y almizcle que se queda pegado a la piel durante horas.",
-    top:["plátano","dulce de leche"], heart:["nata montada","vainilla"], base:["praliné","galleta","almizcle"]
+    intro: "Un postre hecho perfume: caramelo y leche sobre un corazón de miel y un fondo cremoso de vainilla y praliné. Dulce, suave y muy femenino.",
+    top:["caramelo","leche","azúcar"], heart:["miel","flores blancas"], base:["vainilla","praliné","almizcle"]
   },
   "Khamrah Qahwa": {
     intro: "Khamrah Qahwa es una fragancia oriental especiada y envolvente, pensada para notarse en climas fríos. Combina el calor de las especias árabes con un corazón goloso y una base de café cremoso que la hace muy adictiva.",
@@ -7350,7 +7794,7 @@ const CURATED_NOTES = {
   },
   "Asad": {
     intro: "Asad es una fragancia oriental de carácter fuerte, con una salida especiada y ahumada que evoluciona hacia un corazón de café y una base cálida y ambarada. Un perfume masculino con mucha personalidad, ideal para quien busca destacar.",
-    top:["pimienta negra","piña","tabaco"], heart:["pachulí","café","iris"], base:["vainilla","ámbar","madera seca","benjuí","láudano"]
+    top:["pimienta negra","piña","tabaco"], heart:["pachulí","café","iris"], base:["vainilla","ámbar","madera seca","benjuí","ládano"]
   },
   "Asad Bourboun": {
     intro: "Asad Bourboun suaviza el carácter especiado de la línea Asad con un corazón de cacao y un fondo de vainilla bourbon, resultando en un oriental más dulce y menos agresivo que el Asad original. Muy versátil para uso diario en climas fríos.",
@@ -7382,7 +7826,7 @@ const CURATED_NOTES = {
   },
   "Club de Nuit Iconic": {
     intro: "Club de Nuit Iconic es una fragancia fresca y amaderada, con una salida cítrica muy viva que da paso a un corazón especiado y una base amaderada elegante. Perfecta para el uso diario, tanto de día como de noche.",
-    top:["pomelo","limón","menta","pimienta rosa","cilantro"], heart:["jengibre","melón","jazmín","nuez moscada"], base:["incienso","sándalo","ámbar","cedro","pachulí","láudano"]
+    top:["pomelo","limón","menta","pimienta rosa","cilantro"], heart:["jengibre","melón","jazmín","nuez moscada"], base:["incienso","sándalo","ámbar","cedro","pachulí","ládano"]
   },
   "Club de Nuit Woman": {
     intro: "Club de Nuit Woman es una fragancia floral y afrutada, elegante y muy femenina, con una salida cítrica luminosa y un corazón floral que se asienta sobre una base amaderada y almizclada.",
@@ -7496,7 +7940,8 @@ const FAMILIA_NOTAS_TIPICAS = {
 // hay nada, el perfil típico de su familia olfativa.
 function getNotesInfo(p){
   const curated = CURATED_NOTES[p.nombre];
-  if(curated) return { top: curated.top, heart: curated.heart, base: curated.base, intro: curated.intro, source: "curated" };
+  const N = notasDe(p);
+  if(N) return { top: N[0], heart: N[1], base: N[2], intro: curated && !p.notas ? curated.intro : getDesc(p), source: "curated" };
 
   const n = normalizeText(p.nombre);
   const detected = [];
@@ -7518,7 +7963,8 @@ function buildScentSectionHTML(p){
   if(p.genero === "Hogar"){
     return `<div class="pm-section"><h4>Descripción</h4><p>${esc(getDesc(p))}</p></div>`;
   }
-  const info = getNotesInfo(p);
+  const info = getNotesInfo(p), N = notasDe(p);
+  if(N) return `<div class="pm-section"><h4>Descripción</h4><p>${esc(info.intro || getDesc(p))}</p></div>` + perfilHTML(N);
   let html = "";
   if(info.source === "curated"){
     html += `<div class="pm-section"><h4>Descripción</h4><p>${esc(info.intro)}</p></div>`;
@@ -7537,6 +7983,137 @@ function buildScentSectionHTML(p){
     html += `<div class="pm-section"><h4>Descripción</h4><p>${esc(getDesc(p))}</p></div>`;
   }
   return html;
+}
+
+// =====================================================================
+// NOTAS EN EL AIRE — animación de la ficha. No hace nada hasta abrir una ficha.
+// img/notas.webp: una sola imagen con todos los ingredientes.
+// img/s/0.txt ... f.txt: el contorno de cada frasco, para ponerlo sobre fondo oscuro.
+// Las notas de cada perfume van en su ficha: "notas": "salida|corazón|fondo".
+// =====================================================================
+// palabra de la nota > foto (número en notas.webp) o emoji > acorde
+const OL_MAPA = `ambar gris>36>A\nambroxan>37>A\nambar>8>A\noud|agar>38>M\nflotante|deriva>69>M\ncachemira|cashmer>61>M\nsandalo>40>M\ncedro>35>M\nabeto|cipres$>79>M\nmaderas blancas|cipriol|palo santo|ebano>59>M\nenebro>62>V\ntonka|cumarina>7>D\nvainilla>6>D\nflor de pomelo|azahar|neroli>20>L\nbenjui|estoraque|balsam>15>A\nmirra|elemi|resina>9>A\nincienso|ahumad|humo|cade>18>A\nladano|jara$>19>A\npachuli>24>M\nvetiver|papiro>31>M\nmusgo|turba>72>M\nalmizcl|empolvad|ambreta>67>S\ncuero|^ante$>86>Q\ntabaco>21>T\ncanela>0>E\nmoscada>1>E\ncardamomo>10>E\njengibre>11>E\nazafran>32>E\nclavo>56>E\nanis>57>E\ncurcuma>71>E\npimienta rosa|sichuan>28>E\njamaica>16>E\npimienta>22>E\ncomino|cilantro|alcaravea|especi>57>E\ncafe>14>D\ncacao|chocolate>29>D\npraline>4>D\ndulce de leche>51>D\nfresa$|fresa >84>F\ncaramelo|toffee>47>D\nmiel|^nectar>49>D\nazucar>39>D\nnata>52>D\nmantequilla>🧈>D\nbrioche>🥐>D\nbizcocho|glaseado>🍰>D\nkunafa>🥧>D\nregaliz|chicle|gominola>🍬>D\nmalta|trigo>🌾>D\ncola$>🥤>D\nleche|lacteas|cremosas>48>D\ncrema catalana>70>D\ngalleta>53>D\npalomitas>🍿>D\npistacho>54>D\nalmendra>33>D\ncastana>🌰>D\nfrutos secos|avellana|pecana>58>D\ndatil>3>D\nconfitada>12>D\ngourmand|golos|notas dulces|^dulces?$>82>D\nbergamota>2>C\nlimon|cidra|yuzu|^lima$|verbena>44>C\nmandarina|clementina>17>C\nnaranja|citric|petitgrain|kumquat>42>C\npomelo>60>C\nmanzana>46>F\n^pera>43>F\n^melocoton|frutas amarillas|^nectarina|^albaricoque>87>F\n^pina>23>F\nmango>🥭>F\ncoco>55>F\nmelon>🍈>F\nsandia>🍉>F\npitahaya>83>F\nmirabel>27>F\nciruela>68>F\ncereza>🍒>F\n^uva>🍇>F\n^mora$|arandano|acai|del bosque>🫐>F\ngrosella|cassis>45>F\nframbuesa|frutos rojos|granada>74>F\nlichi>73>F\nplatano>50>F\ntropical|pasion|afrutad|^frutas$|guayaba>83>F\nhiguera|ruibarbo|aloe|lentisco>41>V\nhigo>68>F\nrosa>76>L\njazmin>34>L\nnardo|tiare>5>L\nflores blancas|moringa|gardenia|magnolia|fresia|ylang|frangipani|madreselva>13>L\nnenufar|loto|ciclamen>🌸>L\nmimosa|retama|siempreviva|osmanto>🌼>L\npeonia>65>L\niris>25>L\nhoja de violeta>75>V\nvioleta|heliotropo|^lila$|jacinto>81>L\norquidea>80>L\ngeranio>63>L\nlirio>77>L\ntagetes|calendula>78>L\nflor>85>L\nlavanda>26>V\nmenta|hierbabuena>66>V\nsalvia|artemisa>64>V\ndavana|ajenjo>30>V\npepino>🥒>V\nmarin|acuatic|^sal|mineral|algas>89>V\nozonic|rocio|tonica|fresc>💧>V\n^mate$>🧉>V\nzanahoria>🥕>V\nverde$|verdes|herbal|tomillo|romero|albahaca|galbano|calamo|cannabis|aromatic>41>V\n^te$|^te >🍵>V\nwhisky|^ron$|conac|^licor$|brandy>88>D\nvodka|mojito>🍸>V\nchampan>🥂>F\nvino>🍷>F\naldehid|metalic|solar>✨>S\ncivet|animales>🐾>Q\nmader|roble|guayaco|abedul|palisandro>59>M`.split("\n").map(l => { const c = l.split(">"); return [new RegExp(c[0]), c[1], c[2]]; });
+const OL_ACORDE = { C:["Cítrico","226,186,52"], F:["Afrutado","224,108,88"], L:["Floral","216,138,176"], E:["Especiado","196,98,50"], D:["Dulce","212,146,82"], M:["Amaderado","150,104,66"], A:["Ambarado","220,138,44"], V:["Fresco","96,160,146"], S:["Almizclado","168,158,182"], T:["Tabaco","134,88,52"], Q:["Cuero","120,76,54"] };
+const OL_BIEN = { amaderado:"maderas", amaderadas:"notas amaderadas", "balsámicas":"notas balsámicas", especiado:"especias", almizclado:"almizcle", goloso:"notas dulces", gourmand:"notas dulces", "acuático":"notas acuáticas", mineral:"notas minerales", "cashmerán":"cashmeran" };
+
+function notasDe(p){
+  if(p.genero === "Hogar") return null;
+  if(p.notas) return p.notas.split("|").map(x => x ? x.split(", ") : []);
+  const c = CURATED_NOTES[p.nombre];
+  if(c) return [c.top, c.heart, c.base];
+  const d = p.descripcion || "";
+  const m = /([^.;]+?) en la salida[;,]? (?:y )?(.+?) en el corazón[;,]? (?:y )?(.+?)(?: en el fondo)?\./.exec(d)
+    || /([^.;]+?) en la salida, un corazón de (.+?), y un final (?:\S+ de )?(.+?)\./.exec(d)
+    || /(?:Abre|Arranca|Empieza) con (.+?), (?:pasa a|sigue con|se vuelve \S+ con|se suaviza con) (.+?),? y (?:termina en|se asienta sobre) (.+?)\./.exec(d)
+    || /([^.;]+?) abren paso a un corazón de (.+?), y a un fondo de (.+?)\./.exec(d);
+  if(!m) return null;
+  const n = m.slice(1, 4).map(t => t.split(/,\s*|\s+[ye]\s+/).map(s => s.trim().toLowerCase()
+      .replace(/ (?:que|con) .*$/, "").replace(/^(?:(?:y|un|una|el|la|los|las|de|corazón|acorde|floral) |fondo (?:\S+ )?de |fondo |toque (?:de )?)+/, ""))
+    .map(s => OL_BIEN[s] || s).filter(s => s && s !== "suave"));
+  return n.every(x => x.length) ? n : null;
+}
+function olNota(n){
+  const t = normalizeText(n), m = OL_MAPA.find(x => x[0].test(t)) || [0, "✨", "A"];
+  const k = +m[1], foto = m[1] !== "" && !isNaN(k);
+  return { nombre: n.charAt(0).toUpperCase() + n.slice(1), acorde: m[2], color: OL_ACORDE[m[2]][1],
+    icono: foto ? `<i class="ol-i" style="background-image:url(img/notas.webp);background-position:${(k % 10) / 9 * 100}% ${Math.floor(k / 10) / (9 - 1) * 100}%"></i>` : `<i class="ol-i" style="font-style:normal">${m[1]}</i>` };
+}
+function olAcordes(notas){
+  const s = {};
+  notas.forEach(n => { s[n.acorde] = (s[n.acorde] || 0) + 1; });
+  return Object.entries(s).sort((a, b) => b[1] - a[1]);
+}
+
+const OL_FASES = [["Salida", "Lo primero que hueles", "Al echártelo"], ["Corazón", "El carácter del perfume", "Al asentarse"], ["Fondo", "Lo que se te queda en la piel", "Lo que más dura"]];
+function perfilHTML(N){
+  const f = N.map(x => x.map(olNota)), ac = olAcordes(f.flat()).slice(0, 5);
+  return `<div class="pm-section ol-ficha"><h4>Cómo evoluciona en tu piel</h4><ol class="ol-ev">` +
+    OL_FASES.map((t, i) => f[i].length ? `<li data-f="${i}"><div><b>${t[0]}</b><small>${t[2]}</small></div><p>${t[1]}</p><div class="pm-notas">${f[i].map(n => `<span><u>${n.icono}</u>${esc(n.nombre)}</span>`).join("")}</div></li>` : "").join("") +
+    `</ol><h4>Acordes</h4><div class="pm-acordes">${ac.map(a => `<div style="--c:${OL_ACORDE[a[0]][1]}"><span>${OL_ACORDE[a[0]][0]}</span><i><b style="width:${Math.round(a[1] / ac[0][1] * 100)}%"></b></i></div>`).join("")}</div></div>`;
+}
+
+// contorno y color del frasco (se pide solo el trozo que hace falta, unos 5 KB)
+const olTrozos = {};
+function olFrasco(img){
+  const id = img.split("/").pop().slice(0, 6), k = id[0];
+  olTrozos[k] = olTrozos[k] || fetch(`img/s/${k}.txt`).then(r => r.ok ? r.text() : "").catch(() => "");
+  return olTrozos[k].then(t => {
+    const l = t.split("\n").find(x => x.startsWith(id));
+    if(!l) return null;
+    const A = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_", hex = j => parseInt(l.substr(j, 2), 16);
+    const lado = s => (s.match(/.{4}/g) || []).map(q => { const v = [...q].map(c => A.indexOf(c)); return [(v[2] * 64 + v[3]) / 10, (v[0] * 64 + v[1]) / 10]; });
+    // «*» = frasco con huecos (asas, colas): contorno entero; si no, lado izquierdo y lado derecho
+    const G = l.slice(l[13] === "*" ? 14 : 13).split(".").map(lado); let P = [];
+    if(l[13] === "*") G.forEach((g, n) => { P = P.concat(g, [g[0]]); if(n) P.push(G[0][0]); });
+    else P = G[0].map(q => [q[0] + .3, q[1]]).concat(G[1].reverse().map(q => [q[0] - .3, q[1]]));
+    const xs = P.map(q => q[0]), ys = P.map(q => q[1]);
+    let c = [hex(6), hex(8), hex(10)]; if(l[12] === "0") c = [205, 150, 80];
+    const m = Math.max(...c); c = c.map(v => Math.round(v / m * 235));
+    const s = { color: c.join(","), x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+    s.poli = "evenodd," + P.map(q => q[0] + "% " + q[1] + "%").join(",");
+    return s;
+  });
+}
+
+let olReloj = [];
+function olPara(){ olReloj.forEach(clearTimeout); olReloj = []; productModalBody.querySelectorAll(".ol-aire,.ol-vaho").forEach(e => { e.innerHTML = ""; }); }
+function olMonta(p, caja){
+  // sin notas comprobadas: el mismo escenario y el rociado, pero sin inventar ingredientes
+  const F = (notasDe(p) || [[], [], []]).map(x => x.map(olNota)), color = F.map(x => x.length ? OL_ACORDE[olAcordes(x)[0][0]][1] : "220,138,44");
+  const foto = caja.querySelector("img"), SITIOS = [[61,16],[17,29],[83,26],[13,50],[87,47],[15,71],[85,68]];
+  const ORDEN = { 1:[0], 2:[1,2], 3:[0,1,2], 4:[1,2,3,4], 5:[0,1,2,3,4], 6:[1,2,3,4,5,6], 7:[0,1,2,3,4,5,6] };
+  const vivas = [0, 1, 2].filter(i => F[i].length);
+  caja.classList.add("ol");
+  if(!vivas.length) caja.classList.add("solo");
+  caja.insertAdjacentHTML("afterbegin", `<div class="ol-luz"></div>` + color.map(c => `<div class="ol-f" style="--c:${c}"></div>`).join(""));
+  caja.insertAdjacentHTML("beforeend", `<div class="ol-suelo"></div><div class="ol-b"></div><div class="ol-vaho"></div><div class="ol-aire"></div>
+    <div class="ol-cab"><small>Estás oliendo</small><b></b><span></span></div>
+    <button class="ol-lupa" aria-label="Ampliar la foto">🔍</button><div class="ol-pista"><i></i><span>Pulsa el perfume</span></div>
+    <div class="ol-t">${vivas.map(i => `<button type="button">${OL_FASES[i][0]}</button>`).join("")}</div>`);
+  const $ = s => caja.querySelector(s), aire = $(".ol-aire"), vaho = $(".ol-vaho"), frasco = $(".ol-b"), fondos = caja.querySelectorAll(".ol-f"), pasos = caja.querySelectorAll(".ol-t button");
+  frasco.appendChild(foto);
+  let boca = 40;
+  const listo = olFrasco(p.img).then(s => {
+    if(!s) s = { poli: "", color: "205,150,80", x0: 10, x1: 90, y0: 8, y1: 92 };
+    const W = caja.clientWidth, H = caja.clientHeight, con = vivas.length, L = Math.min(H * (con ? .56 : .66) / (s.y1 - s.y0), W * (con ? .6 : .84) / (s.x1 - s.x0)) * 100, base = con ? 84 : Math.max(56, (H - (s.y1 - s.y0) / 100 * L) * .4);
+    caja.style.setProperty("--s", base - 22 + "px");
+    frasco.style.cssText = `width:${L}px;height:${L}px;left:${W / 2 - (s.x0 + s.x1) / 200 * L}px;top:${H - base - s.y1 / 100 * L}px;--y:${s.y1}%;--x:${(s.x0 + s.x1) / 2}%;` + (s.poli ? `clip-path:polygon(${s.poli})` : "");
+    boca = (H - base - (s.y1 - s.y0) / 100 * L) / H * 100;
+    caja.style.setProperty("--b", s.color); caja.style.setProperty("--boca", boca + "%");
+    return foto.decode ? foto.decode().catch(() => {}) : 0;
+  }).then(() => caja.classList.add("lista"));
+  function fase(v, sola){
+    const i = vivas[v];
+    olReloj.forEach(clearTimeout); olReloj = [];
+    caja.classList.add("viva"); caja.classList.toggle("fija", !!sola);
+    fondos.forEach((f, k) => f.classList.toggle("on", k === i));
+    pasos.forEach((b, k) => { b.className = k < v ? "ya" : k === v ? "on" : ""; });
+    productModalBody.querySelectorAll(".ol-ev li").forEach(li => li.classList.toggle("on", +li.dataset.f === i));
+    $(".ol-cab b").textContent = OL_FASES[i][0]; $(".ol-cab span").textContent = OL_FASES[i][1];
+    const viejas = aire.querySelectorAll(".ol-n"); viejas.forEach(e => e.classList.add("va"));
+    const L = F[i].slice(0, 7);
+    aire.classList.toggle("muchas", L.length > 5);
+    aire.insertAdjacentHTML("beforeend", L.map((n, k) => {
+      const [x, y] = SITIOS[ORDEN[L.length][k]];
+      return `<div class="ol-n" style="left:${x}%;top:${y}%;--c:${n.color};--d:${(viejas.length ? .35 : .25) + k * .14}s;--x:${(50 - x) * 3.4}px;--y:${(boca - y) * 4.8}px"><span class="ol-g">${n.icono}</span><em>${esc(n.nombre)}</em></div>`;
+    }).join(""));
+    olReloj.push(setTimeout(() => viejas.forEach(e => e.remove()), 650));
+    if(!sola && v < vivas.length - 1) olReloj.push(setTimeout(() => fase(v + 1), 5600));
+  }
+  function rocia(){
+    caja.classList.remove("pulsa"); void caja.offsetWidth; caja.classList.add("pulsa");
+    const R = (a, b) => Math.round(a + Math.random() * (b - a));
+    vaho.innerHTML = Array.from({ length: 9 }, (_, k) => `<i class="n" style="--d:${(k * .05).toFixed(2)}s;--x:${R(20, 170)}px;--y:${R(-95, 25)}px"></i>`).join("") +
+      Array.from({ length: 22 }, (_, k) => `<i style="--d:${(k * .02).toFixed(2)}s;--x:${R(30, 230)}px;--y:${R(-130, 60)}px"></i>`).join("");
+    if(vivas.length) fase(0); else { caja.classList.add("viva"); fondos[0].classList.add("on"); }
+  }
+  caja.addEventListener("click", e => {
+    if(e.target.closest(".ol-lupa")) return;
+    const b = e.target.closest(".ol-t button");
+    if(b) fase([...pasos].indexOf(b), true); else listo.then(rocia);
+  });
+  // si no lo toca nadie, arranca solo una vez (salvo si el móvil pide menos movimiento)
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches) listo.then(() => { if(caja.isConnected && !caja.classList.contains("viva")) olReloj.push(setTimeout(rocia, 1700)); });
 }
 
 const HOMBRE_ORDEN = ["Amaderado / Oud","Especiado","Cítrico / Fresco","Cuero / Intenso"];
@@ -8086,6 +8663,7 @@ const VIRAL_HTML = `<div class="pm-viral"><svg viewBox="0 0 24 24" aria-hidden="
 function renderProductPage(id){
   const p = productos.find(x => x.id === id);
   if(!p){ closeProductModal(); return; }
+  olPara();
   const scentHTML = buildScentSectionHTML(p);
   const uso = getUso(p);
   productModalBody.innerHTML = `
@@ -8119,7 +8697,8 @@ function renderProductPage(id){
   });
   if(p.img){
     const pmImgBox = document.getElementById("pmImgBox");
-    pmImgBox.addEventListener("click", () => {
+    olMonta(p, pmImgBox);
+    pmImgBox.querySelector(".ol-lupa").addEventListener("click", () => {
       pmLightboxImg.src = p.img;
       pmLightboxImg.alt = cleanProductName(p);
       pmLightbox.classList.add("open");
@@ -8132,6 +8711,7 @@ function renderProductPage(id){
 
 function closeProductModal(){
   const wasOpen = productModal.classList.contains("open");
+  if(wasOpen) olPara();
   productOverlay.classList.remove("open");
   productModal.classList.remove("open");
   pmLightbox.classList.remove("open");
@@ -8987,7 +9567,8 @@ syncAnnounceHeight();
     const info = getNotesInfo(p);
     const displayName = buildDisplayName(p);
     if(info.source === "curated"){
-      return `${info.intro} Notas de salida: ${info.top.join(", ")}. Notas de corazón: ${info.heart.join(", ")}. Notas de fondo: ${info.base.join(", ")}.`;
+      const f = [["salida", info.top], ["corazón", info.heart], ["fondo", info.base]].filter(x => x[1].length);
+      return info.intro + (/en la salida/.test(info.intro) ? "" : f.map(x => ` Notas de ${x[0]}: ${x[1].join(", ")}.`).join(""));
     }
     if(info.source === "nombre"){
       return `Por su composición, ${displayName} tiene notas de ${info.notes.join(", ")}. ${getDesc(p)}`;
@@ -9004,7 +9585,7 @@ syncAnnounceHeight();
     const info = getNotesInfo(p);
     const all = info.source === "curated" ? [...info.top, ...info.heart, ...info.base] : (info.notes || []);
     const normNote = normalizeText(noteLabel);
-    return all.some(n => normalizeText(n).includes(normNote) || normNote.includes(normalizeText(n)));
+    return all.some(n => normalizeText(n).includes(normNote) || (n.length > 3 && normNote.includes(normalizeText(n))));
   }
 
   const OLFATORY_TRIGGERS = ["huele","olor","aroma","notas","nota de","sabe a","que tal huele","como huele","de que familia es","que tal esta"];
